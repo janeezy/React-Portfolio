@@ -58,3 +58,10 @@ body{background:#f3f0e9}.v2{--navy:#191820;--teal:#5e45a5;--lime:#eaff70;--coral
 @media(max-width:940px){.v2 .audienceThreads{grid-template-columns:1fr 1fr}.v2 .audienceThreads .pill{grid-column:1/-1;justify-self:start}}
 @media(max-width:760px){.v2 .audienceThreads{grid-template-columns:1fr;gap:12px;padding:20px}.v2 .audienceThreads .pill{width:100%;justify-self:stretch}}
 @media(prefers-reduced-motion:reduce){.v2 .audienceThreads:hover .threadsIcon{transform:none}}
+
+/* High-intent career paths and direct evidence/CV links. */
+.v2 .hireFocus{background:#fffdf8;border:1px solid #191820;border-radius:16px;box-shadow:3px 3px #191820;margin-bottom:20px;padding:17px 20px;display:grid;gap:12px}
+.v2 .hireFocus .kicker{color:#191820}.v2 .hireFocus>div{display:flex;flex-wrap:wrap;gap:8px}.v2 .hireFocus a{display:inline-flex;align-items:center;gap:7px;background:#eaff70;color:#191820;border:1px solid #191820;border-radius:99px;font-size:12px;font-weight:800;padding:9px 13px;transition:background .2s,transform .2s}.v2 .hireFocus a:nth-child(2n){background:#dce1ff}.v2 .hireFocus a:hover{background:#ffc6da;transform:translateY(-2px)}.v2 .capLinks{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:center}.v2 .capLinks .textLink{margin-top:12px}.v2 .capCard:nth-child(9){background:#ffc6da}.v2 .capCard:nth-child(10){background:#fff1b7}.v2 .evCase6{background:#eaff70}.v2 .evCase7{background:#ffc6da}
+@media(min-width:1101px){.v2 .capGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.v2 .hireFocus{padding:15px}.v2 .hireFocus a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.v2 .hireFocus a:hover{transform:none}}
