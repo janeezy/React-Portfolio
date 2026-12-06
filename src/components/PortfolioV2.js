@@ -1,39 +1,161 @@
-import React,{useState}from'react';import{motion}from'framer-motion';import{ArrowUpRight,Mail,Heart,Coffee,Github,Linkedin,Youtube,Menu,X as CloseIcon}from'lucide-react';import'./PortfolioV2.css';import BooksShelf from './BooksShelf';import WorkShowcase from './WorkShowcase';
-const CAL='https://calendly.com/janeezyofficial/30min',EMAIL='mailto:janeezyofficial@gmail.com?subject=Working%20with%20Jane%20Duru',STRIPE='https://buy.stripe.com/4gMeVe3vqe2AfMdbXK0x200',LINKEDIN='https://www.linkedin.com/in/janeezy',GITHUB='https://github.com/janeezy',X='https://x.com/janeezyofficial',YOUTUBE='https://www.youtube.com/@Iamjaneezy',COFFEE='https://buymeacoffee.com/janeezyoffb',SUBSTACK='https://janeezyofficial.substack.com/',AFFIRM='https://www.youtube.com/@iaffirmitnow',RIDDLE='https://www.youtube.com/@theriddleplayground',INNER_CIRCLE='https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',manifesto=['BUILD WHAT MATTERS','SHIP BEFORE IT’S PERFECT','SOLVE REAL PROBLEMS','AUTOMATE THE REPETITIVE','IDEAS NEED EXECUTION','BUILD → LEARN → IMPROVE','MAKE SOMETHING PEOPLE USE'];
-export default function PortfolioV2(){const[email,setEmail]=useState(''),[status,setStatus]=useState('idle'),[menuOpen,setMenuOpen]=useState(false);const join=async e=>{e.preventDefault();setStatus('loading');try{let r=await fetch('https://formsubmit.co/ajax/zemiolabs@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email,product:'AfterFight early access',_subject:'AfterFight early access',_captcha:'false'})});if(!r.ok)throw Error();setEmail('');setStatus('success')}catch{setStatus('error')}};return <main className="v2"><div className="arrival" aria-hidden="true"><div className="arrivalMark">JD<span>.</span></div><div className="arrivalLine"></div><small>BUILD · SHIP · LEARN</small></div><div className="cursorOrb" aria-hidden="true"></div><nav><a className="jd" href="#top">JD<span>.</span></a><div className="links"><a href="#work">Work</a><a href="#services">How I Help</a><a href="#expertise">Expertise</a><a href="#books">Books</a><a href="#writing">Writing &amp; Media</a><a href="#about">About</a><a href="#support">Support</a></div><a className="pill dark navConsult" href={CAL} target="_blank" rel="noreferrer">Consult with me <ArrowUpRight size={15}/></a><button className="menuBtn" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?"Close menu":"Open menu"} aria-expanded={menuOpen}>{menuOpen?<CloseIcon size={24}/>:<Menu size={24}/>}</button>{menuOpen&&<div className="mobileMenu"><a href="#work" onClick={()=>setMenuOpen(false)}>Work</a><a href="#services" onClick={()=>setMenuOpen(false)}>How I Help</a><a href="#expertise" onClick={()=>setMenuOpen(false)}>Expertise</a><a href="#books" onClick={()=>setMenuOpen(false)}>Books</a><a href="#writing" onClick={()=>setMenuOpen(false)}>Writing &amp; Media</a><a href="#about" onClick={()=>setMenuOpen(false)}>About</a><a href="#support" onClick={()=>setMenuOpen(false)}>Support</a><a className="pill dark" href={CAL} target="_blank" rel="noreferrer" onClick={()=>setMenuOpen(false)}>Book a consultation <ArrowUpRight size={15}/></a></div>}</nav><section className="hero" id="top"><div><div className="eyebrow">● PRODUCT ENGINEERING · AI AUTOMATION · FINTECH</div><motion.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}}>I build things<br/><em>people use.</em></motion.h1><p className="lede">I build web and mobile products, automate complex business workflows and help fintech and SaaS teams solve technical problems. I bring engineering, customer experience and product execution together.</p><div className="actions"><a className="pill dark" href={CAL} target="_blank" rel="noreferrer">Work with me <ArrowUpRight size={15}/></a><a className="pill" href="#work">Explore my work ↓</a></div><div className="socialrow"><a href={SUBSTACK} target="_blank" rel="noreferrer">Substack <ArrowUpRight size={13}/></a><a href={X} target="_blank" rel="noreferrer">X</a><a href={GITHUB} target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a><a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a><a href={YOUTUBE} target="_blank" rel="noreferrer"><Youtube size={16} aria-hidden="true"/> YouTube</a></div><small>Jane Duru · Software Engineer · Automation &amp; Product Builder · Co-founder, Zemio Labs</small><p className="lede" style={{fontSize:14,marginTop:12}}>Lisbon, Portugal · Open to remote roles, contract projects, consulting and collaborations.</p></div><div className="portrait"><div className="stamp">BUILD<br/>SHIP<br/>LEARN</div><img src="/IMG.png" alt="Jane Duru"/><div className="float"><span>Currently exploring at Zemio Labs</span><b>Runveriq</b><small>Making AI-assisted development costs and repeated coding loops more visible.</small></div></div></section><div className="ticker manifesto"><div>{[...manifesto,...manifesto].map((x,i)=><span className={x==='MAKE SOMETHING PEOPLE USE'?'anchor':''} key={i}>{x} <i>✦</i></span>)}</div></div><WorkShowcase/><section className="section" id="work"><header><div><small>SELECTED PRODUCTS &amp; EXPERIMENTS</small><h2>Building in public.</h2></div><p>A selection of shipped products, new ventures and experiments at the intersection of software, AI and real human needs.</p></header><div className="projects"><article className="project after"><div className="garden" aria-hidden="true"><span>✿</span><span>❀</span><span>✦</span><span>❁</span><i></i><i></i><i></i></div><label>● EARLY ACCESS</label><div className="mark">AF</div><h3>AfterFight</h3><b className="tagline">For the moments after things get complicated.</b><p>A new product for couples who want a better way back to each other. The interesting parts stay private until launch.</p><div className="waitbox"><b>Be first to know when we launch.</b><span>Early access. No noise.</span><form onSubmit={join}><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email address"/><button>{status==='loading'?'Joining…':'Join the waitlist →'}</button></form>{status==='success'&&<small className="ok">You're on the early list.</small>}{status==='error'&&<small>Try again or send me a message.</small>}</div></article><article className="project ohh"><label>SHIPPED · CLOSED</label><h3>Ohh</h3><b className="tagline">Built it. Shipped it. Got users. Made revenue. Closed it.</b><p>Consumer relationship product shipped across iOS and Android. Closing a product is part of building too — learn, decide, move.</p><div className="proof"><b>iOS + Android</b><b>Real users</b><b>Revenue</b></div></article><article className="project translator"><label>● EARLY-STAGE PRODUCT EXPLORATION</label><div className="wave">AI ↔ Cost</div><h3>Runveriq</h3><b className="tagline">Better visibility into AI coding costs.</b><p>Exploring a developer tool that helps teams understand the cost of repeated AI coding loops, spot waste and make better decisions about AI-assisted development.</p><div className="proof"><b>Developer tools</b><b>AI economics</b><b>Cost visibility</b></div></article><article className="project lab"><label>● CREATIVE PRODUCT &amp; INTERACTIVE LEARNING</label><h3>The Riddle Playground</h3><b className="tagline">Play, think and solve.</b><p>A growing creative brand combining riddles, published books, animated storytelling and an interactive web experience in development.</p><div className="proof"><b>Edutainment</b><b>Web product</b><b>Original content</b></div><p><a className="pill dark" href={RIDDLE} target="_blank" rel="noreferrer">Explore the channel <ArrowUpRight size={15}/></a></p></article></div></section><section className="services section" id="services"><header><div><small>HOW I CAN HELP</small><h2>Bring me the problem.<br/>I’ll help build the answer.</h2></div><p>I work where software, operations, customers and product meet — helping teams remove repetitive work, solve technical friction and turn ideas into products.</p></header><div className="servicegrid"><Service n="01" title="AI & Business Workflow Automation">I identify expensive, repetitive business processes and build practical automations that reduce manual work across support, reporting and operations.<span>Workflow automation · Intelligent routing · Escalations · AI-assisted operations · Reporting</span></Service><Service n="02" title="Technical Support & Customer Enablement">I bridge customers, support, product and engineering to investigate technical issues and make complex products easier to support.<span>API troubleshooting · Issue reproduction · Documentation · Escalation design · Jira · Confluence</span></Service><Service n="03" title="Fintech & Payments">I bring financial services, customer operations and engineering together to help teams investigate and improve payment experiences.<span>Payment flows · Integrations · Transaction troubleshooting · Merchant support · APIs</span></Service><Service n="04" title="Web & Mobile Product Engineering">I build responsive web and mobile products from requirements through implementation, testing and release.<span>React · React Native · Next.js · TypeScript · Expo · REST APIs · Accessibility</span></Service><Service n="05" title="MVP & Product Development">I help turn early ideas into products people can actually use — from shaping the experience to building, shipping and learning.<span>Product discovery · MVP scoping · UX thinking · Engineering · Testing · Launch · Iteration</span></Service><Service n="06" title="Product & Process Improvement">I step into existing products and workflows, find the friction and help determine what should be simplified, automated or rebuilt.<span>Workflow analysis · Product thinking · Process improvement · Customer journey · Implementation</span></Service></div><div className="servicecta"><div><small>NOT SURE WHICH ONE YOU NEED?</small><b>Tell me what’s taking too long, frustrating customers or simply not working.</b></div><a className="pill dark" href={CAL} target="_blank" rel="noreferrer">Book a 30-min consultation <ArrowUpRight size={16}/></a></div></section><section className="toolkit section" id="expertise"><header><div><small>TOOLS I WORK WITH</small><h2>The engineering underneath.</h2></div><p>A practical toolkit for building products, integrations and better operational workflows.</p></header><div className="toolgroups"><div><small>BUILD</small><p>React · React Native · Next.js · TypeScript · JavaScript · Expo</p></div><div><small>INTERFACE</small><p>Tailwind CSS · Responsive Design · Accessibility · UX</p></div><div><small>INTEGRATION</small><p>REST APIs · Webhooks · Third-party integrations</p></div><div><small>AUTOMATION & OPS</small><p>Jira · Confluence · Workflow Automation · AI-assisted workflows</p></div><div><small>QUALITY & DELIVERY</small><p>Testing · QA · Git · CI/CD · Debugging · Production releases</p></div></div></section><section className="section youtubeSection" id="writing" aria-labelledby="writing-title"><div className="youtubeCard" style={{background:"var(--paper)",color:"var(--ink)",border:"1px solid var(--ink)"}}><div className="youtubeIntro"><span className="youtubeKicker" style={{color:"var(--ink)"}}>SUBSTACK · ESSAYS &amp; PERSPECTIVES</span><h2 id="writing-title">The Uncomfortable<br/><em style={{color:"var(--orange)"}}>Question.</em></h2><span className="youtubeHandle" style={{color:"#57514b"}}>By Jane Duru</span></div><div className="youtubeCopy"><p style={{color:"var(--ink)"}}>Technology changes how we work. The harder question is how it changes us.</p><p style={{color:"#57514b"}}>I write about AI, startups, money, work, human behaviour, relationships and the uncomfortable questions behind the systems we live in. Independent thinking, practical observations and ideas worth challenging.</p><a className="pill dark" href={SUBSTACK} target="_blank" rel="noreferrer">Read &amp; subscribe on Substack <ArrowUpRight size={17}/></a></div></div></section>
-<section className="section youtubeSection" id="featured-x" aria-labelledby="featured-x-title"><div className="youtubeCard" style={{background:"var(--ink)",color:"var(--paper)"}}><div className="youtubeIntro"><span className="youtubeKicker">FEATURED PERSPECTIVE · X</span><h2 id="featured-x-title">The real cost of <em>AI coding.</em></h2><span className="youtubeHandle">@Iamjaneezy · 3 December 2026</span><div className="youtubeTopics" aria-label="Engagement recorded on 5 December 2026"><span><strong>71,840</strong> views</span><span><strong>1,267</strong> likes</span></div><p style={{fontSize:12,color:"#c5c1b9"}}>Engagement snapshot · 5 December 2026</p></div><div className="youtubeCopy"><p>“The AI coding industry is becoming increasingly ridiculous.”</p><p>My perspective on the hidden costs of repeated AI coding loops, token consumption and the difference between genuine productivity and simply paying for more attempts.</p><p style={{color:"var(--paper)",fontWeight:700}}>“Stop selling us the illusion of productivity.”</p><a className="pill youtubeButton" href="https://x.com/iamjaneezy/status/2128420606093697471" target="_blank" rel="noreferrer">Read the original post on X <ArrowUpRight size={17}/></a><div className="youtubeTopics"><span>AI economics</span><span>Developer experience</span><span>Productivity</span></div></div></div></section>
-<section className="section youtubeSection" id="youtube" aria-labelledby="youtube-title">
-  <div className="youtubeCard">
-    <div className="youtubeIntro">
-      <span className="youtubeKicker"><Youtube size={20} aria-hidden="true"/> JANEEZY ON YOUTUBE</span>
-      <h2 id="youtube-title">Stories from the world<br/><em>we’re building.</em></h2>
-      <span className="youtubeHandle">@Iamjaneezy</span>
-    </div>
-    <div className="youtubeCopy">
-      <p>What happens when technology moves faster than the lives we’re trying to build?</p>
-      <p>Original cinematic stories, sharp humour and honest commentary about AI, money, work and being human. Written and directed by me, brought to life with AI filmmaking tools.</p>
-      <a className="pill youtubeButton" href={YOUTUBE} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight size={18} aria-hidden="true"/></a>
-      <div className="youtubeTopics" aria-label="Channel topics"><span>AI &amp; technology</span><span>Money &amp; work</span><span>Being human</span></div>
-    </div>
-  </div>
-</section>
-<section className="section youtubeSection" id="i-affirm-it-now" aria-labelledby="affirm-title"><div className="youtubeCard" style={{background:"#d9c7ff",color:"var(--ink)"}}><div className="youtubeIntro"><span className="youtubeKicker" style={{color:"var(--ink)"}}><Youtube size={20} aria-hidden="true"/> ORIGINAL MUSIC &amp; AFFIRMATIONS</span><h2 id="affirm-title">I Affirm It <em style={{color:"var(--ink)"}}>Now.</em></h2><span className="youtubeHandle" style={{color:"#57514b"}}>@iaffirmitnow</span></div><div className="youtubeCopy"><p style={{color:"var(--ink)"}}>Music for abundance, confidence and intentional living.</p><p style={{color:"#40394b"}}>An independent creative channel exploring positive affirmations, personal growth, healing and financial wellbeing through original music and visual storytelling.</p><a className="pill dark" href={AFFIRM} target="_blank" rel="noreferrer">Listen &amp; subscribe <ArrowUpRight size={17}/></a></div></div></section>
-<BooksShelf/>
-<section className="innerCircle"><div className="innerKicker">JANE’S INNER CIRCLE <span>PRIVATE MEMBERSHIP</span></div><div className="innerGrid"><div><h2>Build more than<br/><em>you consume.</em></h2></div><div className="innerCopy"><p>A private space for builders, creators and deep thinkers. Weekly insights on building products, AI, execution, money and the ideas behind what I’m creating.</p><div className="innerMeta"><b>€12+ / month</b><span>1 week free</span></div><a className="innerBtn" href={INNER_CIRCLE} target="_blank" rel="noreferrer">Join the Inner Circle <ArrowUpRight size={17}/></a></div></div><div className="innerRail"><span>BUILD</span><i>✦</i><span>CREATE</span><i>✦</i><span>THINK DEEPER</span><i>✦</i><span>SHIP</span></div></section><section className="support" id="support" aria-labelledby="support-title">
-  <div className="supportCopy">
-    <small>INDEPENDENT WORK</small>
-    <h2 id="support-title">Support my work.</h2>
-    <p>Help me keep building apps, making films and writing about the world we’re living in. Your support funds the tools, time and experiments behind what I create.</p>
-  </div>
-  <div className="supportActions">
-    <div className="supportOption">
-      <a className="supportbtn coffeeSupport" href={COFFEE} target="_blank" rel="noreferrer"><Coffee size={18} aria-hidden="true"/> Buy me a coffee <ArrowUpRight size={17} aria-hidden="true"/></a>
-      <p className="supportCaption">A small, one-off contribution via Buy Me a Coffee.</p>
-    </div>
-    <div className="supportOption">
-      <a className="supportbtn" href={STRIPE} target="_blank" rel="noreferrer"><Heart size={18} aria-hidden="true"/> Support my work <ArrowUpRight size={17} aria-hidden="true"/></a>
-      <p className="supportCaption">Monthly support from €10. Adjust your amount on Stripe.</p>
-    </div>
-  </div>
-</section><section className="section about" id="about"><div className="quote">“I’m less interested in looking like a builder than in <em>building.</em>”</div><div className="aboutgrid"><div className="aboutintro"><small>ABOUT JANE</small><h2>I work where product, engineering and real human problems meet.</h2><img className="aboutphoto" src="/Img2.png" alt="Jane Duru"/></div><div className="aboutcopy"><p>I’m Jane Duru, a software engineer, automation specialist and co-founder of Zemio Labs. My work spans fintech, payments, SaaS, technical support and customer enablement. I’ve designed and delivered 60+ automations and build practical web and mobile products from idea to release.</p><p>Before software became my focus, my journey moved through medical studies and finance. That range shaped how I approach technology today - with an understanding of people, systems, business and the problems connecting them.</p><p>Today I’m exploring AI developer tooling, building consumer and business products, and writing about technology, money and society. I’m interested in opportunities where technical execution, product judgement and business outcomes matter together.</p></div></div></section><section className="consult"><div><small>LET’S WORK TOGETHER</small><h2>Have a problem<br/>worth solving?</h2><p>I’m open to remote roles, contract engineering, AI automation engagements, fintech and SaaS technical enablement, product collaborations, speaking and podcast invitations. Tell me what you are building or what your team needs to solve.</p></div><div className="consultactions"><a className="pill cream" href={CAL} target="_blank" rel="noreferrer">Book a 30-min consultation <ArrowUpRight size={16}/></a><a className="message" href={EMAIL}><Mail size={16}/> Send me a message</a></div></section><footer><a className="jd" href="#top">JD<span>.</span></a><div className="footlinks"><a href={SUBSTACK} target="_blank" rel="noreferrer">Substack</a><a href={X} target="_blank" rel="noreferrer">X</a><a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a><a href={YOUTUBE} target="_blank" rel="noreferrer">YouTube</a></div><span>Jane Duru © 2026</span></footer></main>};function Service({n,title,children}){return <article className="servicecard"><small>{n}</small><h3>{title}</h3><p>{children}</p></article>}
+import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, CreditCard } from 'lucide-react';
+import './PortfolioHierarchy.css';
+import BooksShelf from './BooksShelf';
 
+const links = {
+  calendar: 'https://calendly.com/janeezyofficial/30min',
+  email: 'mailto:janeezyofficial@gmail.com?subject=Working%20with%20Jane%20Duru',
+  stripe: 'https://buy.stripe.com/4gMeVe3vqe2AfMdbXK0x200',
+  linkedin: 'https://www.linkedin.com/in/janeezy',
+  github: 'https://github.com/janeezy',
+  x: 'https://x.com/iamjaneezy',
+  youtube: 'https://www.youtube.com/@Iamjaneezy',
+  coffee: 'https://buymeacoffee.com/janeezyoffb',
+  substack: 'https://janeezyofficial.substack.com/',
+  affirm: 'https://www.youtube.com/@iaffirmitnow',
+  riddle: 'https://www.youtube.com/@theriddleplayground',
+  membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
+  post: 'https://x.com/iamjaneezy/status/2128420606093697471'
+};
+const nav = [['services','Expertise'],['work','Products'],['writing','Insights'],['about','About'],['youtube','Creative work']];
+const capabilities = [
+  { icon: Workflow, title: 'AI & workflow automation', desc: 'Replace repetitive operations with reliable workflows, routing, reporting and AI-assisted tools.', tags: ['Business processes','Integrations','Support operations'] },
+  { icon: Code2, title: 'Product engineering', desc: 'Design, build and ship web and mobile applications, internal tools and SaaS MVPs.', tags: ['Frontend & mobile','Product discovery','Testing & delivery'] },
+  { icon: CreditCard, title: 'Fintech & technical solutions', desc: 'Investigate payment and API issues, improve merchant experiences and connect customers with engineering.', tags: ['Payments','Technical enablement','API troubleshooting'] }
+];
+const channels = [
+  { id: 'janeezy', name: 'Janeezy', type: 'FILM & COMMENTARY', desc: 'Cinematic stories about AI, work, money and being human.', href: links.youtube },
+  { id: 'riddle-channel', name: 'The Riddle Playground', type: 'INTERACTIVE ENTERTAINMENT', desc: 'Original riddles, animated characters and playful problem-solving.', href: links.riddle },
+  { id: 'i-affirm-it-now', name: 'I Affirm It Now', type: 'MUSIC & AFFIRMATIONS', desc: 'Original music for confidence, abundance and personal growth.', href: links.affirm }
+];
+const stack = ['React','React Native','Next.js','TypeScript','JavaScript','Expo','Tailwind CSS','REST APIs','Webhooks','Git','CI/CD','QA & testing','Jira','Confluence'];
+
+function External({href, children, className = 'textLink'}) {
+  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true"/></a>;
+}
+function Chips({items}) {
+  return <ul className="chips">{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
+function Socials() {
+  return <div className="socialrow" aria-label="Social profiles">
+    <a href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a>
+    <a href={links.github} target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a>
+    <a href={links.x} target="_blank" rel="noreferrer">X</a>
+    <a href={links.substack} target="_blank" rel="noreferrer">Substack</a>
+  </div>;
+}
+function Heading({eyebrow, title, description}) {
+  return <header><div><small>{eyebrow}</small><h2>{title}</h2></div>{description && <p>{description}</p>}</header>;
+}
+export default function PortfolioV2() {
+  const [email,setEmail] = useState('');
+  const [status,setStatus] = useState('idle');
+  const [menuOpen,setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const reveal = (i=0) => reduceMotion ? {} : {initial:{opacity:0,y:14},whileInView:{opacity:1,y:0},viewport:{once:true,amount:0.12},transition:{duration:.48,delay:Math.min(i*.07,.18),ease:[.22,1,.36,1]}};
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = e => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown',close);
+    return () => window.removeEventListener('keydown',close);
+  },[menuOpen]);
+  const join = async e => {
+    e.preventDefault();
+    if (status === 'loading') return;
+    setStatus('loading');
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/zemiolabs@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email,product:'AfterFight early access',_subject:'AfterFight early access',_captcha:'false'})});
+      if(!r.ok) throw new Error('Waitlist request failed');
+      setEmail('');setStatus('success');
+    } catch {setStatus('error');}
+  };
+  return <main className="v2" id="top">
+    <a className="skip" href="#services">Skip to expertise</a>
+    <div className="navBar">
+      <nav className="shell" aria-label="Main navigation">
+        <a className="jd" href="#top" aria-label="Jane Duru, home">JD<span>.</span></a>
+        <div className="links">{nav.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</div>
+        <External className="pill dark navConsult" href={links.calendar}>Work with me</External>
+        <button className="menuBtn" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<CloseIcon size={25}/>:<Menu size={25}/>}</button>
+        {menuOpen && <div className="mobileMenu" id="mobile-menu">{[...nav,['books','Books'],['support','Support']].map(([id,label])=><a key={id} href={'#'+id} onClick={()=>setMenuOpen(false)}>{label}</a>)}<a className="pill dark" href={links.calendar} target="_blank" rel="noreferrer" onClick={()=>setMenuOpen(false)}>Work with me <ArrowUpRight size={15}/></a></div>}
+      </nav>
+    </div>
+
+    <section className="hero shell" aria-label="Introduction">
+      <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.55}})}>
+        <span className="name">Jane Duru · Co-founder, Zemio Labs</span>
+        <span className="eyebrow">Software engineering · AI automation · fintech</span>
+        <h1>I build things<br/><em>people use.</em></h1>
+        <p className="lede">I turn complex business problems into practical software, from web and mobile products to automation and payment solutions.</p>
+        <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
+        <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#work">Explore my products ↓</a></div>
+        <Socials/>
+      </motion.div>
+      <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.65,delay:.1}})}>
+        <img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/>
+        <div className="portraitCaption"><span>Engineer. Founder. Writer.</span><span>Lisbon · Worldwide</span></div>
+      </motion.div>
+    </section>
+
+    <div className="proofStrip shell" aria-label="Selected career evidence">
+      <div><strong>60+</strong><span>Automations designed and delivered</span></div>
+      <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
+      <div><strong>Fintech + SaaS</strong><span>Cross-functional technical experience</span></div>
+    </div>
+
+    <section className="section" id="services">
+      <Heading eyebrow="01 / Work with me" title="Where I make an impact." description="Engineering and operational expertise for companies building better products and systems."/>
+      <div className="capGrid">{capabilities.map((c,i)=><motion.article className="capCard" key={c.title} {...reveal(i)}>
+        <div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/>
+      </motion.article>)}</div>
+      <div className="stack" id="expertise"><span className="kicker">Technical toolkit</span><Chips items={stack}/></div>
+      <div className="workCta"><p>Employer and client details remain confidential.</p><External href={links.calendar}>Discuss a project or role</External></div>
+    </section>
+
+    <section className="section" id="work">
+      <Heading eyebrow="02 / Selected products" title="From ideas to execution." description="Shipped work, experiments and products in development."/>
+      <div className="productGrid">
+        <motion.article className="productCard run" {...reveal()}>
+          <div><span className="kicker">Current exploration · Zemio Labs</span><h3>Runveriq</h3><p>Developer tooling to surface the hidden costs of repeated AI coding loops and help teams understand where their budget goes.</p><Chips items={['Developer tools','AI economics','Cost visibility']}/></div>
+          <div className="runArt" aria-hidden="true"><div className="signal"><span>AI coding loops</span><span>↻</span></div><div className="bar"><i/></div><div className="signal"><span>Cost visibility</span><span>↗</span></div><div className="bar"><i/></div><small style={{color:'#bcc4b9'}}>Concept illustration · not live metrics</small></div>
+        </motion.article>
+        <motion.article className="productCard riddle" {...reveal(1)}><span className="kicker">Creative product · In development</span><h3>The Riddle Playground</h3><p>Riddles, published books and animated characters, with an interactive web experience in development.</p><Chips items={['Edutainment','Interactive web']}/><External href={links.riddle}>Explore the channel</External></motion.article>
+        <motion.article className="productCard after" {...reveal(2)}><div className="garden" aria-hidden="true"><span>✿</span><span>❀</span><span>✦</span></div><span className="kicker">Early access · Zemio Labs</span><h3>AfterFight</h3><p>A relationship product designed to help couples reconnect after difficult moments.</p><details className="waitlist"><summary>Join the early access list</summary><form onSubmit={join}><input aria-label="Email address for AfterFight waitlist" required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email address"/><button disabled={status==='loading'}>{status==='loading'?'Joining…':'Join waitlist'}</button></form><div className="formNote" role="status">{status==='success'?"You’re on the early list.":status==='error'?'Please try again.':''}</div></details></motion.article>
+        <motion.article className="productCard ohh" {...reveal()}><div><span className="kicker">Shipped · Closed</span><h3>Ohh</h3><Chips items={['iOS','Android','Revenue']}/></div><p>A consumer relationship app launched on both mobile platforms, acquired users and earned revenue before we closed it. Building includes knowing when to move on.</p></motion.article>
+      </div>
+    </section>
+
+    <section className="section" id="writing">
+      <Heading eyebrow="03 / Writing & perspectives" title="Ideas worth questioning."/>
+      <div className="insightGrid">
+        <motion.article className="insightCard xpost" id="featured-x" {...reveal()}>
+          <div><span className="kicker">Featured perspective · X</span><h3>The real cost of AI coding.</h3><p>Why repeated coding attempts, token consumption and hidden costs deserve a closer look.</p><div className="metrics"><div><strong>71,840</strong><span>views</span></div><div><strong>1,267</strong><span>likes</span></div></div><div className="snapshot">Engagement snapshot · 5 December 2026</div></div>
+          <External className="pill acid" href={links.post}>Read the original post</External>
+        </motion.article>
+        <motion.article className="insightCard" {...reveal(1)}><div><span className="kicker">Substack · Essays</span><h3>The Uncomfortable Question.</h3><p>Independent writing on technology, startups, money, relationships, human behaviour and the systems shaping our lives.</p></div><External className="pill dark" href={links.substack}>Read &amp; subscribe</External></motion.article>
+      </div>
+    </section>
+
+    <section className="section" id="about">
+      <motion.div className="aboutGrid" {...reveal()}><img src="/Img2.png" alt="Jane Duru" loading="lazy"/><div><span className="kicker">04 / About me</span><h2>More than one discipline.</h2><p>My path through medical studies, finance and technology taught me to see the people, business decisions and systems behind a technical problem. Today, I bring that perspective to engineering and building products at Zemio Labs.</p></div></motion.div>
+      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>I'm open to engineering roles, automation engagements, fintech and SaaS technical solutions, product collaborations and speaking opportunities.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
+    </section>
+
+    <section className="section" id="youtube">
+      <Heading eyebrow="05 / Creative work" title="Beyond the code." description="Three independent channels exploring ideas through film, play and music."/>
+      <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
+    </section>
+
+    <BooksShelf/>
+
+    <section className="supportBlock" id="support">
+      <div className="shell supportGrid">
+        <div><span className="kicker">Independent work</span><h2>Support what I build.</h2><p>Help fund new products, films, writing and experiments.</p><div className="actions"><External className="pill" href={links.coffee}><Coffee size={16}/> Buy me a coffee</External><External className="pill dark" href={links.stripe}><Heart size={16}/> Monthly support</External></div></div>
+        <div><span className="kicker">Private membership</span><h2>Jane’s Inner Circle.</h2><p>Insights for builders and creators. €12+ per month, with a one-week free trial.</p><External href={links.membership}>Join the Inner Circle</External></div>
+      </div>
+    </section>
+    <footer className="shell"><a className="jd" href="#top">JD<span>.</span></a><Socials/><span>Jane Duru © 2026</span></footer>
+  </main>;
+}
