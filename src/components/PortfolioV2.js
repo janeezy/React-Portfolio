@@ -19,6 +19,8 @@ const links = {
   youtube: 'https://www.youtube.com/@Iamjaneezy',
   coffee: 'https://buymeacoffee.com/janeezyoffb',
   substack: 'https://janeezyofficial.substack.com/',
+  subscribe: 'https://janeezyofficial.substack.com/subscribe',
+  featuredArticle: 'https://janeezyofficial.substack.com/p/ai-is-making-us-more-productive-so',
   affirm: 'https://www.youtube.com/@iaffirmitnow',
   riddle: 'https://www.youtube.com/@theriddleplayground',
   riddleTikTok: 'https://www.tiktok.com/@theriddleplayground',
@@ -26,7 +28,7 @@ const links = {
   membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
   post: 'https://x.com/iamjaneezy/status/2128420606093697471'
 };
-const nav = [['services','Expertise'],['evidence','Portfolio'],['experience','CVs'],['engagements','Consulting'],['work','Ventures'],['youtube','Creative studio']];
+const nav = [['services','Expertise'],['evidence','Portfolio'],['experience','CVs'],['engagements','Consulting'],['work','Ventures'],['writing','Writing'],['youtube','Creative studio']];
 const capabilities = [
   { icon: Code2, title: 'Frontend & mobile engineering', desc: 'Build accessible, responsive web and mobile experiences, internal tools and SaaS products from idea to release.', tags: ['React','React Native','TypeScript','MVP development'], sample:'frontend' },
   { icon: Workflow, title: 'AI & business automation', desc: 'Remove repetitive work with integrations, intelligent routing, reporting and AI-assisted operational workflows.', tags: ['Workflow design','Webhooks','Internal tools','Process improvement'], sample:'automation' },
@@ -102,7 +104,7 @@ export default function PortfolioV2() {
         <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','Technical support','Automation','Technical writing','Video & motion','Customer success','Fintech','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
         <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
         <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
-        <Socials/>{!reduceMotion&&<button className="replayIntro" onClick={()=>setIntro(true)}>↻ Replay cinematic intro</button>}
+        <Socials/><a className="heroNewsletter" href={links.subscribe} target="_blank" rel="noreferrer"><Mail size={16}/> Subscribe to my newsletter <ArrowUpRight size={14}/></a>{!reduceMotion&&<button className="replayIntro" onClick={()=>setIntro(true)}>↻ Replay cinematic intro</button>}
       </motion.div>
       <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.8,delay:intro?2.2:.1}})}>
         <div className="portraitFrame"><img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/><span className="portraitSpark" aria-hidden="true">✦</span><span className="portraitOrbit" aria-hidden="true">BUILD · SHIP · CREATE</span></div>
@@ -118,6 +120,30 @@ export default function PortfolioV2() {
     </div>
 
     <div className="pathGrid shell" aria-label="Choose your path"><a href="#experience"><div>Recruiting Jane?<span>Experience &amp; downloadable CVs</span></div><ArrowUpRight size={20}/></a><a href="#engagements"><div>Need a consultant?<span>Automation, product &amp; technical services</span></div><ArrowUpRight size={20}/></a><a href="#youtube"><div>Commission creative work<span>Video, content &amp; motion</span></div><ArrowUpRight size={20}/></a></div>
+
+    <section className="section audienceSection" id="writing" aria-labelledby="audience-title">
+      <header><div><small>PUBLIC VOICE / WRITING &amp; CONVERSATION</small><h2 id="audience-title">Ideas that travel.</h2></div><p>I build technology, question the systems around it and share what I learn in public. Join the conversation or get the deeper story in your inbox.</p></header>
+      <div className="audienceGrid">
+        <motion.article className="audiencePost" id="featured-x" {...reveal()}>
+          <div className="audienceLabel"><span className="audiencePlatform">𝕏</span><span>FEATURED POST · @Iamjaneezy</span><span className="audienceSpark" aria-hidden="true">✦</span></div>
+          <h3>The real cost of AI coding.</h3>
+          <blockquote>“The AI coding industry is becoming increasingly ridiculous.”</blockquote>
+          <p>Every generation, review and correction costs tokens. My post questions whether AI is delivering genuine productivity or creating a new cycle of spending.</p>
+          <div className="audienceNumbers"><div><strong>71,840</strong><span>Views</span></div><div><strong>1,267</strong><span>Likes</span></div></div>
+          <small className="audienceDate">Engagement snapshot · 5 December 2026</small>
+          <div className="audienceActions"><External className="pill acid" href={links.post}>Read the original post</External><External className="audienceFollow" href={links.x}>Follow me on X</External></div>
+        </motion.article>
+        <motion.article className="audienceNewsletter" {...reveal(1)}>
+          <div className="audienceLabel"><span className="audiencePlatform"><Mail size={23}/></span><span>SUBSTACK · THE UNCOMFORTABLE QUESTION</span><span className="audienceSpark" aria-hidden="true">✷</span></div>
+          <h3>Think deeper.<br/>Question more.</h3>
+          <p>Essays on AI, money, startups, founder life, relationships, power and humanity. Independent thinking for curious people.</p>
+          <a className="audienceArticle" href={links.featuredArticle} target="_blank" rel="noreferrer"><span>FEATURED ESSAY</span><strong>AI Is Making Us More Productive. So Why Are We Working Harder?</strong><span className="audienceRead">Read the essay <ArrowUpRight size={15}/></span></a>
+          <div className="audienceActions"><External className="pill dark" href={links.subscribe}>Subscribe on Substack</External><External className="audienceFollow" href={links.substack}>Explore the publication</External></div>
+        </motion.article>
+      </div>
+      <div className="audienceContact"><span><strong>Let's continue the conversation.</strong> Open to interviews, podcasts, editorial collaborations and speaking opportunities.</span><External className="pill dark" href={links.calendar}>Invite me to collaborate</External></div>
+    </section>
+
     <section className="section" id="services">
       <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, a focused project or a consulting engagement."/>
       <div className="capGrid">{capabilities.map((c,i)=><motion.article className="capCard" key={c.title} {...reveal(i)}>
@@ -139,17 +165,6 @@ export default function PortfolioV2() {
         <motion.article className="productCard riddle" {...reveal(1)}><span className="kicker">Interactive entertainment</span><h3>The Riddle Playground</h3><div className="productState"><span><i/> Web app in development</span><span className="live"><i/> Channels &amp; books live</span></div><div className="productVisual riddleArt" aria-hidden="true"><b>?</b><b>!</b></div><p>Original riddles, animated characters and three published books. The interactive web app is in development; the YouTube and TikTok channels and books are already live.</p><div className="productLinks"><External className="pill" href={links.riddle}>YouTube</External><External className="pill" href={links.riddleTikTok}>TikTok</External><External className="pill" href={links.riddleBooks}>Find books on Amazon</External></div><ProductWaitlist product="The Riddle Playground"/></motion.article>
         <motion.article className="productCard after" {...reveal(2)}><span className="kicker">Zemio Labs · In production</span><h3>AfterFight</h3><div className="productState"><span><i/> In production · pre-launch</span></div><div className="productVisual afterArt" aria-hidden="true"><span className="flower">✿</span><span className="flower">❀</span><span className="flower">✦</span><strong>Find your<br/>way back.</strong></div><p>A relationship product designed to help couples reconnect after difficult moments.</p><ProductWaitlist product="AfterFight"/></motion.article>
         <motion.article className="productCard ohh" {...reveal()}><div><span className="kicker">Shipped · Closed</span><h3>Ohh</h3><Chips items={['iOS','Android','Revenue']}/></div><p>A consumer relationship app launched on both mobile platforms, acquired users and earned revenue before we closed it. Building includes knowing when to move on.</p></motion.article>
-      </div>
-    </section>
-
-    <section className="section" id="writing">
-      <Heading eyebrow="04 / Writing & perspectives" title="Ideas worth questioning."/>
-      <div className="insightGrid">
-        <motion.article className="insightCard xpost" id="featured-x" {...reveal()}>
-          <div><span className="kicker">Featured perspective · X</span><h3>The real cost of AI coding.</h3><p>Why repeated coding attempts, token consumption and hidden costs deserve a closer look.</p><div className="metrics"><div><strong>71,840</strong><span>views</span></div><div><strong>1,267</strong><span>likes</span></div></div><div className="snapshot">Engagement snapshot · 5 December 2026</div></div>
-          <External className="pill acid" href={links.post}>Read the original post</External>
-        </motion.article>
-        <motion.article className="insightCard" {...reveal(1)}><div><span className="kicker">Substack · Essays</span><h3>The Uncomfortable Question.</h3><p>Independent writing on technology, startups, money, relationships, human behaviour and the systems shaping our lives.</p></div><External className="pill dark" href={links.substack}>Read &amp; subscribe</External></motion.article>
       </div>
     </section>
 
