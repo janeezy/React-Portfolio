@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X a
 import './PortfolioHierarchy.css';
 import './PortfolioStudio.css';
 import BooksShelf from './BooksShelf';
+import EvidenceStudio from './EvidenceStudio';
 
 const links = {
   calendar: 'https://calendly.com/janeezyofficial/30min',
@@ -20,7 +21,7 @@ const links = {
   membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
   post: 'https://x.com/iamjaneezy/status/2128420606093697471'
 };
-const nav = [['services','Hire me'],['work','Products'],['writing','Writing'],['youtube','Creative studio'],['about','About']];
+const nav = [['services','Hire me'],['evidence','Proof of work'],['experience','Experience'],['work','Products'],['writing','Writing'],['youtube','Creative studio']];
 const capabilities = [
   { icon: Code2, title: 'Frontend & mobile engineering', desc: 'Build accessible, responsive web and mobile experiences, internal tools and SaaS products from idea to release.', tags: ['React','React Native','TypeScript','MVP development'] },
   { icon: Workflow, title: 'AI & business automation', desc: 'Remove repetitive work with integrations, intelligent routing, reporting and AI-assisted operational workflows.', tags: ['Workflow design','Webhooks','Internal tools','Process improvement'] },
@@ -34,7 +35,7 @@ const channels = [
   { id: 'riddle-channel', name: 'The Riddle Playground', type: 'INTERACTIVE ENTERTAINMENT', desc: 'Original riddles, animated characters and playful problem-solving.', href: links.riddle },
   { id: 'i-affirm-it-now', name: 'I Affirm It Now', type: 'MUSIC & AFFIRMATIONS', desc: 'Original music for confidence, abundance and personal growth.', href: links.affirm }
 ];
-const stack = ['React','React Native','Next.js','TypeScript','JavaScript','Expo','Tailwind CSS','REST APIs','Webhooks','Git','CI/CD','QA & testing','Jira','Confluence','Supabase','Stripe','CapCut','AI filmmaking tools'];
+const stack = ['React','React Native','Next.js','TypeScript','JavaScript','Expo','Tailwind CSS','REST APIs','Webhooks','Git','CI/CD','QA & testing','Jira','Confluence','Jira Service Management','Rovo','GitLab','Jest','React Testing Library','Figma','Supabase','Stripe','CapCut','AI filmmaking tools'];
 
 function External({href, children, className = 'textLink'}) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true"/></a>;
@@ -106,7 +107,7 @@ export default function PortfolioV2() {
         <p className="lede">I turn complex ideas into useful software, smarter operations and compelling digital experiences. From frontend engineering to technical support, automation and creative production, I bring technology and people together.</p>
         <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','Technical support','Automation','Technical writing','Video & motion','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
         <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
-        <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#services">Explore my expertise ↓</a></div>
+        <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
         <Socials/>
       </motion.div>
       <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.65,delay:.1}})}>
@@ -116,22 +117,24 @@ export default function PortfolioV2() {
     </section>
 
     <div className="proofStrip shell" aria-label="Selected career evidence">
-      <div><strong>60+</strong><span>Automations designed and delivered</span></div>
+      <div><strong>60+</strong><span>Automation initiatives across delivery &amp; roadmap</span></div>
       <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
-      <div><strong>Fintech + SaaS</strong><span>Cross-functional technical experience</span></div>
+      <div><strong>Finance + Tech</strong><span>Commercial, technical &amp; customer expertise</span></div>
     </div>
 
     <section className="section" id="services">
-      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, bring me in as a consultant, or collaborate on a project."/>
+      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, bring me in as a consultant, or collaborate on a project. My finance and commercial background also supports customer success, business development and account management."/>
       <div className="capGrid">{capabilities.map((c,i)=><motion.article className="capCard" key={c.title} {...reveal(i)}>
         <div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/>
       </motion.article>)}</div>
       <div className="stack" id="expertise"><span className="kicker">Technical toolkit</span><Chips items={stack}/></div>
-      <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting.</p><External href={links.calendar}>Discuss a project or role</External></div>
+      <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting, subject to agreed availability and existing commitments.</p><External href={links.calendar}>Discuss a project or role</External></div>
     </section>
 
+    <EvidenceStudio/>
+
     <section className="section" id="work">
-      <Heading eyebrow="02 / Selected products" title="From ideas to execution." description="Shipped work, experiments and products in development."/>
+      <Heading eyebrow="03 / Selected products" title="From ideas to execution." description="Shipped work, experiments and products in development."/>
       <div className="productGrid">
         <motion.article className="productCard run" {...reveal()}>
           <div><span className="kicker">Current exploration · Zemio Labs</span><h3>Runveriq</h3><p>Developer tooling to surface the hidden costs of repeated AI coding loops and help teams understand where their budget goes.</p><Chips items={['Developer tools','AI economics','Cost visibility']}/></div>
@@ -144,7 +147,7 @@ export default function PortfolioV2() {
     </section>
 
     <section className="section" id="writing">
-      <Heading eyebrow="03 / Writing & perspectives" title="Ideas worth questioning."/>
+      <Heading eyebrow="04 / Writing & perspectives" title="Ideas worth questioning."/>
       <div className="insightGrid">
         <motion.article className="insightCard xpost" id="featured-x" {...reveal()}>
           <div><span className="kicker">Featured perspective · X</span><h3>The real cost of AI coding.</h3><p>Why repeated coding attempts, token consumption and hidden costs deserve a closer look.</p><div className="metrics"><div><strong>71,840</strong><span>views</span></div><div><strong>1,267</strong><span>likes</span></div></div><div className="snapshot">Engagement snapshot · 5 December 2026</div></div>
@@ -155,12 +158,12 @@ export default function PortfolioV2() {
     </section>
 
     <section className="section" id="about">
-      <motion.div className="aboutGrid" {...reveal()}><img src="/Img2.png" alt="Jane Duru" loading="lazy"/><div><span className="kicker">04 / About me</span><h2>More than one discipline.</h2><p>My path through medical studies, finance and technology taught me to see the people, business decisions and systems behind a technical problem. Today, I bring that perspective to engineering and building products at Zemio Labs.</p></div></motion.div>
-      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>Open to frontend and mobile engineering, technical support, technical writing, automation consulting, creative production, product collaborations and speaking opportunities.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
+      <motion.div className="aboutGrid" {...reveal()}><img src="/Img2.png" alt="Jane Duru" loading="lazy"/><div><span className="kicker">About me</span><h2>More than one discipline.</h2><p>My path through medical studies, finance and technology taught me to see the people, business decisions and systems behind a technical problem. Today, I bring that perspective to engineering and building products at Zemio Labs.</p></div></motion.div>
+      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>Open to frontend and mobile engineering, technical support, technical writing, customer success, commercial technology roles, automation consulting, creative production, product collaborations and speaking opportunities.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
     </section>
 
     <section className="section" id="youtube">
-      <Heading eyebrow="05 / Creative work" title="Beyond the code." description="A creative portfolio across film, video editing, animated content, music and digital storytelling."/>
+      <Heading eyebrow="Creative work" title="Beyond the code." description="A creative portfolio across film, video editing, animated content, music and digital storytelling."/>
       <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
       <div className="creativeSample"><div><strong>Video, animation &amp; GIF production</strong><p>Explore my channels for examples of story development, editing, motion, short-form video and cinematic production.</p></div><div><strong>Creative consulting &amp; content development</strong><p>Available for commissioned digital content, explainers, visual storytelling and creative projects.</p><External href={links.calendar}>Discuss a creative brief</External></div></div>
     </section>
