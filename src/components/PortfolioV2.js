@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion, useScroll } from 'framer-motion';
-import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, CreditCard, Headphones, FileText, Video } from 'lucide-react';
+import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, CreditCard, Headphones, FileText, Video, TrendingUp, Palette } from 'lucide-react';
 import './PortfolioHierarchy.css';
 import './PortfolioStudio.css';
 import BooksShelf from './BooksShelf';
 import EvidenceStudio from './EvidenceStudio';
+import './PortfolioEditorial.css';
 
 const links = {
   calendar: 'https://calendly.com/janeezyofficial/30min',
@@ -21,14 +22,16 @@ const links = {
   membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
   post: 'https://x.com/iamjaneezy/status/2128420606093697471'
 };
-const nav = [['services','Hire me'],['evidence','Proof of work'],['experience','Experience'],['work','Products'],['writing','Writing'],['youtube','Creative studio']];
+const nav = [['services','Expertise'],['evidence','Portfolio'],['experience','CVs'],['engagements','Consulting'],['work','Ventures'],['youtube','Creative studio']];
 const capabilities = [
-  { icon: Code2, title: 'Frontend & mobile engineering', desc: 'Build accessible, responsive web and mobile experiences, internal tools and SaaS products from idea to release.', tags: ['React','React Native','TypeScript','MVP development'] },
-  { icon: Workflow, title: 'AI & business automation', desc: 'Remove repetitive work with integrations, intelligent routing, reporting and AI-assisted operational workflows.', tags: ['Workflow design','Webhooks','Internal tools','Process improvement'] },
-  { icon: Headphones, title: 'Technical support & enablement', desc: 'Investigate complex issues, reproduce bugs, troubleshoot APIs and translate technical problems into clear solutions for customers and engineers.', tags: ['Technical support','Escalations','API debugging','Customer enablement'] },
-  { icon: CreditCard, title: 'Fintech & payment consulting', desc: 'Bring financial services experience and technical knowledge to payment integrations, transaction investigations and merchant operations.', tags: ['Payments','Fintech','SaaS','Technical consulting'] },
-  { icon: FileText, title: 'Technical writing & documentation', desc: 'Make complex products easier to understand with practical guides, onboarding resources, knowledge bases and clear technical explanations.', tags: ['Help centres','SOPs','Product documentation','Tutorials'] },
-  { icon: Video, title: 'Creative production & video editing', desc: 'Develop stories, edit videos and create animated GIFs, short-form content and AI-assisted cinematic productions for digital audiences.', tags: ['Video editing','Motion & GIFs','Storyboarding','Content creation'] }
+  { icon: Code2, title: 'Frontend & mobile engineering', desc: 'Build accessible, responsive web and mobile experiences, internal tools and SaaS products from idea to release.', tags: ['React','React Native','TypeScript','MVP development'], sample:'frontend' },
+  { icon: Workflow, title: 'AI & business automation', desc: 'Remove repetitive work with integrations, intelligent routing, reporting and AI-assisted operational workflows.', tags: ['Workflow design','Webhooks','Internal tools','Process improvement'], sample:'automation' },
+  { icon: Headphones, title: 'Technical support & enablement', desc: 'Investigate complex issues, reproduce bugs, troubleshoot APIs and translate technical problems into clear solutions for customers and engineers.', tags: ['Technical support','Escalations','API debugging','Customer enablement'], sample:'automation' },
+  { icon: CreditCard, title: 'Fintech & payment consulting', desc: 'Bring financial services experience and technical knowledge to payment integrations, transaction investigations and merchant operations.', tags: ['Payments','Fintech','SaaS','Technical consulting'], sample:'payments' },
+  { icon: FileText, title: 'Technical writing & documentation', desc: 'Make complex products easier to understand with practical guides, onboarding resources, knowledge bases and clear technical explanations.', tags: ['Help centres','SOPs','Product documentation','Tutorials'], sample:'writing' },
+  { icon: Video, title: 'Creative production & video editing', desc: 'Develop stories, edit videos and create animated GIFs, short-form content and AI-assisted cinematic productions for digital audiences.', tags: ['Video editing','Motion & GIFs','Storyboarding','Content creation'], sample:'creative' },
+  { icon: TrendingUp, title: 'Customer success & commercial growth', desc: 'Lead consultative sales, account management, client retention, onboarding and business development with a financial services background.', tags: ['B2B sales','Retention','Account management','Digital assets'], sample:'commercial' },
+  { icon: Palette, title: 'Digital content & product consulting', desc: 'Combine product strategy, UX writing, content development, brand storytelling and practical implementation for teams bringing ideas to market.', tags: ['Product strategy','UX writing','Content strategy','Consulting'], sample:'creative' }
 ];
 const channels = [
   { id: 'janeezy', name: 'Janeezy', type: 'FILM & COMMENTARY', desc: 'Cinematic stories about AI, work, money and being human.', href: links.youtube },
@@ -102,10 +105,10 @@ export default function PortfolioV2() {
     <section className="hero shell" aria-label="Introduction">
       <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.55}})}>
         <span className="name">Jane Duru · Co-founder, Zemio Labs</span>
-        <span className="eyebrow">Engineer · Consultant · Writer · Creative technologist</span>
-        <h1>I build. I solve.<br/><em>I create.</em></h1>
-        <p className="lede">I turn complex ideas into useful software, smarter operations and compelling digital experiences. From frontend engineering to technical support, automation and creative production, I bring technology and people together.</p>
-        <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','Technical support','Automation','Technical writing','Video & motion','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
+        <span className="eyebrow">Software engineer · Automation consultant · Technical & creative specialist</span>
+        <h1>Build better.<br/>Work smarter.<br/><em>Make it matter.</em></h1>
+        <p className="lede">I help businesses build software, automate operations, solve technical problems and communicate better. I bring hands-on engineering, commercial experience and creative execution to the same table.</p>
+        <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','Technical support','Automation','Technical writing','Video & motion','Customer success','Fintech','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
         <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
         <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
         <Socials/>
@@ -117,15 +120,16 @@ export default function PortfolioV2() {
     </section>
 
     <div className="proofStrip shell" aria-label="Selected career evidence">
-      <div><strong>60+</strong><span>Automation initiatives across delivery &amp; roadmap</span></div>
+      <div><strong>45 live</strong><span>60+ automation initiatives including roadmap</span></div>
       <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
-      <div><strong>Finance + Tech</strong><span>Commercial, technical &amp; customer expertise</span></div>
+      <div><strong>15+</strong><span>Technical documentation resources</span></div>
     </div>
 
+    <div className="pathGrid shell" aria-label="Choose your path"><a href="#experience"><div>Recruiting Jane?<span>Experience &amp; downloadable CVs</span></div><ArrowUpRight size={20}/></a><a href="#engagements"><div>Need a consultant?<span>Automation, product &amp; technical services</span></div><ArrowUpRight size={20}/></a><a href="#youtube"><div>Commission creative work<span>Video, content &amp; motion</span></div><ArrowUpRight size={20}/></a></div>
     <section className="section" id="services">
-      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, bring me in as a consultant, or collaborate on a project. My finance and commercial background also supports customer success, business development and account management."/>
+      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, a focused project or a consulting engagement."/>
       <div className="capGrid">{capabilities.map((c,i)=><motion.article className="capCard" key={c.title} {...reveal(i)}>
-        <div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/>
+        <div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/><a className="textLink" href={'#sample-'+c.sample}>Explore evidence <ArrowUpRight size={13}/></a>
       </motion.article>)}</div>
       <div className="stack" id="expertise"><span className="kicker">Technical toolkit</span><Chips items={stack}/></div>
       <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting, subject to agreed availability and existing commitments.</p><External href={links.calendar}>Discuss a project or role</External></div>
@@ -165,7 +169,7 @@ export default function PortfolioV2() {
     <section className="section" id="youtube">
       <Heading eyebrow="Creative work" title="Beyond the code." description="A creative portfolio across film, video editing, animated content, music and digital storytelling."/>
       <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
-      <div className="creativeSample"><div><strong>Video, animation &amp; GIF production</strong><p>Explore my channels for examples of story development, editing, motion, short-form video and cinematic production.</p></div><div><strong>Creative consulting &amp; content development</strong><p>Available for commissioned digital content, explainers, visual storytelling and creative projects.</p><External href={links.calendar}>Discuss a creative brief</External></div></div>
+      <div className="creativeSample"><div><strong>Selected video work</strong><p>Browse my independent channels for full productions, short-form edits and original storytelling.</p><External href="https://youtu.be/miBDm8-smqY">Watch a selected music video</External></div><div><strong>Commission a production</strong><p>Explainers, animated GIFs, branded content, editing, scripts and visual storytelling.</p><External href={links.calendar}>Discuss a creative brief</External></div></div>
     </section>
 
     <BooksShelf/>
