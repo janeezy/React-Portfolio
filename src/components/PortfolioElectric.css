@@ -50,3 +50,11 @@ body{background:#f3f0e9}.v2{--navy:#191820;--teal:#5e45a5;--lime:#eaff70;--coral
 @media(min-width:761px) and (max-width:1250px){.v2 .links{display:none}.v2 .menuBtn{display:block}}
 @media(max-width:760px){.v2 .audienceGrid{grid-template-columns:1fr;gap:19px}.v2 .audienceContact{align-items:flex-start;flex-direction:column}.v2 .audienceSection{padding-block:37px}.v2 .audienceActions .pill{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.v2 .audienceSpark{animation:none}.v2 .audienceArticle:hover{transform:none}}
+
+/* Threads conversation card: a compact third platform beside the editorial features. */
+.v2 .audienceThreads{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1.15fr auto;align-items:center;gap:22px;min-width:0;background:#eaff70;color:#191820;border:1px solid #191820;border-radius:20px;padding:24px;box-shadow:5px 5px 0 #191820}
+.v2 .threadsIdentity{display:flex;align-items:center;gap:13px;min-width:0}.v2 .threadsIcon{width:53px;height:53px;flex:none;display:grid;place-items:center;background:#191820;color:#fff;border-radius:15px;font:800 35px/1 Manrope,sans-serif;transition:transform .25s}.v2 .audienceThreads:hover .threadsIcon{transform:rotate(-8deg)}
+.v2 .threadsKicker{font-size:10px;font-weight:800;letter-spacing:.07em}.v2 .audienceThreads h3{font-size:clamp(23px,2.7vw,34px);margin:5px 0;letter-spacing:-.05em}.v2 .audienceThreads p{margin:0;color:#3b4030;font-size:14px;line-height:1.6}.v2 .audienceThreads .pill{white-space:nowrap}
+@media(max-width:940px){.v2 .audienceThreads{grid-template-columns:1fr 1fr}.v2 .audienceThreads .pill{grid-column:1/-1;justify-self:start}}
+@media(max-width:760px){.v2 .audienceThreads{grid-template-columns:1fr;gap:12px;padding:20px}.v2 .audienceThreads .pill{width:100%;justify-self:stretch}}
+@media(prefers-reduced-motion:reduce){.v2 .audienceThreads:hover .threadsIcon{transform:none}}

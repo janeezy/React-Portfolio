@@ -16,6 +16,7 @@ const links = {
   linkedin: 'https://www.linkedin.com/in/janeezy',
   github: 'https://github.com/janeezy',
   x: 'https://x.com/iamjaneezy',
+  threads: 'https://www.threads.com/@iam_janeezy',
   youtube: 'https://www.youtube.com/@Iamjaneezy',
   coffee: 'https://buymeacoffee.com/janeezyoffb',
   substack: 'https://janeezyofficial.substack.com/',
@@ -57,6 +58,7 @@ function Socials() {
     <a href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a>
     <a href={links.github} target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a>
     <a href={links.x} target="_blank" rel="noreferrer">X</a>
+    <a href={links.threads} target="_blank" rel="noreferrer">Threads</a>
     <a href={links.substack} target="_blank" rel="noreferrer">Substack</a>
   </div>;
 }
@@ -139,6 +141,11 @@ export default function PortfolioV2() {
           <p>Essays on AI, money, startups, founder life, relationships, power and humanity. Independent thinking for curious people.</p>
           <a className="audienceArticle" href={links.featuredArticle} target="_blank" rel="noreferrer"><span>FEATURED ESSAY</span><strong>AI Is Making Us More Productive. So Why Are We Working Harder?</strong><span className="audienceRead">Read the essay <ArrowUpRight size={15}/></span></a>
           <div className="audienceActions"><External className="pill dark" href={links.subscribe}>Subscribe on Substack</External><External className="audienceFollow" href={links.substack}>Explore the publication</External></div>
+        </motion.article>
+        <motion.article className="audienceThreads" id="threads" {...reveal(2)}>
+          <div className="threadsIdentity"><span className="threadsIcon" aria-hidden="true">@</span><div><span className="threadsKicker">THREADS · @iam_janeezy</span><h3>Let's talk about it.</h3></div></div>
+          <p>Join my ongoing conversations about AI, money, work, startups, relationships and the things that make us human. Follow along, challenge an idea or share your perspective.</p>
+          <External className="pill dark" href={links.threads}>Follow me on Threads</External>
         </motion.article>
       </div>
       <div className="audienceContact"><span><strong>Let's continue the conversation.</strong> Open to interviews, podcasts, editorial collaborations and speaking opportunities.</span><External className="pill dark" href={links.calendar}>Invite me to collaborate</External></div>
