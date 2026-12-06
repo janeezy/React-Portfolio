@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion, useScroll } from 'framer-motion';
-import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, CreditCard, Headphones, FileText, Video, TrendingUp, Palette } from 'lucide-react';
+import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, Headphones, FileText, Video, TrendingUp } from 'lucide-react';
 import './PortfolioHierarchy.css';
 import './PortfolioStudio.css';
 import BooksShelf from './BooksShelf';
@@ -32,16 +32,12 @@ const links = {
 };
 const nav = [['services','Expertise'],['evidence','Portfolio'],['experience','CVs'],['engagements','Consulting'],['work','Ventures'],['writing','Writing'],['youtube','Creative studio']];
 const capabilities = [
-  { icon: Code2, title: 'Frontend & mobile engineering', desc: 'Build accessible, responsive web and mobile experiences, internal tools and SaaS products from idea to release.', tags: ['React','React Native','TypeScript','MVP development'], sample:'frontend' },
-  { icon: Workflow, title: 'AI & business automation', desc: 'Remove repetitive work with integrations, intelligent routing, reporting and AI-assisted operational workflows.', tags: ['Workflow design','Webhooks','Internal tools','Process improvement'], sample:'automation' },
-  { icon: Headphones, title: 'Technical Support Engineer', desc: 'Investigate complex product and payment issues, reproduce defects, troubleshoot APIs and webhooks, and coordinate engineering escalations through resolution.', tags: ['API debugging','Incident management','Root-cause analysis','Jira Service Management'], sample:'payments', cv:'support' },
-  { icon: Headphones, title: 'Customer Support & Enablement Specialist', desc: 'Own customer enquiries and escalations, lead support desk operations, build knowledge resources, and make onboarding and product adoption easier for customers.', tags: ['Customer support','Customer enablement','Support desk leadership','Onboarding & training'], sample:'enablement', cv:'support' },
-  { icon: CreditCard, title: 'Fintech & payment consulting', desc: 'Bring financial services experience and technical knowledge to payment integrations, transaction investigations and merchant operations.', tags: ['Payments','Fintech','SaaS','Technical consulting'], sample:'payments' },
-  { icon: FileText, title: 'Technical Writer & Documentation Specialist', desc: 'Translate complex software, APIs and operational processes into clear product documentation, tutorials, troubleshooting guides, SOPs and customer communications.', tags: ['Technical writing','API guides','Knowledge bases','Release & incident communications'], sample:'writing', cv:'writing' },
-  { icon: Video, title: 'Creative production & video editing', desc: 'Develop stories, edit videos and create animated GIFs, short-form content and AI-assisted cinematic productions for digital audiences.', tags: ['Video editing','Motion & GIFs','Storyboarding','Content creation'], sample:'creative' },
-  { icon: TrendingUp, title: 'Customer Success & Retention Manager', desc: 'Build lasting customer relationships, guide adoption, improve onboarding, manage accounts and resolve concerns before they become reasons to leave.', tags: ['Customer success','Client retention','Account management','Customer lifecycle'], sample:'commercial', cv:'commercial' },
-  { icon: TrendingUp, title: 'Sales & Business Development', desc: 'Bring years of financial services experience to consultative selling, lead qualification, prospect conversion, account expansion and sales team leadership.', tags: ['B2B sales','Lead generation','Upselling & cross-selling','Fintech & digital assets'], sample:'sales', cv:'commercial' },
-  { icon: Palette, title: 'Digital content & product consulting', desc: 'Combine product strategy, UX writing, content development, brand storytelling and practical implementation for teams bringing ideas to market.', tags: ['Product strategy','UX writing','Content strategy','Consulting'], sample:'creative' }
+  { icon: Code2, title:'Frontend & Mobile App Development', desc:'Build responsive websites, mobile applications, SaaS products, dashboards and MVPs from design to deployment.', tags:['React & Next.js','React Native & Expo','TypeScript','UI/UX & API integration'], sample:'frontend', cv:'frontend', group:'build' },
+  { icon: Headphones, title:'Technical & Customer Support', desc:'Troubleshoot APIs and payments, investigate incidents, resolve customer issues and lead customer onboarding, enablement and support operations.', tags:['Technical support','Customer support & enablement','Incident management','Fintech & payments'], sample:'enablement', cv:'support', group:'customers' },
+  { icon: Workflow, title:'AI & Workflow Automation', desc:'Design and implement intelligent workflows, business automations and integrations that simplify operations and remove repetitive manual work.', tags:['AI-assisted automation','Workflow design','Webhooks & integrations','Process improvement'], sample:'automation', cv:'automation', group:'automation' },
+  { icon: TrendingUp, title:'Sales & Customer Success', desc:'Convert prospects, manage accounts and grow customer relationships through consultative selling, retention, onboarding and business development.', tags:['Sales representative','Lead generation & conversion','Account management','Retention & upselling'], sample:'sales', cv:'commercial', group:'growth' },
+  { icon: FileText, title:'Technical & Content Writing', desc:'Turn complex ideas into clear API documentation, product guides, SOPs, knowledge bases, articles and customer-facing communications.', tags:['Technical documentation','UX writing','Tutorials & guides','Editorial content'], sample:'writing', cv:'writing', group:'writing' },
+  { icon: Video, title:'AI Content Creation & Video Production', desc:'Create AI-assisted films, videos, animated GIFs, short-form content, scripts and visual stories for brands and digital audiences.', tags:['AI filmmaking','Video editing','Animation & GIFs','Storyboarding'], sample:'creative', cv:'creative', group:'create' }
 ];
 const channels = [
   { id: 'janeezy', name: 'Janeezy', type: 'FILM & COMMENTARY', desc: 'Cinematic stories about AI, work, money and being human.', href: links.youtube },
@@ -68,14 +64,9 @@ function Socials() {
 function Heading({eyebrow, title, description}) {
   return <header><div><small>{eyebrow}</small><h2>{title}</h2></div>{description && <p>{description}</p>}</header>;
 }
-const roleFilters=[['all','All expertise'],['build','Engineering & AI'],['customers','Support & success'],['growth','Sales & consulting'],['create','Writing & creative']];
-const roleType=c=>({frontend:'build',automation:'build',payments:'customers',enablement:'customers',commercial:'customers',sales:'growth',writing:'create',creative:'create'}[c.sample]||'growth');
-const roleCV=c=>c.cv||({frontend:'frontend',automation:'automation',payments:'support',enablement:'support',commercial:'commercial',sales:'commercial',writing:'writing',creative:'creative'}[c.sample]);
 export default function PortfolioV2() {
   const [menuOpen,setMenuOpen] = useState(false);
-  const [roleGroup,setRoleGroup]=useState('all');
   const [tickerPaused,setTickerPaused]=useState(false);
-  const shownRoles=capabilities.filter(c=>roleGroup==='all'||roleType(c)===roleGroup||(roleGroup==='growth'&&/consulting/i.test(c.title)));
   const reduceMotion = useReducedMotion();
   const {scrollYProgress} = useScroll();
   const [intro,setIntro] = useState(() => !window.location.hash);
@@ -112,7 +103,7 @@ export default function PortfolioV2() {
         <span className="eyebrow">Software engineer · Automation consultant · Customer enablement · Commercial & creative specialist</span>
         <h1>Build better.<br/>Work smarter.<br/><em>Make it matter.</em></h1>
         <p className="lede">I help businesses build better products, support and enable customers, automate operations, grow revenue and communicate complex ideas clearly.</p>
-        <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','AI automation','Technical support','Customer support & enablement','Sales & business development','Customer success & retention','Technical writing','Fintech','Video & motion','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
+        <div className="roleRail" aria-label="Areas of expertise">{['Web & mobile development','Technical & customer support','Workflow automation','Sales & customer success','Technical writing','AI content creation'].map(role=><span key={role}>{role}</span>)}</div>
         <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
         <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
         <Socials/><a className="heroNewsletter" href={links.subscribe} target="_blank" rel="noreferrer"><Mail size={16}/> Subscribe to my newsletter <ArrowUpRight size={14}/></a>{!reduceMotion&&<button className="replayIntro" onClick={()=>setIntro(true)}>↻ Replay cinematic intro</button>}
@@ -161,10 +152,9 @@ export default function PortfolioV2() {
     </section>
 
     <section className="section" id="services">
-      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, a focused project or a consulting engagement."/>
-      <div className="hireFocus" aria-label="Featured career paths"><span className="kicker">HIRING FOR THESE ROLES?</span><div>{[['Customer Support & Enablement','support'],['Technical Support Engineer','support'],['Sales & Business Development','commercial'],['Customer Success & Retention','commercial'],['Technical Writer','writing']].map(([label,id])=><a key={label} href={'/'+id+'.html'}>{label}<ArrowUpRight size={14}/></a>)}</div></div>
-      <div className="roleFilter" aria-label="Filter professional specialisations">{roleFilters.map(([id,label])=><button type="button" key={id} aria-pressed={roleGroup===id} onClick={()=>setRoleGroup(id)}>{label}</button>)}</div><div className="capGrid" aria-live="polite">{shownRoles.map((c,i)=><motion.article className="capCard" data-group={roleType(c)} key={c.title} {...reveal(i)}>
-        <div className="capTop"><div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><span aria-hidden="true">{String(capabilities.indexOf(c)+1).padStart(2,"0")} / {capabilities.length}</span></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/><div className="capLinks"><a className="textLink" href={'#sample-'+c.sample}>Explore evidence <ArrowUpRight size={13}/></a>{roleCV(c)&&<a className="textLink" href={'/cv-jane-'+roleCV(c)+'.pdf'} download>Download CV <ArrowUpRight size={13}/></a>}</div>
+      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Six distinct areas of expertise. Hire me for a role, a project or a consulting engagement."/>
+      <div className="capGrid" aria-live="polite">{capabilities.map((c,i)=><motion.article className="capCard" data-group={c.group} key={c.title} {...reveal(i)}>
+        <div className="capTop"><div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/><div className="capLinks"><a className="textLink" href={'#sample-'+c.sample}>Explore evidence <ArrowUpRight size={13}/></a><a className="textLink" href={'/cv-jane-'+c.cv+'.pdf'} download>Download CV <ArrowUpRight size={13}/></a></div>
       </motion.article>)}</div>
       <details className="stack" id="expertise"><summary><span className="kicker">Technical toolkit</span><span>Explore tools &amp; technologies</span></summary><Chips items={stack}/></details>
       <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting, subject to agreed availability and existing commitments.</p><External href={links.calendar}>Discuss a project or role</External></div>
@@ -187,7 +177,7 @@ export default function PortfolioV2() {
 
     <section className="section" id="about">
       <motion.div className="aboutGrid" {...reveal()}><img src="/Img2.png" alt="Jane Duru" loading="lazy"/><div><span className="kicker">About me</span><h2>More than one discipline.</h2><p>My path through medical studies, finance and technology taught me to see the people, business decisions and systems behind a technical problem. Today, I bring that perspective to engineering and building products at Zemio Labs.</p></div></motion.div>
-      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>Open to frontend engineering, AI automation, customer support and enablement, technical support, sales and business development, customer success and retention, technical writing, creative production and consulting.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
+      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>Available for remote roles, contract assignments, freelance projects and consulting. Explore the six specialisations above to find the right fit.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
     </section>
 
     <section className="section" id="youtube">
