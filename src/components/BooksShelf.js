@@ -52,7 +52,7 @@ export default function BooksShelf() {
       <header className="shelf-heading">
         <div>
           <small>AUTHOR · CREATOR</small>
-          <h2 id="books-title">I build with code.<br />I write, too.</h2>
+          <h2 id="books-title">The bookshelf.</h2>
         </div>
         <p>Books on how we think, what we create and the lives we build.</p>
       </header>

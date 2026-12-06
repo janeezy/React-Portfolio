@@ -8,6 +8,7 @@ import EvidenceStudio from './EvidenceStudio';
 import './PortfolioEditorial.css';
 import ProductWaitlist from './ProductWaitlist';
 import './PortfolioElectric.css';
+import './PortfolioSignature.css';
 
 const links = {
   calendar: 'https://calendly.com/janeezyofficial/30min',
@@ -67,8 +68,14 @@ function Socials() {
 function Heading({eyebrow, title, description}) {
   return <header><div><small>{eyebrow}</small><h2>{title}</h2></div>{description && <p>{description}</p>}</header>;
 }
+const roleFilters=[['all','All expertise'],['build','Engineering & AI'],['customers','Support & success'],['growth','Sales & consulting'],['create','Writing & creative']];
+const roleType=c=>({frontend:'build',automation:'build',payments:'customers',enablement:'customers',commercial:'customers',sales:'growth',writing:'create',creative:'create'}[c.sample]||'growth');
+const roleCV=c=>c.cv||({frontend:'frontend',automation:'automation',payments:'support',enablement:'support',commercial:'commercial',sales:'commercial',writing:'writing',creative:'creative'}[c.sample]);
 export default function PortfolioV2() {
   const [menuOpen,setMenuOpen] = useState(false);
+  const [roleGroup,setRoleGroup]=useState('all');
+  const [tickerPaused,setTickerPaused]=useState(false);
+  const shownRoles=capabilities.filter(c=>roleGroup==='all'||roleType(c)===roleGroup||(roleGroup==='growth'&&/consulting/i.test(c.title)));
   const reduceMotion = useReducedMotion();
   const {scrollYProgress} = useScroll();
   const [intro,setIntro] = useState(() => !window.location.hash);
@@ -85,9 +92,9 @@ export default function PortfolioV2() {
     window.addEventListener('keydown',close);
     return () => window.removeEventListener('keydown',close);
   },[menuOpen]);
-  return <main className="v2" id="top">
+  return <main className="v2 signature" id="top">
     <a className="skip" href="#services">Skip to expertise</a>
-    <AnimatePresence>{intro && !reduceMotion && <motion.div className="studioIntro" key="studio-intro" exit={{opacity:0,scale:1.04}} transition={{duration:.38,ease:'easeInOut'}}><div className="introHalo"/><div className="introGrain"/><div className="introOrbit" aria-hidden="true"/><div className="introOrbit two" aria-hidden="true"/><motion.div className="introCenter" initial={{opacity:0,scale:.9,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}><div className="introMark">JD<span>.</span></div><div className="introName">Jane Duru</div><motion.div className="introWords" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:.6,duration:.5}}>BUILD WHAT MATTERS.</motion.div><div className="introLine"/></motion.div><button className="introSkip" onClick={()=>setIntro(false)}>Skip intro</button></motion.div>}</AnimatePresence>
+    <AnimatePresence>{intro && !reduceMotion && <motion.div className="studioIntro" key="studio-intro" exit={{opacity:0,scale:1.04}} transition={{duration:.38,ease:'easeInOut'}}><div className="introHalo"/><div className="introGrain"/><span className="introCorner top">JD / DIGITAL STUDIO</span><span className="introCorner bottom">ENGINEER · CREATE · ENABLE</span><div className="introOrbit" aria-hidden="true"/><div className="introOrbit two" aria-hidden="true"/><motion.div className="introCenter" initial={{opacity:0,scale:.9,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}><div className="introMark">JD<span>.</span></div><div className="introName">Jane Duru</div><motion.div className="introWords" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:.6,duration:.5}}>BUILD WHAT MATTERS.</motion.div><div className="introLine"/></motion.div><button className="introSkip" onClick={()=>setIntro(false)}>Skip intro</button></motion.div>}</AnimatePresence>
     {!reduceMotion && <motion.div className="scrollProgress" aria-hidden="true" style={{scaleX:scrollYProgress}}/>}
     <div className="navBar">
       <nav className="shell" aria-label="Main navigation">
@@ -100,8 +107,8 @@ export default function PortfolioV2() {
     </div>
 
     <section className="hero shell" aria-label="Introduction">
-      <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.7,delay:intro?2.1:0}})}>
-        <span className="name">Jane Duru · Co-founder, Zemio Labs</span>
+      <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:22},animate:{opacity:intro?0:1,y:intro?22:0},transition:{duration:.65,ease:[.22,1,.36,1]}})}>
+        <span className="name">JANE DURU <span className="nameDot">✳</span> CO-FOUNDER, ZEMIO LABS</span>
         <span className="eyebrow">Software engineer · Automation consultant · Customer enablement · Commercial & creative specialist</span>
         <h1>Build better.<br/>Work smarter.<br/><em>Make it matter.</em></h1>
         <p className="lede">I help businesses build better products, support and enable customers, automate operations, grow revenue and communicate complex ideas clearly.</p>
@@ -110,13 +117,13 @@ export default function PortfolioV2() {
         <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
         <Socials/><a className="heroNewsletter" href={links.subscribe} target="_blank" rel="noreferrer"><Mail size={16}/> Subscribe to my newsletter <ArrowUpRight size={14}/></a>{!reduceMotion&&<button className="replayIntro" onClick={()=>setIntro(true)}>↻ Replay cinematic intro</button>}
       </motion.div>
-      <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.8,delay:intro?2.2:.1}})}>
-        <div className="portraitFrame"><img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/><span className="portraitSpark" aria-hidden="true">✦</span><span className="portraitOrbit" aria-hidden="true">BUILD · SHIP · CREATE</span></div>
-        <div className="portraitCaption"><span>Engineer · Founder · Creator</span><span>Lisbon · Worldwide</span></div>
+      <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:18},animate:{opacity:intro?0:1,y:intro?18:0},transition:{duration:.8,delay:.08}})}>
+        <div className="portraitFrame"><div className="portraitHalo" aria-hidden="true"/><img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/><span className="portraitSpark" aria-hidden="true">✦</span></div>
+        <div className="portraitCaption"><div><strong>Jane Duru</strong><span>Engineer · Founder · Creator</span></div><span className="portraitCoordinate">LISBON<br/>WORLDWIDE</span></div>
       </motion.div>
     </section>
 
-    <div className="pulseTicker" aria-hidden="true"><div className="pulseTickerTrack">{[0,1].map(i=><div key={i}>{["ENGINEER","AUTOMATE","DESIGN","WRITE","CREATE","CONSULT","SHIP"].map(word=><React.Fragment key={word}>{word}<b>✦</b></React.Fragment>)}</div>)}</div></div>
+    <div className={"pulseTicker "+(tickerPaused?"tickerPaused":"")}><div className="pulseTickerTrack" aria-hidden="true">{[0,1].map(i=><div key={i}>{["ENGINEER","AUTOMATE","DESIGN","WRITE","CREATE","CONSULT","SHIP"].map(word=><React.Fragment key={word}>{word}<b>✦</b></React.Fragment>)}</div>)}</div>{!reduceMotion&&<button className="tickerControl" onClick={()=>setTickerPaused(v=>!v)} aria-label={tickerPaused?"Resume moving skills banner":"Pause moving skills banner"}>{tickerPaused?"▶":"Ⅱ"}</button>}</div>
     <div className="proofStrip shell" aria-label="Selected career evidence">
       <div><strong>40+ live</strong><span>60+ automation initiatives including roadmap</span></div>
       <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
@@ -156,10 +163,10 @@ export default function PortfolioV2() {
     <section className="section" id="services">
       <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, a focused project or a consulting engagement."/>
       <div className="hireFocus" aria-label="Featured career paths"><span className="kicker">HIRING FOR THESE ROLES?</span><div>{[['Customer Support & Enablement','support'],['Technical Support Engineer','support'],['Sales & Business Development','commercial'],['Customer Success & Retention','commercial'],['Technical Writer','writing']].map(([label,id])=><a key={label} href={'/'+id+'.html'}>{label}<ArrowUpRight size={14}/></a>)}</div></div>
-      <div className="capGrid">{capabilities.map((c,i)=><motion.article className="capCard" key={c.title} {...reveal(i)}>
-        <div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/><div className="capLinks"><a className="textLink" href={'#sample-'+c.sample}>Explore evidence <ArrowUpRight size={13}/></a>{c.cv&&<a className="textLink" href={'/cv-jane-'+c.cv+'.pdf'} download>Download CV <ArrowUpRight size={13}/></a>}</div>
+      <div className="roleFilter" aria-label="Filter professional specialisations">{roleFilters.map(([id,label])=><button type="button" key={id} aria-pressed={roleGroup===id} onClick={()=>setRoleGroup(id)}>{label}</button>)}</div><div className="capGrid" aria-live="polite">{shownRoles.map((c,i)=><motion.article className="capCard" data-group={roleType(c)} key={c.title} {...reveal(i)}>
+        <div className="capTop"><div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><span aria-hidden="true">{String(capabilities.indexOf(c)+1).padStart(2,"0")} / {capabilities.length}</span></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/><div className="capLinks"><a className="textLink" href={'#sample-'+c.sample}>Explore evidence <ArrowUpRight size={13}/></a>{roleCV(c)&&<a className="textLink" href={'/cv-jane-'+roleCV(c)+'.pdf'} download>Download CV <ArrowUpRight size={13}/></a>}</div>
       </motion.article>)}</div>
-      <div className="stack" id="expertise"><span className="kicker">Technical toolkit</span><Chips items={stack}/></div>
+      <details className="stack" id="expertise"><summary><span className="kicker">Technical toolkit</span><span>Explore tools &amp; technologies</span></summary><Chips items={stack}/></details>
       <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting, subject to agreed availability and existing commitments.</p><External href={links.calendar}>Discuss a project or role</External></div>
     </section>
 
@@ -185,7 +192,7 @@ export default function PortfolioV2() {
 
     <section className="section" id="youtube">
       <Heading eyebrow="Creative work" title="Beyond the code." description="A creative portfolio across film, video editing, animated content, music and digital storytelling."/>
-      <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
+      <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><div className="channelVisual" aria-hidden="true"><span>{c.id==="janeezy"?"✳":c.id==="riddle-channel"?"?":"♫"}</span><i/><b>STUDIO / {String(i+1).padStart(2,"0")}</b></div><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
       <div className="creativeSample"><div><strong>Selected video work</strong><p>Browse my independent channels for full productions, short-form edits and original storytelling.</p><External href="https://youtu.be/miBDm8-smqY">Watch a selected music video</External></div><div><strong>Commission a production</strong><p>Explainers, animated GIFs, branded content, editing, scripts and visual storytelling.</p><External href={links.calendar}>Discuss a creative brief</External></div></div>
     </section>
 
@@ -197,6 +204,6 @@ export default function PortfolioV2() {
         <div><span className="kicker">Private membership</span><h2>Jane’s Inner Circle.</h2><p>Insights for builders and creators. €12+ per month, with a one-week free trial.</p><External href={links.membership}>Join the Inner Circle</External></div>
       </div>
     </section>
-    <footer className="shell"><a className="jd" href="#top">JD<span>.</span></a><Socials/><span>Jane Duru © 2026</span></footer>
+    <footer className="shell signatureFooter"><div><a className="jd" href="#top">JD<span>.</span></a><p>Build better. Make it matter.</p></div><Socials/><a className="backTop" href="#top">Back to top ↑</a><span>Jane Duru © 2026</span></footer>
   </main>;
 }
