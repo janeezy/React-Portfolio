@@ -6,6 +6,8 @@ import './PortfolioStudio.css';
 import BooksShelf from './BooksShelf';
 import EvidenceStudio from './EvidenceStudio';
 import './PortfolioEditorial.css';
+import ProductWaitlist from './ProductWaitlist';
+import './PortfolioElectric.css';
 
 const links = {
   calendar: 'https://calendly.com/janeezyofficial/30min',
@@ -19,6 +21,8 @@ const links = {
   substack: 'https://janeezyofficial.substack.com/',
   affirm: 'https://www.youtube.com/@iaffirmitnow',
   riddle: 'https://www.youtube.com/@theriddleplayground',
+  riddleTikTok: 'https://www.tiktok.com/@theriddleplayground',
+  riddleBooks: 'https://www.amazon.com/s?k=The+Riddle+Playground+Storytimes+Day',
   membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
   post: 'https://x.com/iamjaneezy/status/2128420606093697471'
 };
@@ -58,16 +62,13 @@ function Heading({eyebrow, title, description}) {
   return <header><div><small>{eyebrow}</small><h2>{title}</h2></div>{description && <p>{description}</p>}</header>;
 }
 export default function PortfolioV2() {
-  const [email,setEmail] = useState('');
-  const [status,setStatus] = useState('idle');
   const [menuOpen,setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const {scrollYProgress} = useScroll();
-  const [intro,setIntro] = useState(() => {try{return !sessionStorage.getItem('jd-studio-intro')}catch{return true}});
+  const [intro,setIntro] = useState(() => !window.location.hash);
   useEffect(() => {
     if (!intro || reduceMotion) return;
-    const timer = window.setTimeout(() => setIntro(false), 1550);
-    try {sessionStorage.setItem('jd-studio-intro','1')} catch {}
+    const timer = window.setTimeout(() => setIntro(false), 2300);
     return () => window.clearTimeout(timer);
   },[intro,reduceMotion]);
   useEffect(() => {if (!intro || reduceMotion) return;const onKey = e => {if(e.key==='Escape')setIntro(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[intro,reduceMotion]);
@@ -78,19 +79,9 @@ export default function PortfolioV2() {
     window.addEventListener('keydown',close);
     return () => window.removeEventListener('keydown',close);
   },[menuOpen]);
-  const join = async e => {
-    e.preventDefault();
-    if (status === 'loading') return;
-    setStatus('loading');
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/zemiolabs@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email,product:'AfterFight early access',_subject:'AfterFight early access',_captcha:'false'})});
-      if(!r.ok) throw new Error('Waitlist request failed');
-      setEmail('');setStatus('success');
-    } catch {setStatus('error');}
-  };
   return <main className="v2" id="top">
     <a className="skip" href="#services">Skip to expertise</a>
-    <AnimatePresence>{intro && !reduceMotion && <motion.div className="studioIntro" key="studio-intro" exit={{opacity:0,scale:1.04}} transition={{duration:.38,ease:'easeInOut'}}><div className="introHalo"/><div className="introGrain"/><motion.div className="introCenter" initial={{opacity:0,scale:.9,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}><div className="introMark">JD<span>.</span></div><div className="introName">Jane Duru</div><div className="introWords">Build. Solve. Create.</div><div className="introLine"/></motion.div><button className="introSkip" onClick={()=>setIntro(false)}>Skip intro</button></motion.div>}</AnimatePresence>
+    <AnimatePresence>{intro && !reduceMotion && <motion.div className="studioIntro" key="studio-intro" exit={{opacity:0,scale:1.04}} transition={{duration:.38,ease:'easeInOut'}}><div className="introHalo"/><div className="introGrain"/><div className="introOrbit" aria-hidden="true"/><div className="introOrbit two" aria-hidden="true"/><motion.div className="introCenter" initial={{opacity:0,scale:.9,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}><div className="introMark">JD<span>.</span></div><div className="introName">Jane Duru</div><motion.div className="introWords" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:.6,duration:.5}}>BUILD WHAT MATTERS.</motion.div><div className="introLine"/></motion.div><button className="introSkip" onClick={()=>setIntro(false)}>Skip intro</button></motion.div>}</AnimatePresence>
     {!reduceMotion && <motion.div className="scrollProgress" aria-hidden="true" style={{scaleX:scrollYProgress}}/>}
     <div className="navBar">
       <nav className="shell" aria-label="Main navigation">
@@ -103,7 +94,7 @@ export default function PortfolioV2() {
     </div>
 
     <section className="hero shell" aria-label="Introduction">
-      <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.55}})}>
+      <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.7,delay:intro?2.1:0}})}>
         <span className="name">Jane Duru · Co-founder, Zemio Labs</span>
         <span className="eyebrow">Software engineer · Automation consultant · Technical & creative specialist</span>
         <h1>Build better.<br/>Work smarter.<br/><em>Make it matter.</em></h1>
@@ -111,14 +102,15 @@ export default function PortfolioV2() {
         <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','Technical support','Automation','Technical writing','Video & motion','Customer success','Fintech','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
         <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
         <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
-        <Socials/>
+        <Socials/>{!reduceMotion&&<button className="replayIntro" onClick={()=>setIntro(true)}>↻ Replay cinematic intro</button>}
       </motion.div>
-      <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.65,delay:.1}})}>
-        <img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/>
+      <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.8,delay:intro?2.2:.1}})}>
+        <div className="portraitFrame"><img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/><span className="portraitSpark" aria-hidden="true">✦</span><span className="portraitOrbit" aria-hidden="true">BUILD · SHIP · CREATE</span></div>
         <div className="portraitCaption"><span>Engineer · Founder · Creator</span><span>Lisbon · Worldwide</span></div>
       </motion.div>
     </section>
 
+    <div className="pulseTicker" aria-hidden="true"><div className="pulseTickerTrack">{[0,1].map(i=><div key={i}>{["ENGINEER","AUTOMATE","DESIGN","WRITE","CREATE","CONSULT","SHIP"].map(word=><React.Fragment key={word}>{word}<b>✦</b></React.Fragment>)}</div>)}</div></div>
     <div className="proofStrip shell" aria-label="Selected career evidence">
       <div><strong>45 live</strong><span>60+ automation initiatives including roadmap</span></div>
       <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
@@ -141,11 +133,11 @@ export default function PortfolioV2() {
       <Heading eyebrow="03 / Selected products" title="From ideas to execution." description="Shipped work, experiments and products in development."/>
       <div className="productGrid">
         <motion.article className="productCard run" {...reveal()}>
-          <div><span className="kicker">Current exploration · Zemio Labs</span><h3>Runveriq</h3><p>Developer tooling to surface the hidden costs of repeated AI coding loops and help teams understand where their budget goes.</p><Chips items={['Developer tools','AI economics','Cost visibility']}/></div>
+          <div><span className="kicker">Zemio Labs · In development</span><h3>Runveriq</h3><div className="productState"><span><i/> In development</span></div><p>Developer tooling to surface the hidden costs of repeated AI coding loops and help teams understand where their budget goes.</p><Chips items={['Developer tools','AI economics','Cost visibility']}/><ProductWaitlist product="Runveriq"/></div>
           <div className="runArt" aria-hidden="true"><div className="signal"><span>AI coding loops</span><span>↻</span></div><div className="bar"><i/></div><div className="signal"><span>Cost visibility</span><span>↗</span></div><div className="bar"><i/></div><small style={{color:'#bcc4b9'}}>Concept illustration · not live metrics</small></div>
         </motion.article>
-        <motion.article className="productCard riddle" {...reveal(1)}><span className="kicker">Creative product · In development</span><h3>The Riddle Playground</h3><p>Riddles, published books and animated characters, with an interactive web experience in development.</p><Chips items={['Edutainment','Interactive web']}/><External href={links.riddle}>Explore the channel</External></motion.article>
-        <motion.article className="productCard after" {...reveal(2)}><div className="garden" aria-hidden="true"><span>✿</span><span>❀</span><span>✦</span></div><span className="kicker">Early access · Zemio Labs</span><h3>AfterFight</h3><p>A relationship product designed to help couples reconnect after difficult moments.</p><details className="waitlist"><summary>Join the early access list</summary><form onSubmit={join}><input aria-label="Email address for AfterFight waitlist" required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email address"/><button disabled={status==='loading'}>{status==='loading'?'Joining…':'Join waitlist'}</button></form><div className="formNote" role="status">{status==='success'?"You’re on the early list.":status==='error'?'Please try again.':''}</div></details></motion.article>
+        <motion.article className="productCard riddle" {...reveal(1)}><span className="kicker">Interactive entertainment</span><h3>The Riddle Playground</h3><div className="productState"><span><i/> Web app in development</span><span className="live"><i/> Channels &amp; books live</span></div><div className="productVisual riddleArt" aria-hidden="true"><b>?</b><b>!</b></div><p>Original riddles, animated characters and three published books. The interactive web app is in development; the YouTube and TikTok channels and books are already live.</p><div className="productLinks"><External className="pill" href={links.riddle}>YouTube</External><External className="pill" href={links.riddleTikTok}>TikTok</External><External className="pill" href={links.riddleBooks}>Find books on Amazon</External></div><ProductWaitlist product="The Riddle Playground"/></motion.article>
+        <motion.article className="productCard after" {...reveal(2)}><span className="kicker">Zemio Labs · In production</span><h3>AfterFight</h3><div className="productState"><span><i/> In production · pre-launch</span></div><div className="productVisual afterArt" aria-hidden="true"><span className="flower">✿</span><span className="flower">❀</span><span className="flower">✦</span><strong>Find your<br/>way back.</strong></div><p>A relationship product designed to help couples reconnect after difficult moments.</p><ProductWaitlist product="AfterFight"/></motion.article>
         <motion.article className="productCard ohh" {...reveal()}><div><span className="kicker">Shipped · Closed</span><h3>Ohh</h3><Chips items={['iOS','Android','Revenue']}/></div><p>A consumer relationship app launched on both mobile platforms, acquired users and earned revenue before we closed it. Building includes knowing when to move on.</p></motion.article>
       </div>
     </section>
