@@ -118,7 +118,7 @@ export default function PortfolioV2() {
 
     <div className="pulseTicker" aria-hidden="true"><div className="pulseTickerTrack">{[0,1].map(i=><div key={i}>{["ENGINEER","AUTOMATE","DESIGN","WRITE","CREATE","CONSULT","SHIP"].map(word=><React.Fragment key={word}>{word}<b>✦</b></React.Fragment>)}</div>)}</div></div>
     <div className="proofStrip shell" aria-label="Selected career evidence">
-      <div><strong>45 live</strong><span>60+ automation initiatives including roadmap</span></div>
+      <div><strong>40+ live</strong><span>60+ automation initiatives including roadmap</span></div>
       <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
       <div><strong>15+</strong><span>Technical documentation resources</span></div>
     </div>
