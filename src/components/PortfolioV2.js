@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, CreditCard } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion, useScroll } from 'framer-motion';
+import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, CreditCard, Headphones, FileText, Video } from 'lucide-react';
 import './PortfolioHierarchy.css';
+import './PortfolioStudio.css';
 import BooksShelf from './BooksShelf';
 
 const links = {
@@ -19,18 +20,21 @@ const links = {
   membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
   post: 'https://x.com/iamjaneezy/status/2128420606093697471'
 };
-const nav = [['services','Expertise'],['work','Products'],['writing','Insights'],['about','About'],['youtube','Creative work']];
+const nav = [['services','Hire me'],['work','Products'],['writing','Writing'],['youtube','Creative studio'],['about','About']];
 const capabilities = [
-  { icon: Workflow, title: 'AI & workflow automation', desc: 'Replace repetitive operations with reliable workflows, routing, reporting and AI-assisted tools.', tags: ['Business processes','Integrations','Support operations'] },
-  { icon: Code2, title: 'Product engineering', desc: 'Design, build and ship web and mobile applications, internal tools and SaaS MVPs.', tags: ['Frontend & mobile','Product discovery','Testing & delivery'] },
-  { icon: CreditCard, title: 'Fintech & technical solutions', desc: 'Investigate payment and API issues, improve merchant experiences and connect customers with engineering.', tags: ['Payments','Technical enablement','API troubleshooting'] }
+  { icon: Code2, title: 'Frontend & mobile engineering', desc: 'Build accessible, responsive web and mobile experiences, internal tools and SaaS products from idea to release.', tags: ['React','React Native','TypeScript','MVP development'] },
+  { icon: Workflow, title: 'AI & business automation', desc: 'Remove repetitive work with integrations, intelligent routing, reporting and AI-assisted operational workflows.', tags: ['Workflow design','Webhooks','Internal tools','Process improvement'] },
+  { icon: Headphones, title: 'Technical support & enablement', desc: 'Investigate complex issues, reproduce bugs, troubleshoot APIs and translate technical problems into clear solutions for customers and engineers.', tags: ['Technical support','Escalations','API debugging','Customer enablement'] },
+  { icon: CreditCard, title: 'Fintech & payment consulting', desc: 'Bring financial services experience and technical knowledge to payment integrations, transaction investigations and merchant operations.', tags: ['Payments','Fintech','SaaS','Technical consulting'] },
+  { icon: FileText, title: 'Technical writing & documentation', desc: 'Make complex products easier to understand with practical guides, onboarding resources, knowledge bases and clear technical explanations.', tags: ['Help centres','SOPs','Product documentation','Tutorials'] },
+  { icon: Video, title: 'Creative production & video editing', desc: 'Develop stories, edit videos and create animated GIFs, short-form content and AI-assisted cinematic productions for digital audiences.', tags: ['Video editing','Motion & GIFs','Storyboarding','Content creation'] }
 ];
 const channels = [
   { id: 'janeezy', name: 'Janeezy', type: 'FILM & COMMENTARY', desc: 'Cinematic stories about AI, work, money and being human.', href: links.youtube },
   { id: 'riddle-channel', name: 'The Riddle Playground', type: 'INTERACTIVE ENTERTAINMENT', desc: 'Original riddles, animated characters and playful problem-solving.', href: links.riddle },
   { id: 'i-affirm-it-now', name: 'I Affirm It Now', type: 'MUSIC & AFFIRMATIONS', desc: 'Original music for confidence, abundance and personal growth.', href: links.affirm }
 ];
-const stack = ['React','React Native','Next.js','TypeScript','JavaScript','Expo','Tailwind CSS','REST APIs','Webhooks','Git','CI/CD','QA & testing','Jira','Confluence'];
+const stack = ['React','React Native','Next.js','TypeScript','JavaScript','Expo','Tailwind CSS','REST APIs','Webhooks','Git','CI/CD','QA & testing','Jira','Confluence','Supabase','Stripe','CapCut','AI filmmaking tools'];
 
 function External({href, children, className = 'textLink'}) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true"/></a>;
@@ -54,6 +58,15 @@ export default function PortfolioV2() {
   const [status,setStatus] = useState('idle');
   const [menuOpen,setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const {scrollYProgress} = useScroll();
+  const [intro,setIntro] = useState(() => {try{return !sessionStorage.getItem('jd-studio-intro')}catch{return true}});
+  useEffect(() => {
+    if (!intro || reduceMotion) return;
+    const timer = window.setTimeout(() => setIntro(false), 1550);
+    try {sessionStorage.setItem('jd-studio-intro','1')} catch {}
+    return () => window.clearTimeout(timer);
+  },[intro,reduceMotion]);
+  useEffect(() => {if (!intro || reduceMotion) return;const onKey = e => {if(e.key==='Escape')setIntro(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[intro,reduceMotion]);
   const reveal = (i=0) => reduceMotion ? {} : {initial:{opacity:0,y:14},whileInView:{opacity:1,y:0},viewport:{once:true,amount:0.12},transition:{duration:.48,delay:Math.min(i*.07,.18),ease:[.22,1,.36,1]}};
   useEffect(() => {
     if (!menuOpen) return;
@@ -73,6 +86,8 @@ export default function PortfolioV2() {
   };
   return <main className="v2" id="top">
     <a className="skip" href="#services">Skip to expertise</a>
+    <AnimatePresence>{intro && !reduceMotion && <motion.div className="studioIntro" key="studio-intro" exit={{opacity:0,scale:1.04}} transition={{duration:.38,ease:'easeInOut'}}><div className="introHalo"/><div className="introGrain"/><motion.div className="introCenter" initial={{opacity:0,scale:.9,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}><div className="introMark">JD<span>.</span></div><div className="introName">Jane Duru</div><div className="introWords">Build. Solve. Create.</div><div className="introLine"/></motion.div><button className="introSkip" onClick={()=>setIntro(false)}>Skip intro</button></motion.div>}</AnimatePresence>
+    {!reduceMotion && <motion.div className="scrollProgress" aria-hidden="true" style={{scaleX:scrollYProgress}}/>}
     <div className="navBar">
       <nav className="shell" aria-label="Main navigation">
         <a className="jd" href="#top" aria-label="Jane Duru, home">JD<span>.</span></a>
@@ -86,16 +101,17 @@ export default function PortfolioV2() {
     <section className="hero shell" aria-label="Introduction">
       <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.55}})}>
         <span className="name">Jane Duru · Co-founder, Zemio Labs</span>
-        <span className="eyebrow">Software engineering · AI automation · fintech</span>
-        <h1>I build things<br/><em>people use.</em></h1>
-        <p className="lede">I turn complex business problems into practical software, from web and mobile products to automation and payment solutions.</p>
+        <span className="eyebrow">Engineer · Consultant · Writer · Creative technologist</span>
+        <h1>I build. I solve.<br/><em>I create.</em></h1>
+        <p className="lede">I turn complex ideas into useful software, smarter operations and compelling digital experiences. From frontend engineering to technical support, automation and creative production, I bring technology and people together.</p>
+        <div className="roleRail" aria-label="Areas of expertise">{['Frontend & mobile','Technical support','Automation','Technical writing','Video & motion','Consulting'].map(role=><span key={role}>{role}</span>)}</div>
         <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
-        <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#work">Explore my products ↓</a></div>
+        <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#services">Explore my expertise ↓</a></div>
         <Socials/>
       </motion.div>
       <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:10},animate:{opacity:1,y:0},transition:{duration:.65,delay:.1}})}>
         <img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/>
-        <div className="portraitCaption"><span>Engineer. Founder. Writer.</span><span>Lisbon · Worldwide</span></div>
+        <div className="portraitCaption"><span>Engineer · Founder · Creator</span><span>Lisbon · Worldwide</span></div>
       </motion.div>
     </section>
 
@@ -106,12 +122,12 @@ export default function PortfolioV2() {
     </div>
 
     <section className="section" id="services">
-      <Heading eyebrow="01 / Work with me" title="Where I make an impact." description="Engineering and operational expertise for companies building better products and systems."/>
+      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Hire me for a role, bring me in as a consultant, or collaborate on a project."/>
       <div className="capGrid">{capabilities.map((c,i)=><motion.article className="capCard" key={c.title} {...reveal(i)}>
         <div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/>
       </motion.article>)}</div>
       <div className="stack" id="expertise"><span className="kicker">Technical toolkit</span><Chips items={stack}/></div>
-      <div className="workCta"><p>Employer and client details remain confidential.</p><External href={links.calendar}>Discuss a project or role</External></div>
+      <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting.</p><External href={links.calendar}>Discuss a project or role</External></div>
     </section>
 
     <section className="section" id="work">
@@ -140,12 +156,13 @@ export default function PortfolioV2() {
 
     <section className="section" id="about">
       <motion.div className="aboutGrid" {...reveal()}><img src="/Img2.png" alt="Jane Duru" loading="lazy"/><div><span className="kicker">04 / About me</span><h2>More than one discipline.</h2><p>My path through medical studies, finance and technology taught me to see the people, business decisions and systems behind a technical problem. Today, I bring that perspective to engineering and building products at Zemio Labs.</p></div></motion.div>
-      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>I'm open to engineering roles, automation engagements, fintech and SaaS technical solutions, product collaborations and speaking opportunities.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
+      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>Open to frontend and mobile engineering, technical support, technical writing, automation consulting, creative production, product collaborations and speaking opportunities.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
     </section>
 
     <section className="section" id="youtube">
-      <Heading eyebrow="05 / Creative work" title="Beyond the code." description="Three independent channels exploring ideas through film, play and music."/>
+      <Heading eyebrow="05 / Creative work" title="Beyond the code." description="A creative portfolio across film, video editing, animated content, music and digital storytelling."/>
       <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
+      <div className="creativeSample"><div><strong>Video, animation &amp; GIF production</strong><p>Explore my channels for examples of story development, editing, motion, short-form video and cinematic production.</p></div><div><strong>Creative consulting &amp; content development</strong><p>Available for commissioned digital content, explainers, visual storytelling and creative projects.</p><External href={links.calendar}>Discuss a creative brief</External></div></div>
     </section>
 
     <BooksShelf/>
