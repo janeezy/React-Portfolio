@@ -1,199 +1,32 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion, useScroll } from 'framer-motion';
-import { ArrowUpRight, Mail, Heart, Coffee, Github, Linkedin, Youtube, Menu, X as CloseIcon, Workflow, Code2, Headphones, FileText, Video, TrendingUp } from 'lucide-react';
-import './PortfolioHierarchy.css';
-import './PortfolioStudio.css';
-import BooksShelf from './BooksShelf';
-import EvidenceStudio from './EvidenceStudio';
-import './PortfolioEditorial.css';
+import React from 'react';
 import ProductWaitlist from './ProductWaitlist';
-import './PortfolioElectric.css';
-import './PortfolioSignature.css';
-
-const links = {
-  calendar: 'https://calendly.com/janeezyofficial/30min',
-  email: 'mailto:janeezyofficial@gmail.com?subject=Working%20with%20Jane%20Duru',
-  stripe: 'https://buy.stripe.com/4gMeVe3vqe2AfMdbXK0x200',
-  linkedin: 'https://www.linkedin.com/in/janeezy',
-  github: 'https://github.com/janeezy',
-  x: 'https://x.com/iamjaneezy',
-  threads: 'https://www.threads.com/@iam_janeezy',
-  youtube: 'https://www.youtube.com/@Iamjaneezy',
-  coffee: 'https://buymeacoffee.com/janeezyoffb',
-  substack: 'https://janeezyofficial.substack.com/',
-  subscribe: 'https://janeezyofficial.substack.com/subscribe',
-  featuredArticle: 'https://janeezyofficial.substack.com/p/ai-is-making-us-more-productive-so',
-  affirm: 'https://www.youtube.com/@iaffirmitnow',
-  riddle: 'https://www.youtube.com/@theriddleplayground',
-  riddleTikTok: 'https://www.tiktok.com/@theriddleplayground',
-  riddleBooks: 'https://www.amazon.com/s?k=The+Riddle+Playground+Storytimes+Day',
-  membership: 'https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile',
-  post: 'https://x.com/iamjaneezy/status/2128420606093697471'
-};
-const nav = [['services','Expertise'],['evidence','Portfolio'],['experience','CVs'],['engagements','Consulting'],['work','Ventures'],['writing','Writing'],['youtube','Creative studio']];
-const capabilities = [
-  { icon: Code2, title:'Frontend & Mobile App Development', desc:'Build responsive websites, mobile applications, SaaS products, dashboards and MVPs from design to deployment.', tags:['React & Next.js','React Native & Expo','TypeScript','UI/UX & API integration'], sample:'frontend', cv:'frontend', group:'build' },
-  { icon: Headphones, title:'Technical & Customer Support', desc:'Troubleshoot APIs and payments, investigate incidents, resolve customer issues and lead customer onboarding, enablement and support operations.', tags:['Technical support','Customer support & enablement','Incident management','Fintech & payments'], sample:'enablement', cv:'support', group:'customers' },
-  { icon: Workflow, title:'AI & Workflow Automation', desc:'Design and implement intelligent workflows, business automations and integrations that simplify operations and remove repetitive manual work.', tags:['AI-assisted automation','Workflow design','Webhooks & integrations','Process improvement'], sample:'automation', cv:'automation', group:'automation' },
-  { icon: TrendingUp, title:'Sales & Customer Success', desc:'Convert prospects, manage accounts and grow customer relationships through consultative selling, retention, onboarding and business development.', tags:['Sales representative','Lead generation & conversion','Account management','Retention & upselling'], sample:'sales', cv:'commercial', group:'growth' },
-  { icon: FileText, title:'Technical & Content Writing', desc:'Turn complex ideas into clear API documentation, product guides, SOPs, knowledge bases, articles and customer-facing communications.', tags:['Technical documentation','UX writing','Tutorials & guides','Editorial content'], sample:'writing', cv:'writing', group:'writing' },
-  { icon: Video, title:'AI Content Creation & Video Production', desc:'Create AI-assisted films, videos, animated GIFs, short-form content, scripts and visual stories for brands and digital audiences.', tags:['AI filmmaking','Video editing','Animation & GIFs','Storyboarding'], sample:'creative', cv:'creative', group:'create' }
-];
-const channels = [
-  { id: 'janeezy', name: 'Janeezy', type: 'FILM & COMMENTARY', desc: 'Cinematic stories about AI, work, money and being human.', href: links.youtube },
-  { id: 'riddle-channel', name: 'The Riddle Playground', type: 'INTERACTIVE ENTERTAINMENT', desc: 'Original riddles, animated characters and playful problem-solving.', href: links.riddle },
-  { id: 'i-affirm-it-now', name: 'I Affirm It Now', type: 'MUSIC & AFFIRMATIONS', desc: 'Original music for confidence, abundance and personal growth.', href: links.affirm }
-];
-const stack = ['React','React Native','Next.js','TypeScript','JavaScript','Expo','Tailwind CSS','REST APIs','Webhooks','Git','CI/CD','QA & testing','Jira','Confluence','Jira Service Management','Rovo','GitLab','Jest','React Testing Library','Figma','Supabase','Stripe','CapCut','AI filmmaking tools'];
-
-function External({href, children, className = 'textLink'}) {
-  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true"/></a>;
-}
-function Chips({items}) {
-  return <ul className="chips">{items.map(item => <li key={item}>{item}</li>)}</ul>;
-}
-function Socials() {
-  return <div className="socialrow" aria-label="Social profiles">
-    <a href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a>
-    <a href={links.github} target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a>
-    <a href={links.x} target="_blank" rel="noreferrer">X</a>
-    <a href={links.threads} target="_blank" rel="noreferrer">Threads</a>
-    <a href={links.substack} target="_blank" rel="noreferrer">Substack</a>
-  </div>;
-}
-function Heading({eyebrow, title, description}) {
-  return <header><div><small>{eyebrow}</small><h2>{title}</h2></div>{description && <p>{description}</p>}</header>;
-}
-export default function PortfolioV2() {
-  const [menuOpen,setMenuOpen] = useState(false);
-  const [tickerPaused,setTickerPaused]=useState(false);
-  const reduceMotion = useReducedMotion();
-  const {scrollYProgress} = useScroll();
-  const [intro,setIntro] = useState(() => !window.location.hash);
-  useEffect(() => {
-    if (!intro || reduceMotion) return;
-    const timer = window.setTimeout(() => setIntro(false), 2300);
-    return () => window.clearTimeout(timer);
-  },[intro,reduceMotion]);
-  useEffect(() => {if (!intro || reduceMotion) return;const onKey = e => {if(e.key==='Escape')setIntro(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[intro,reduceMotion]);
-  const reveal = (i=0) => reduceMotion ? {} : {initial:{opacity:0,y:14},whileInView:{opacity:1,y:0},viewport:{once:true,amount:0.12},transition:{duration:.48,delay:Math.min(i*.07,.18),ease:[.22,1,.36,1]}};
-  useEffect(() => {
-    if (!menuOpen) return;
-    const close = e => { if (e.key === 'Escape') setMenuOpen(false); };
-    window.addEventListener('keydown',close);
-    return () => window.removeEventListener('keydown',close);
-  },[menuOpen]);
-  return <main className="v2 signature" id="top">
-    <a className="skip" href="#services">Skip to expertise</a>
-    <AnimatePresence>{intro && !reduceMotion && <motion.div className="studioIntro" key="studio-intro" exit={{opacity:0,scale:1.04}} transition={{duration:.38,ease:'easeInOut'}}><div className="introHalo"/><div className="introGrain"/><span className="introCorner top">JD / DIGITAL STUDIO</span><span className="introCorner bottom">ENGINEER · CREATE · ENABLE</span><div className="introOrbit" aria-hidden="true"/><div className="introOrbit two" aria-hidden="true"/><motion.div className="introCenter" initial={{opacity:0,scale:.9,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}><div className="introMark">JD<span>.</span></div><div className="introName">Jane Duru</div><motion.div className="introWords" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:.6,duration:.5}}>BUILD WHAT MATTERS.</motion.div><div className="introLine"/></motion.div><button className="introSkip" onClick={()=>setIntro(false)}>Skip intro</button></motion.div>}</AnimatePresence>
-    {!reduceMotion && <motion.div className="scrollProgress" aria-hidden="true" style={{scaleX:scrollYProgress}}/>}
-    <div className="navBar">
-      <nav className="shell" aria-label="Main navigation">
-        <a className="jd" href="#top" aria-label="Jane Duru, home">JD<span>.</span></a>
-        <div className="links">{nav.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</div>
-        <External className="pill dark navConsult" href={links.calendar}>Work with me</External>
-        <button className="menuBtn" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<CloseIcon size={25}/>:<Menu size={25}/>}</button>
-        {menuOpen && <div className="mobileMenu" id="mobile-menu">{[...nav,['books','Books'],['support','Support']].map(([id,label])=><a key={id} href={'#'+id} onClick={()=>setMenuOpen(false)}>{label}</a>)}<a className="pill dark" href={links.calendar} target="_blank" rel="noreferrer" onClick={()=>setMenuOpen(false)}>Work with me <ArrowUpRight size={15}/></a></div>}
-      </nav>
-    </div>
-
-    <section className="hero shell" aria-label="Introduction">
-      <motion.div {...(reduceMotion?{}:{initial:{opacity:0,y:22},animate:{opacity:intro?0:1,y:intro?22:0},transition:{duration:.65,ease:[.22,1,.36,1]}})}>
-        <span className="name">JANE DURU <span className="nameDot">✳</span> CO-FOUNDER, ZEMIO LABS</span>
-        <span className="eyebrow">Software engineer · Automation consultant · Customer enablement · Commercial & creative specialist</span>
-        <h1>Build better.<br/>Work smarter.<br/><em>Make it matter.</em></h1>
-        <p className="lede">I help businesses build better products, support and enable customers, automate operations, grow revenue and communicate complex ideas clearly.</p>
-        <div className="roleRail" aria-label="Areas of expertise">{['Web & mobile development','Technical & customer support','Workflow automation','Sales & customer success','Technical writing','AI content creation'].map(role=><span key={role}>{role}</span>)}</div>
-        <div className="availability"><i aria-hidden="true"/> Lisbon, Portugal · Open to remote roles, contracts &amp; consulting</div>
-        <div className="actions"><External className="pill dark" href={links.calendar}>Work with me</External><a className="pill" href="#evidence">See my work in action ↓</a></div>
-        <Socials/><a className="heroNewsletter" href={links.subscribe} target="_blank" rel="noreferrer"><Mail size={16}/> Subscribe to my newsletter <ArrowUpRight size={14}/></a>{!reduceMotion&&<button className="replayIntro" onClick={()=>setIntro(true)}>↻ Replay cinematic intro</button>}
-      </motion.div>
-      <motion.div className="portrait" {...(reduceMotion?{}:{initial:{opacity:0,y:18},animate:{opacity:intro?0:1,y:intro?18:0},transition:{duration:.8,delay:.08}})}>
-        <div className="portraitFrame"><div className="portraitHalo" aria-hidden="true"/><img src="/IMG.png" alt="Jane Duru" fetchPriority="high"/><span className="portraitSpark" aria-hidden="true">✦</span></div>
-        <div className="portraitCaption"><div><strong>Jane Duru</strong><span>Engineer · Founder · Creator</span></div><span className="portraitCoordinate">LISBON<br/>WORLDWIDE</span></div>
-      </motion.div>
-    </section>
-
-    <div className={"pulseTicker "+(tickerPaused?"tickerPaused":"")}><div className="pulseTickerTrack" aria-hidden="true">{[0,1].map(i=><div key={i}>{["ENGINEER","AUTOMATE","DESIGN","WRITE","CREATE","CONSULT","SHIP"].map(word=><React.Fragment key={word}>{word}<b>✦</b></React.Fragment>)}</div>)}</div>{!reduceMotion&&<button className="tickerControl" onClick={()=>setTickerPaused(v=>!v)} aria-label={tickerPaused?"Resume moving skills banner":"Pause moving skills banner"}>{tickerPaused?"▶":"Ⅱ"}</button>}</div>
-    <div className="proofStrip shell" aria-label="Selected career evidence">
-      <div><strong>40+ live</strong><span>60+ automation initiatives including roadmap</span></div>
-      <div><strong>iOS + Android</strong><span>Shipped products with real users</span></div>
-      <div><strong>15+</strong><span>Technical documentation resources</span></div>
-    </div>
-
-    <div className="pathGrid shell" aria-label="Choose your path"><a href="#experience"><div>Recruiting Jane?<span>Experience &amp; downloadable CVs</span></div><ArrowUpRight size={20}/></a><a href="#engagements"><div>Need a consultant?<span>Automation, product &amp; technical services</span></div><ArrowUpRight size={20}/></a><a href="#youtube"><div>Commission creative work<span>Video, content &amp; motion</span></div><ArrowUpRight size={20}/></a></div>
-
-    <section className="section audienceSection" id="writing" aria-labelledby="audience-title">
-      <header><div><small>PUBLIC VOICE / WRITING &amp; CONVERSATION</small><h2 id="audience-title">Ideas that travel.</h2></div><p>I build technology, question the systems around it and share what I learn in public. Join the conversation or get the deeper story in your inbox.</p></header>
-      <div className="audienceGrid">
-        <motion.article className="audiencePost" id="featured-x" {...reveal()}>
-          <div className="audienceLabel"><span className="audiencePlatform">𝕏</span><span>FEATURED POST · @Iamjaneezy</span><span className="audienceSpark" aria-hidden="true">✦</span></div>
-          <h3>The real cost of AI coding.</h3>
-          <blockquote>“The AI coding industry is becoming increasingly ridiculous.”</blockquote>
-          <p>Every generation, review and correction costs tokens. My post questions whether AI is delivering genuine productivity or creating a new cycle of spending.</p>
-          <div className="audienceNumbers"><div><strong>71,840</strong><span>Views</span></div><div><strong>1,267</strong><span>Likes</span></div></div>
-          <small className="audienceDate">Engagement snapshot · 5 December 2026</small>
-          <div className="audienceActions"><External className="pill acid" href={links.post}>Read the original post</External><External className="audienceFollow" href={links.x}>Follow me on X</External></div>
-        </motion.article>
-        <motion.article className="audienceNewsletter" {...reveal(1)}>
-          <div className="audienceLabel"><span className="audiencePlatform"><Mail size={23}/></span><span>SUBSTACK · THE UNCOMFORTABLE QUESTION</span><span className="audienceSpark" aria-hidden="true">✷</span></div>
-          <h3>Think deeper.<br/>Question more.</h3>
-          <p>Essays on AI, money, startups, founder life, relationships, power and humanity. Independent thinking for curious people.</p>
-          <a className="audienceArticle" href={links.featuredArticle} target="_blank" rel="noreferrer"><span>FEATURED ESSAY</span><strong>AI Is Making Us More Productive. So Why Are We Working Harder?</strong><span className="audienceRead">Read the essay <ArrowUpRight size={15}/></span></a>
-          <div className="audienceActions"><External className="pill dark" href={links.subscribe}>Subscribe on Substack</External><External className="audienceFollow" href={links.substack}>Explore the publication</External></div>
-        </motion.article>
-        <motion.article className="audienceThreads" id="threads" {...reveal(2)}>
-          <div className="threadsIdentity"><span className="threadsIcon" aria-hidden="true">@</span><div><span className="threadsKicker">THREADS · @iam_janeezy</span><h3>Let's talk about it.</h3></div></div>
-          <p>Join my ongoing conversations about AI, money, work, startups, relationships and the things that make us human. Follow along, challenge an idea or share your perspective.</p>
-          <External className="pill dark" href={links.threads}>Follow me on Threads</External>
-        </motion.article>
-      </div>
-      <div className="audienceContact"><span><strong>Let's continue the conversation.</strong> Open to interviews, podcasts, editorial collaborations and speaking opportunities.</span><External className="pill dark" href={links.calendar}>Invite me to collaborate</External></div>
-    </section>
-
-    <section className="section" id="services">
-      <Heading eyebrow="01 / Work with me" title="What I can do for you." description="Six distinct areas of expertise. Hire me for a role, a project or a consulting engagement."/>
-      <div className="capGrid" aria-live="polite">{capabilities.map((c,i)=><motion.article className="capCard" data-group={c.group} key={c.title} {...reveal(i)}>
-        <div className="capTop"><div className="capIcon"><c.icon size={23} aria-hidden="true"/></div><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span></div><h3>{c.title}</h3><p>{c.desc}</p><Chips items={c.tags}/><div className="capLinks"><a className="textLink" href={'#sample-'+c.sample}>Explore evidence <ArrowUpRight size={13}/></a><a className="textLink" href={'/cv-jane-'+c.cv+'.pdf'} download>Download CV <ArrowUpRight size={13}/></a></div>
-      </motion.article>)}</div>
-      <details className="stack" id="expertise"><summary><span className="kicker">Technical toolkit</span><span>Explore tools &amp; technologies</span></summary><Chips items={stack}/></details>
-      <div className="workCta"><p>Available for remote roles, contract assignments, freelance projects and consulting, subject to agreed availability and existing commitments.</p><External href={links.calendar}>Discuss a project or role</External></div>
-    </section>
-
-    <EvidenceStudio/>
-
-    <section className="section" id="work">
-      <Heading eyebrow="03 / Selected products" title="From ideas to execution." description="Shipped work, experiments and products in development."/>
-      <div className="productGrid">
-        <motion.article className="productCard run" {...reveal()}>
-          <div><span className="kicker">Zemio Labs · In development</span><h3>Runveriq</h3><div className="productState"><span><i/> In development</span></div><p>Developer tooling to surface the hidden costs of repeated AI coding loops and help teams understand where their budget goes.</p><Chips items={['Developer tools','AI economics','Cost visibility']}/><ProductWaitlist product="Runveriq"/></div>
-          <div className="runArt" aria-hidden="true"><div className="signal"><span>AI coding loops</span><span>↻</span></div><div className="bar"><i/></div><div className="signal"><span>Cost visibility</span><span>↗</span></div><div className="bar"><i/></div><small style={{color:'#bcc4b9'}}>Concept illustration · not live metrics</small></div>
-        </motion.article>
-        <motion.article className="productCard riddle" {...reveal(1)}><span className="kicker">Interactive entertainment</span><h3>The Riddle Playground</h3><div className="productState"><span><i/> Web app in development</span><span className="live"><i/> Channels &amp; books live</span></div><div className="productVisual riddleArt" aria-hidden="true"><b>?</b><b>!</b></div><p>Original riddles, animated characters and three published books. The interactive web app is in development; the YouTube and TikTok channels and books are already live.</p><div className="productLinks"><External className="pill" href={links.riddle}>YouTube</External><External className="pill" href={links.riddleTikTok}>TikTok</External><External className="pill" href={links.riddleBooks}>Find books on Amazon</External></div><ProductWaitlist product="The Riddle Playground"/></motion.article>
-        <motion.article className="productCard after" {...reveal(2)}><span className="kicker">Zemio Labs · In production</span><h3>AfterFight</h3><div className="productState"><span><i/> In production · pre-launch</span></div><div className="productVisual afterArt" aria-hidden="true"><span className="flower">✿</span><span className="flower">❀</span><span className="flower">✦</span><strong>Find your<br/>way back.</strong></div><p>A relationship product designed to help couples reconnect after difficult moments.</p><ProductWaitlist product="AfterFight"/></motion.article>
-        <motion.article className="productCard ohh" {...reveal()}><div><span className="kicker">Shipped · Closed</span><h3>Ohh</h3><Chips items={['iOS','Android','Revenue']}/></div><p>A consumer relationship app launched on both mobile platforms, acquired users and earned revenue before we closed it. Building includes knowing when to move on.</p></motion.article>
-      </div>
-    </section>
-
-    <section className="section" id="about">
-      <motion.div className="aboutGrid" {...reveal()}><img src="/Img2.png" alt="Jane Duru" loading="lazy"/><div><span className="kicker">About me</span><h2>More than one discipline.</h2><p>My path through medical studies, finance and technology taught me to see the people, business decisions and systems behind a technical problem. Today, I bring that perspective to engineering and building products at Zemio Labs.</p></div></motion.div>
-      <div className="contactPanel" id="contact"><div><span className="kicker">Let's work together</span><h2>Have a problem worth solving?</h2><p>Available for remote roles, contract assignments, freelance projects and consulting. Explore the six specialisations above to find the right fit.</p></div><div className="contactActions"><External className="pill dark" href={links.calendar}>Book a 30-minute call</External><a className="pill" href={links.email}><Mail size={16}/> Email Jane</a></div></div>
-    </section>
-
-    <section className="section" id="youtube">
-      <Heading eyebrow="Creative work" title="Beyond the code." description="A creative portfolio across film, video editing, animated content, music and digital storytelling."/>
-      <div className="channelGrid">{channels.map((c,i)=><motion.article id={c.id} className="channelCard" key={c.id} {...reveal(i)}><div className="channelVisual" aria-hidden="true"><span>{c.id==="janeezy"?"✳":c.id==="riddle-channel"?"?":"♫"}</span><i/><b>STUDIO / {String(i+1).padStart(2,"0")}</b></div><span className="kicker"><Youtube size={15} style={{verticalAlign:'middle',marginRight:5}} aria-hidden="true"/>{c.type}</span><h3>{c.name}</h3><p>{c.desc}</p><External href={c.href}>Watch on YouTube</External></motion.article>)}</div>
-      <div className="creativeSample"><div><strong>Selected video work</strong><p>Browse my independent channels for full productions, short-form edits and original storytelling.</p><External href="https://youtu.be/miBDm8-smqY">Watch a selected music video</External></div><div><strong>Commission a production</strong><p>Explainers, animated GIFs, branded content, editing, scripts and visual storytelling.</p><External href={links.calendar}>Discuss a creative brief</External></div></div>
-    </section>
-
-    <BooksShelf/>
-
-    <section className="supportBlock" id="support">
-      <div className="shell supportGrid">
-        <div><span className="kicker">Independent work</span><h2>Support what I build.</h2><p>Help fund new products, films, writing and experiments.</p><div className="actions"><External className="pill" href={links.coffee}><Coffee size={16}/> Buy me a coffee</External><External className="pill dark" href={links.stripe}><Heart size={16}/> Monthly support</External></div></div>
-        <div><span className="kicker">Private membership</span><h2>Jane’s Inner Circle.</h2><p>Insights for builders and creators. €12+ per month, with a one-week free trial.</p><External href={links.membership}>Join the Inner Circle</External></div>
-      </div>
-    </section>
-    <footer className="shell signatureFooter"><div><a className="jd" href="#top">JD<span>.</span></a><p>Build better. Make it matter.</p></div><Socials/><a className="backTop" href="#top">Back to top ↑</a><span>Jane Duru © 2026</span></footer>
-  </main>;
-}
+export default function PortfolioV2(){return <><style>{".jd section{scroll-margin-top:260px}.jd p{margin:14px 0}.jd img{height:auto;aspect-ratio:.92}.jd input{border:1px solid #182044}.jd summary{display:list-item}.jd{color:#182044}body{margin:0;background:#fff9ee;color:#182044}.jd{font:17px/1.5 Arial,sans-serif;max-width:1210px;margin:auto;padding:0 5vw}.jd *{box-sizing:border-box}.jd a{display:inline-block;color:inherit;font-weight:700;text-decoration:none;margin:8px 20px 8px 0;overflow-wrap:anywhere}.jd a:hover{text-decoration:underline;text-underline-offset:5px}.jd :focus-visible{outline:3px solid #b53916;outline-offset:4px}.jd header,.jd footer,.jd .strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #18204440}.jd nav,.jd footer{font-size:15px}.jd .logo{font:bold 30px Georgia;letter-spacing:-1px}.jd span,.jd em{color:#b63716}.jd .btn{background:#3336c6;color:white;border-radius:40px;padding:13px 22px}.jd header .btn{margin-right:0}.jd section{display:none;padding:55px 0;max-width:830px;animation:enter .38s ease-out}.jd section:target{display:block}.jd #home{display:grid;max-width:none;grid-template-columns:1.4fr 1fr;gap:4vw;align-items:center}.jd section:target~#home{display:none}.jd h1,.jd h2{font:normal clamp(48px,6vw,86px)/1 Georgia;letter-spacing:-.055em;margin:24px 0}.jd h2{font-size:clamp(40px,5vw,68px)}.jd h3{font:normal 31px Georgia;margin:24px 0 8px}.jd p{max-width:58ch;line-height:1.65}.jd small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.4px;color:#3336a2}.jd figure{margin:0 16px 12px 0;position:relative;background:#182044;border-radius:48% 48% 12px 12px;box-shadow:13px 13px #ff7748}.jd figure:before{content:'✳';position:absolute;right:-4%;top:2%;font:100px/1 Georgia;color:#3436ca;transform:rotate(14deg)}.jd img{display:block;width:100%;aspect-ratio: .92;object-fit:cover;object-position:50% 24%;border-radius:48% 48% 0 0}.jd figcaption{color:white;padding:14px;text-align:center;font-size:14px}.jd .strip{grid-column:1/-1;background:#e6e4ff;padding:15px 24px;border:0;border-radius:12px}.jd article,.jd details{border-top:1px solid #18204442;padding:18px 0}.jd summary{cursor:pointer;font-weight:bold;font-size:19px}.jd summary b{display:inline-block;color:#3436a2;font-size:15px;margin-left:16px}.jd aside{padding:16px;background:#ffebd8;margin:18px 0}.jd input,.jd button{padding:12px;max-width:100%;font:inherit}.jd button{background:#182044;color:white;cursor:pointer}.jd form+small{display:block;text-transform:none;letter-spacing:0;margin:10px 0}.jd footer{justify-content:flex-start;border-top:1px solid #18204440;border-bottom:0}.jd footer a:first-child{margin-right:auto}@keyframes enter{from{opacity:.3;transform:translateY(7px)}}@media(prefers-reduced-motion:reduce){.jd section{animation:none}}@media(max-width:900px){.jd nav{order:3;width:100%;display:flex;flex-wrap:wrap;gap:5px 16px}.jd nav a{margin:5px 0}.jd #home{grid-template-columns:1fr}.jd section{padding:30px 0}.jd figure{max-width:400px;width:89%;margin:24px auto}.jd summary b{display:block}.jd .strip{display:grid}.jd a{max-width:100%}}"}</style><div className="jd"><header><a className="logo" href="#home">Jane Duru<span>.</span></a><nav><a href="#work">Work</a><a href="#services">Services &amp; fees</a><a href="#youtube">YouTube</a><a href="#writing">Writing &amp; books</a><a href="#support">Support</a></nav><a className="btn" href="#contact">Hire me ↗</a></header><main>
+<section id="work"><small>Selected work</small><h2>What I’ve built</h2><article><h3>60+ workflow automations</h3><p>I built more than 60 automations for one client. I can walk your team through how I identify repetitive work, connect systems and plan for exceptions while protecting client details.</p><a href="mailto:janeezyofficial@gmail.com?subject=Automation%20project">Discuss a workflow ↗</a></article>
+<h3>In development at Zemio Labs</h3><details><summary>Runveriq</summary><p>Track what repeated AI coding attempts cost.</p><ProductWaitlist product="Runveriq"/></details>
+<details><summary>The Riddle Playground</summary><p>Play animated riddles. The books and channels are live while we build the app.</p><a href="https://www.tiktok.com/@theriddleplayground">TikTok ↗</a><a href="https://www.amazon.com/s?k=The+Riddle+Playground+Storytimes+Day">Books ↗</a><ProductWaitlist product="The Riddle Playground"/></details>
+<details><summary>AfterFight</summary><p>Help couples reconnect after a difficult conversation.</p><ProductWaitlist product="AfterFight"/></details>
+<a href="https://github.com/janeezy">Explore GitHub ↗</a></section>
+<section id="services"><small>For employers, founders and teams</small><h2>Services &amp; fees</h2><p>Open a service for scope, contact details and a relevant CV where available.</p><aside>Proposed rates in euros for review. Final scope, taxes and third-party costs are agreed before work begins.</aside><details id="offer0"><summary>Web and mobile development<b>Project quote</b></summary><p>I build websites, mobile apps, dashboards and APIs with React, Next.js, React Native, TypeScript and .NET.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Web%20and%20mobile%20development">Enquire ↗</a><a href="/cv-jane-frontend.pdf">View CV ↗</a></details>
+<details id="offer1"><summary>AI and workflow automation<b>From €750</b></summary><p>One workflow connecting two tools, with testing, error handling and a handover guide. Software fees are separate.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=AI%20and%20workflow%20automation">Enquire ↗</a><a href="/cv-jane-automation.pdf">View CV ↗</a></details>
+<details id="offer2"><summary>Technical and customer support<b>Contract or project</b></summary><p>I investigate API and payment issues, handle escalations and train teams to resolve recurring problems.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Technical%20and%20customer%20support">Enquire ↗</a><a href="/cv-jane-support.pdf">View CV ↗</a></details>
+<details id="offer3"><summary>Sales and customer success<b>Contract or project</b></summary><p>I qualify leads, run product walkthroughs and help customers adopt and renew products.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Sales%20and%20customer%20success">Enquire ↗</a><a href="/cv-jane-sales.pdf">View CV ↗</a></details>
+<details id="offer4"><summary>Technical writing<b>From €300</b></summary><p>One developer guide, onboarding tutorial or support article, including one revision.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Technical%20writing">Enquire ↗</a><a href="/cv-jane-writing.pdf">View CV ↗</a></details>
+<details id="offer5"><summary>AI films and video editing<b>From €450</b></summary><p>One scripted vertical video up to 30 seconds, with editing, captions and one revision. I quote longer films, animation, GIFs and licensing separately.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=AI%20films%20and%20video%20editing">Enquire ↗</a><a href="/cv-jane-creative.pdf">View CV ↗</a></details>
+<details id="offer6"><summary>Private AI class<b>€120 · 60 minutes</b></summary><p>Bring a task or film idea. We will build a working example together and you’ll leave with steps you can repeat.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Private%20AI%20class">Enquire ↗</a></details>
+<details id="offer7"><summary>Team training<b>From €600 · 2 hours</b></summary><p>A practical workshop for up to eight people on AI workflows or video production, with exercises and a take-home guide.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Team%20training">Enquire ↗</a></details>
+<details id="offer8"><summary>Technical consulting<b>€150 · 60 minutes</b></summary><p>Bring a product plan or a process that keeps breaking. I’ll review it with you and send written priorities.</p><a className="btn" href="mailto:janeezyofficial@gmail.com?subject=Technical%20consulting">Enquire ↗</a></details>
+</section>
+<section id="youtube"><small>Watch and subscribe</small><h2>My YouTube channels</h2><article><h3>Janeezy</h3><p>Original films about life with AI. What happens when your AI makes a promise in your voice?</p><a className="btn" href="https://www.youtube.com/@Iamjaneezy?sub_confirmation=1">Subscribe to Janeezy ↗</a><a href="https://youtu.be/H_MQxokbUhA">Watch Did You Mean It? ↗</a></article>
+<article><h3>The Riddle Playground</h3><p>Animated mysteries and riddles for curious families.</p><a className="btn" href="https://www.youtube.com/@theriddleplayground?sub_confirmation=1">Subscribe to The Riddle Playground ↗</a><a href="https://www.youtube.com/@theriddleplayground">Play a riddle ↗</a></article>
+<article><h3>I Affirm It Now</h3><p>Music and spoken affirmations for your morning routine.</p><a className="btn" href="https://www.youtube.com/@iaffirmitnow?sub_confirmation=1">Subscribe to I Affirm It Now ↗</a><a href="https://youtu.be/miBDm8-smqY">Listen now ↗</a></article>
+</section>
+<section id="writing"><small>Essays and published work</small><h2>Writing &amp; books</h2><p>I write about building software, earning a living and the human cost of automation.</p><a className="btn" href="https://janeezyofficial.substack.com/subscribe">Subscribe on Substack ↗</a><a href="https://janeezyofficial.substack.com/p/ai-is-making-us-more-productive-so">Read my essay on AI and productivity ↗</a><h3>Books</h3><article><a href="https://www.amazon.com/Nobody-Pays-Working-Hard-Anymore-ebook/dp/B0HJDL4R17">Nobody Pays You for Working Hard Anymore ↗</a></article>
+<article><a href="https://iamjaneezystore.gumroad.com/l/qpdnta">Reset: Abundance, Alignment, and the Nervous System ↗</a></article>
+<article><a href="https://iamjaneezystore.gumroad.com/l/vieeyb">Quiet the Noise ↗</a></article>
+<article><a href="https://iamjaneezystore.gumroad.com/l/ikgpou">Selective Empathy ↗</a></article>
+<article><a href="https://iamjaneezystore.gumroad.com/l/iskap">50 AI Prompts to Make Money ↗</a></article>
+<a href="https://www.amazon.com/s?k=The+Riddle+Playground+Storytimes+Day">The Riddle Playground series ↗</a></section>
+<section id="support"><small>Support my work</small><h2>Help fund the next story.</h2><p>Sharing a film or subscribing to a channel helps more people find my work.</p><a className="btn" href="#youtube">Choose a channel</a><article><a href="https://buymeacoffee.com/janeezyoffb">Buy me a coffee ↗</a><a href="https://buy.stripe.com/4gMeVe3vqe2AfMdbXK0x200">Contribute monthly ↗</a><a href="https://iamjaneezystore.gumroad.com/l/janeezy?layout=profile">Explore my membership ↗</a></article>
+<p>Looking for technical support for your team?</p><a href="mailto:janeezyofficial@gmail.com?subject=Technical%20support%20contract">Discuss a support role ↗</a></section>
+<section id="contact"><small>Lisbon, Portugal</small><h2>Work with me</h2><p>Hiring for a role, planning a project or booking a class? Send me your goal, timeline and budget.</p><a className="btn" href="https://calendly.com/janeezyofficial/30min">Book an introductory call ↗</a><a href="mailto:janeezyofficial@gmail.com?subject=Working%20with%20Jane">janeezyofficial@gmail.com</a><a href="https://www.linkedin.com/in/janeezy">LinkedIn ↗</a></section>
+<section id="home"><div><small>Software engineer · Lisbon, Portugal</small><h1>Hi, I’m Jane.<br/>I build apps<br/>and <em>automate work.</em></h1><p>I’ve spent 11+ years building software and helping teams support the people who use it. I also teach AI and make films about living with it.</p><a className="btn" href="#services">Services &amp; fees ↗</a><a href="#youtube">▶ My YouTube channels</a></div><figure><img src="/IMG.png" alt="Jane Duru"/><figcaption>Jane Duru   /   Co-founder, Zemio Labs</figcaption></figure><aside className="strip"><a href="#work">60+ automations →</a><a href="#services">Book an AI class →</a><a href="https://youtu.be/H_MQxokbUhA">Featured film · Did You Mean It? ↗</a></aside></section></main><footer><a href="#home">Jane Duru</a><a href="https://github.com/janeezy">GitHub</a><a href="https://www.linkedin.com/in/janeezy">LinkedIn</a><a href="https://x.com/iamjaneezy">X</a><a href="https://www.threads.com/@iam_janeezy">Threads</a><a href="https://janeezyofficial.substack.com/">Substack</a></footer></div></>}
