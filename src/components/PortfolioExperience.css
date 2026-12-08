@@ -132,3 +132,40 @@ body{background:#101724}
 @media(max-width:760px){.jd.polished.experience{padding-inline:clamp(16px,5vw,28px)}.jd.polished.experience #home{grid-template-columns:1fr;gap:23px;padding-top:29px;padding-bottom:24px}.jd.polished.experience .brandName{display:none}.jd.polished.experience #home .homeOverline{font-size:10px;letter-spacing:.055em}.jd.polished.experience #home .homeIntro h1{font-size:clamp(42px,10.7vw,67px);margin:14px 0 17px}.jd.polished.experience #home .homeIntro p{font-size:15px;line-height:1.6;margin-bottom:16px}.jd.polished.experience .homeProof{padding:10px 12px;margin-bottom:15px}.jd.polished.experience .proofNumber strong{font-size:30px}.jd.polished.experience .heroActions a{min-height:44px}.jd.polished.experience .portraitStage{width:100%;max-width:485px;margin-inline:auto;padding:5px 4px 0}.jd.polished.experience #home .experiencePortrait{padding:6px;border-radius:19px}.jd.polished.experience #home .experiencePortrait img{aspect-ratio:1.08;object-position:center 15%}.jd.polished.experience .portraitImage{border-radius:13px}.jd.polished.experience .portraitSignature{padding:10px 7px 3px}.jd.polished.experience .portraitSignature strong{font-size:16px}.jd.polished.experience .portraitSignature span{font-size:10px}.jd.polished.experience .portraitLocation{margin-top:8px}.jd.polished.experience .homeShortcuts{grid-template-columns:1fr;gap:8px}.jd.polished.experience .homeShortcuts a{min-height:76px;padding:12px 15px;gap:8px}.jd.polished.experience .homeShortcuts strong{font-size:16px}.jd.polished.experience .homeShortcuts .stripCopy{gap:4px}.jd.polished.experience .socialDock{padding:13px 0;gap:10px}.jd.polished.experience .socialDockLinks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.jd.polished.experience .socialTile{min-height:48px;padding:7px 4px;font-size:10px;gap:5px}.jd.polished.experience .socialTile>svg:first-child{width:15px;height:15px}.jd.polished.experience .homeNewsletter{grid-template-columns:1fr;padding:20px;gap:15px}.jd.polished.experience .homeNewsletter .btn{white-space:normal}.jd.polished.experience .experienceFooter{align-items:flex-start;gap:12px}.jd.polished.experience .footerLinks{flex-basis:100%;gap:8px 15px}.jd.polished.experience .experienceFooter .replayIntro{font-size:11px}}
 @media(max-width:390px){.jd.polished.experience .logo img{width:39px;height:39px}.jd.polished.experience header{gap:7px}.jd.polished.experience .socialDockLinks{grid-template-columns:repeat(3,minmax(0,1fr))}.jd.polished.experience .socialDockLabel>span:last-child{font-size:10px}.jd.polished.experience .proofRail{display:none}.jd.polished.experience #home .homeIntro h1{font-size:clamp(37px,10.5vw,44px)}}
 @media(prefers-reduced-motion:reduce){.jd.polished.experience *,.jd.polished.experience *:before,.jd.polished.experience *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.jd.polished.experience .experienceIntro{display:none}.jd.polished.experience .experiencePortrait{transform:none!important}.jd.polished.experience .headlineLine:last-child{background:none;color:#82efc2}.jd.polished.experience .socialTile:hover,.jd.polished.experience .homeShortcuts a:hover{transform:none}}
+
+/* Private training programme: contained inside the services section, no additional homepage length. */
+.jd.polished.experience .masterclass{padding-top:20px;display:grid;gap:17px}
+.jd.polished.experience .masterHero{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center;padding:clamp(18px,3vw,30px);background:radial-gradient(ellipse at 92% 10%,#2b615342,transparent 58%),#101c2a;border:1px solid #82efc244;border-radius:20px}
+.jd.polished.experience .masterKicker{display:flex;align-items:center;gap:7px;color:var(--mint);font-size:10px;font-weight:800;letter-spacing:.085em}
+.jd.polished.experience .masterHero h3{font-size:clamp(28px,4.4vw,47px);line-height:1.1;margin:13px 0;letter-spacing:-.05em}
+.jd.polished.experience .masterHero p{font-size:14px;line-height:1.6;margin:0 0 15px}
+.jd.polished.experience .masterInstructor{display:flex;align-items:center;gap:8px;font-size:12px;color:#c9e6d9}
+.jd.polished.experience .masterPrice{display:grid;gap:7px;background:#1a293a;border:1px solid #82efc22b;border-radius:15px;padding:18px}
+.jd.polished.experience .masterPrice>span{font-size:10px;font-weight:800;letter-spacing:.06em;color:#a6e9ca}
+.jd.polished.experience .masterPrice strong{font-size:39px;line-height:1.1;letter-spacing:-.06em;color:#f8f6ef}
+.jd.polished.experience .masterPrice small{font-size:11px;letter-spacing:0;color:#c6cfdd}
+.jd.polished.experience .masterPrice .btn{font-size:13px;white-space:normal;margin:5px 0 0}
+.jd.polished.experience .masterStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.jd.polished.experience .masterStats>div{background:#101724;border:1px solid #354052;border-radius:12px;display:grid;gap:5px;padding:14px}
+.jd.polished.experience .masterStats strong{font-size:clamp(19px,2.4vw,27px);line-height:1.15;letter-spacing:-.04em;color:var(--mint)}
+.jd.polished.experience .masterStats span{font-size:11px;color:#c6cfdd}
+.jd.polished.experience .masterDetails{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.jd.polished.experience .masterclass h4{font-size:19px;color:#f8f6ef;margin:0 0 12px;line-height:1.3}
+.jd.polished.experience .masterTools{background:#101724;border:1px solid #354052;border-radius:13px;padding:16px}
+.jd.polished.experience .masterTools p,.jd.polished.experience .masterPrivate p{font-size:13px;margin:12px 0;line-height:1.6}
+.jd.polished.experience .masterCurriculumToggle{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border:1px solid #82efc24d;background:#223c37;color:#d9f9e9;font-size:14px;padding:12px 15px;text-align:left}
+.jd.polished.experience .masterCurriculumToggle>span:first-child{display:flex;align-items:center;gap:8px;color:inherit}
+.jd.polished.experience .masterCurriculum{list-style:none;padding:0;display:grid;gap:8px;margin:0;animation:serviceOpen .3s ease-out}
+.jd.polished.experience .masterCurriculum li{display:grid;grid-template-columns:70px 1fr;gap:15px;padding:14px;background:#101724;border:1px solid #354052;border-radius:11px}
+.jd.polished.experience .masterWeek{color:var(--mint);font-size:10px;font-weight:800;letter-spacing:.06em;padding-top:4px}
+.jd.polished.experience .masterCurriculum h4{font-size:15px;margin:0 0 5px}
+.jd.polished.experience .masterCurriculum p{font-size:13px;margin:0;line-height:1.5}
+.jd.polished.experience .masterOutcome{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#20313c;border-radius:13px;padding:16px}
+.jd.polished.experience .masterOutcome strong{font-size:14px;color:#f8f6ef}
+.jd.polished.experience .masterOutcome p{font-size:12px;margin:5px 0 0}
+.jd.polished.experience .masterOutcome a{font-size:13px;flex:none;margin:0}
+.jd.polished.experience .masterPrivate{border-top:1px solid #354052;padding-top:18px}
+.jd.polished.experience .masterPrivate h4{margin-top:8px}
+.jd.polished.experience .masterPrivateBottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.jd.polished.experience .masterPrivateBottom a{margin:0}
+@media(max-width:760px){.jd.polished.experience .masterHero,.jd.polished.experience .masterDetails{grid-template-columns:1fr}.jd.polished.experience .masterStats{grid-template-columns:1fr 1fr}.jd.polished.experience .masterOutcome{flex-direction:column;align-items:flex-start}.jd.polished.experience .masterCurriculum li{grid-template-columns:55px minmax(0,1fr);gap:10px}.jd.polished.experience .masterPrice .btn{width:100%}}
