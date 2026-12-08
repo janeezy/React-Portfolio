@@ -17,11 +17,12 @@
     "react-dom": "^18.3.1",
     "react-scripts": "5.0.1",
     "tailwindcss": "^3.4.10",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "@resvg/resvg-js": "2.6.2"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "node scripts/generate-brand-assets.cjs && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
