@@ -349,3 +349,48 @@ body{background:var(--jd-bg)!important;color:var(--jd-ink)!important}
  .portfolioFinal .introName{font-size:clamp(24px,6vh,40px)}
  .portfolioFinal .introMeter{margin-top:12px}
 }
+
+/* Editorial product covers: original artwork, distinct product palettes and clear lifecycle. */
+.portfolioFinal .productTile{display:flex;flex-direction:column;min-width:0;width:100%;gap:0}
+.portfolioFinal .productCoverLink{display:block;width:100%;color:var(--jd-ink)}
+.portfolioFinal .productCoverLink:hover{text-decoration:none}
+.portfolioFinal .productArt.productCoverArt{display:block;position:relative;padding:0;min-height:0;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:var(--venture);isolation:isolate}
+.portfolioFinal .productCoverArt>img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.portfolioFinal .productCoverLink:hover .productCoverArt>img{transform:scale(1.025)}
+.portfolioFinal .coverArrow{position:absolute;bottom:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#20222b;box-shadow:0 6px 20px #0002;transition:transform .3s ease}
+.portfolioFinal .coverArrow svg{width:20px;height:20px}
+.portfolioFinal .productCoverLink:hover .coverArrow{transform:translate(2px,-2px)}
+.portfolioFinal .productMeta{padding-top:16px}
+.portfolioFinal .productStatus{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:12px;font-weight:650;line-height:1.45;color:#515660;letter-spacing:0;text-transform:none}
+.portfolioFinal .productStatus>span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#818793;flex:none}
+.portfolioFinal .productStatus.status-active{color:#23694a}.portfolioFinal .productStatus.status-active>span{background:#31855b;box-shadow:0 0 0 3px #31855b15}
+.portfolioFinal .productStatus.status-next{color:#a14d37}.portfolioFinal .productStatus.status-next>span{background:#b9674c}
+.portfolioFinal .productTileActions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:auto;padding-top:10px}
+.portfolioFinal .productTileActions a{font-size:13px;font-weight:700;min-height:44px}
+.portfolioFinal .productVisit{color:var(--jd-accent)}
+.portfolioFinal .productDetailLink{color:var(--jd-muted)}
+.portfolioFinal .productGroupHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--jd-line);padding-top:18px;margin-top:30px}
+.portfolioFinal .productGroupHeading h3{margin:0;font-size:clamp(23px,3vw,34px)}
+.portfolioFinal .productGroupHeading>span{font:600 10px/1.5 ui-monospace,monospace;color:#6b625e;letter-spacing:.045em}
+.portfolioFinal .priorityProducts,.portfolioFinal .homeProducts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.portfolioFinal .priorityProducts{margin-top:18px}
+.portfolioFinal .pipelineProducts{margin-top:18px}
+.portfolioFinal .homeProducts .productTile:first-child{grid-column:auto}
+.portfolioFinal .homeProducts .productTile:first-child .productCoverArt{aspect-ratio:16/10}
+.portfolioFinal .productDetailVisual{min-width:0;width:100%;align-self:start;position:sticky;top:104px}
+.portfolioFinal .productCoverDetail{border-radius:16px}
+.portfolioFinal .productArtNote{font-size:12px!important;margin:10px 0!important;color:var(--jd-muted)}
+.portfolioFinal .productLiveButton{margin:6px 0 12px}
+@media(min-width:761px) and (max-width:1023px){.portfolioFinal .pipelineProducts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .portfolioFinal .homeProducts,.portfolioFinal .priorityProducts,.portfolioFinal .pipelineProducts{grid-template-columns:minmax(0,1fr);gap:22px}
+ .portfolioFinal .homeProducts .productTile:first-child{grid-column:auto}
+ .portfolioFinal .homeProducts .productArt.productCoverArt{aspect-ratio:16/10}
+ .portfolioFinal .homeProducts .productMeta h3{font-size:23px}
+ .portfolioFinal .homeProducts .productMeta p{font-size:15px;line-height:1.5}
+ .portfolioFinal .productStatus{font-size:12px}
+ .portfolioFinal .productDetailVisual{position:static;grid-row:1}
+ .portfolioFinal .productGroupHeading{align-items:flex-start;flex-direction:column;gap:5px}
+ .portfolioFinal .coverArrow{width:35px;height:35px;bottom:9px;right:9px}
+}
+@media(prefers-reduced-motion:reduce){.portfolioFinal .productCoverLink:hover .productCoverArt>img,.portfolioFinal .productCoverLink:hover .coverArrow{transform:none}}
