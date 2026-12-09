@@ -24,7 +24,9 @@
     "start": "react-scripts start",
     "build": "node scripts/generate-brand-assets.cjs && react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "test:studio": "node scripts/verify-studio.cjs",
+    "prebuild": "npm run test:studio"
   },
   "eslintConfig": {
     "extends": [
