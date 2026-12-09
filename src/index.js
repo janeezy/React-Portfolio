@@ -2,8 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import '@fontsource/poppins';
-import '@fontsource/roboto-slab';
+import '@fontsource/poppins/700.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
