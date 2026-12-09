@@ -328,3 +328,59 @@ body:has(.studioEdition){background:#f5f7fa!important;color:#111923!important}
 .jd.studioEdition .workflowBrowser .node{border-color:#d2dde9;background:#edf3fa}
 .jd.studioEdition .workflowBrowser .node.active{background:#e4f3ea;border-color:#87b6a0}
 @media(max-width:760px){.jd.studioEdition .commerceBrowser .browserInside{grid-template-columns:1fr}.jd.studioEdition .commerceBrowser .browserNav{display:none}.jd.studioEdition .browserMobileNav{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}.jd.studioEdition .browserMobileNav button{min-height:34px}.jd.studioEdition .studioProjectCase .studioPhone{border-width:6px;padding:12px 10px 8px;min-height:630px;border-radius:29px}.jd.studioEdition .orbitOrders>div{font-size:9px;gap:4px}.jd.studioEdition .commerceBrowser .browserMetrics>div{padding:6px}.jd.studioEdition .phoneSectionTitle strong{font-size:12px}}
+
+/* Preview artwork is built from interface elements, not generic stock graphics. */
+.jd.studioEdition .projectArt{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:16/10;min-height:290px;padding:35px 20px 0;overflow:hidden}
+.jd.studioEdition .projectArt:before{inset:30% 20%;opacity:.6}
+.jd.studioEdition .miniPhone{width:42%;max-width:176px;min-width:132px;height:90%;min-height:245px;background:#fcf7ef;border:5px solid #29313a;border-radius:22px 22px 0 0;padding:9px 10px 0;box-shadow:0 12px 35px #0f172a30;transform:translateY(12px) rotate(-4deg);transition:transform .4s cubic-bezier(.22,1,.36,1);display:grid;align-content:start;gap:7px;overflow:hidden;text-align:left;color:#44372b}
+.jd.studioEdition .projectIndexTile:hover .miniPhone{transform:translateY(4px) rotate(0)}
+.jd.studioEdition .miniPhoneTop{display:flex;justify-content:space-between;font-size:7px}
+.jd.studioEdition .miniPhone>b{font-size:15px;letter-spacing:-.06em;line-height:1}
+.jd.studioEdition .miniBooking,.jd.studioEdition .miniShop{height:74px;padding:9px;position:relative;overflow:hidden;border-radius:7px;background:#e8c7a6}
+.jd.studioEdition .miniBooking strong,.jd.studioEdition .miniShop strong{font:500 18px/.96 Georgia,serif;position:relative;z-index:1}
+.jd.studioEdition .miniBooking i{position:absolute;width:60px;height:60px;right:-4px;bottom:-12px;border-radius:50%;background:#a2694d;box-shadow:0 0 0 9px #e3b18d}
+.jd.studioEdition .miniText{font-size:8px;font-weight:800}
+.jd.studioEdition .miniRows{display:grid;gap:5px}
+.jd.studioEdition .miniRows i{height:9px;background:linear-gradient(90deg,#91a1b744 15%,transparent 15% 19%,#91a1b744 19% 73%,transparent 73% 80%,#91a1b744 80%);border-radius:3px}
+.jd.studioEdition .miniCTA{background:#4a3428;color:white;border-radius:4px;padding:5px;text-align:center;font-size:7px}
+.jd.studioEdition .miniTab{display:flex;justify-content:space-around;border-top:1px solid #8a939d33;padding:6px 0}
+.jd.studioEdition .miniTab i{width:10px;height:10px;border-radius:3px;background:#a4aeb9}
+.jd.studioEdition .miniPhone-money{background:#edf3fa;color:#172c45;transform:translateY(12px) rotate(4deg)}
+.jd.studioEdition .miniMoney{background:#172e47;color:white;border-radius:9px;padding:9px;display:grid;gap:4px}
+.jd.studioEdition .miniMoney small{font-size:7px}
+.jd.studioEdition .miniMoney strong{font-size:17px;letter-spacing:-.05em}
+.jd.studioEdition .miniMoney svg{width:100%;height:35px}
+.jd.studioEdition .miniPhone-shop{background:#f5f2eb;color:#35392c}
+.jd.studioEdition .miniShop{background:#d8d1c3;height:85px}
+.jd.studioEdition .miniShop i{position:absolute;width:23px;height:54px;background:linear-gradient(90deg,#9a927b,#e2dbcc,#aaa18b);border-radius:30% 30% 40% 40%;right:10px;bottom:5px;transform:rotate(11deg)}
+.jd.studioEdition .miniProducts,.jd.studioEdition .miniMood{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.jd.studioEdition .miniProducts i{height:35px;background:#d9d2c4;border-radius:5px}
+.jd.studioEdition .miniProducts i:nth-child(2){background:#d7deca}
+.jd.studioEdition .miniPhone-wellbeing{background:#e8f0eb;color:#25463e;transform:translateY(12px) rotate(3deg)}
+.jd.studioEdition .miniStill{height:99px;background:#264b40;color:#eff8ed;border-radius:50px 50px 8px 8px;padding:10px;display:grid;justify-items:center;text-align:center;align-content:center;gap:8px}
+.jd.studioEdition .miniStill strong{font:400 18px/.94 Georgia,serif}
+.jd.studioEdition .miniStill i{width:29px;height:29px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#d1e5b9,#7fa88c)}
+.jd.studioEdition .miniMood{grid-template-columns:repeat(3,1fr)}
+.jd.studioEdition .miniMood i{height:18px;border:1px solid #a2b9ae;border-radius:5px}
+.jd.studioEdition .miniDesktop{width:90%;max-width:470px;min-width:0;height:85%;min-height:185px;border-radius:10px 10px 0 0;background:white;overflow:hidden;border:1px solid #bcc8d8;box-shadow:0 15px 40px #172e4a25;transform:translateY(13px);transition:transform .4s;display:grid;grid-template-rows:20px 1fr;text-align:left}
+.jd.studioEdition .projectIndexTile:hover .miniDesktop{transform:translateY(4px)}
+.jd.studioEdition .miniBar{display:flex;align-items:center;gap:4px;padding:5px;background:#ecf0f5;font-size:7px;color:#516078}
+.jd.studioEdition .miniBar i{width:5px;height:5px;border-radius:50%;background:#a8b5c5}
+.jd.studioEdition .miniBar span{margin-left:4px}
+.jd.studioEdition .miniWorkspace{display:grid;grid-template-columns:22% 1fr;overflow:hidden}
+.jd.studioEdition .miniSidebar{background:#f1f5fa;padding:10px 7px;display:grid;align-content:start;gap:12px}
+.jd.studioEdition .miniSidebar b{font-size:15px;color:#2453b8;letter-spacing:-.07em}
+.jd.studioEdition .miniSidebar i{height:5px;background:#d5dfec;border-radius:4px}
+.jd.studioEdition .miniContent{padding:10px;display:grid;gap:7px;align-content:start}
+.jd.studioEdition .miniContent>strong{font-size:12px;color:#17283f}
+.jd.studioEdition .miniMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.jd.studioEdition .miniMetrics span{background:#f1f5fa;border-radius:4px;padding:7px 4px;font-size:9px;font-weight:800;color:#17283f}
+.jd.studioEdition .miniChart{height:65px;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;padding:4px;background:repeating-linear-gradient(to top,#fff 0 15px,#e6edf6 15px 16px)}
+.jd.studioEdition .miniChart i{width:12%;border-radius:3px 3px 0 0;background:#4779cc}
+.jd.studioEdition .miniChart i:nth-child(2n){background:#b3caeb}
+.jd.studioEdition .miniRelay{padding:12px;display:grid;justify-items:center;gap:8px;align-content:start}
+.jd.studioEdition .miniRelay>strong{font-size:12px;justify-self:start}
+.jd.studioEdition .miniRelay>div{display:grid;justify-items:center;gap:0;width:90%}
+.jd.studioEdition .miniRelay>div span{padding:6px 12px;border-radius:5px;background:#edf3fa;border:1px solid #d2dde9;color:#344a65;font-size:9px;font-weight:700;width:100%;text-align:center}
+.jd.studioEdition .miniRelay>div i{height:6px;width:1px;background:#9babbd}
+@media(max-width:760px){.jd.studioEdition .projectArt{min-height:230px;padding:30px 12px 0}.jd.studioEdition .miniPhone{min-height:215px}.jd.studioEdition .miniDesktop{min-height:170px}.jd.studioEdition .miniChart{height:45px}}
