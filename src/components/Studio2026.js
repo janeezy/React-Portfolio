@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Check, Code2, Smartphone, Workflow, LayoutDashboard, Calendar, ShoppingBag, Heart, BarChart3, Zap, Globe, PenLine, Play, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, Code2, Smartphone, Workflow, LayoutDashboard, Calendar, ShoppingBag, Heart, BarChart3, Globe, PenLine, Play, RotateCcw } from 'lucide-react';
 import './Studio2026.css';
 
 const items=[
