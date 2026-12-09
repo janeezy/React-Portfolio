@@ -302,3 +302,50 @@ body{background:var(--jd-bg)!important;color:var(--jd-ink)!important}
 }
 @media(max-width:760px){.portfolioFinal .homeIntro h1{font-size:clamp(40px,10.2vw,64px);letter-spacing:-.065em}.portfolioFinal .homeFeature{grid-template-columns:1fr;padding:22px}.portfolioFinal .featureLive .appPreview{min-height:180px}.portfolioFinal .portraitImage img{aspect-ratio:1.05;max-height:400px;object-position:50% 15%}.portfolioFinal .portraitImage{border-radius:60px 10px 0 0}.portfolioFinal .portraitBack{border-radius:80px 10px 10px 10px}.portfolioFinal .homeHero{padding-top:27px}.portfolioFinal .homeFeature h2{font-size:clamp(29px,7vw,45px)}}
 @media(max-width:370px){.portfolioFinal .homeIntro h1{font-size:clamp(34px,10.3vw,38px)}.portfolioFinal .studioHeroLinks .btn,.portfolioFinal .studioHeroLinks .outlineBtn{padding:10px 11px;font-size:13px}}
+
+/* Responsive QA: bound ornamental geometry and allow cards to shrink with their tracks. */
+.portfolioFinal .portraitStage{overflow:hidden;overflow:clip;min-width:0}
+.portfolioFinal .portraitRing{inset:12% 13% 9% 12%}
+.portfolioFinal .productTile,.portfolioFinal .productMeta,.portfolioFinal .galleryCard{min-width:0;width:100%}
+.portfolioFinal .productArt{width:100%;min-height:0;max-width:100%}
+.portfolioFinal .appPreview{align-items:flex-start}
+.portfolioFinal .previewFrame{margin-inline:auto}
+.portfolioFinal .launchWaitlist input{min-width:0;width:100%}
+.portfolioFinal .launchWaitlist button{min-height:48px}
+.portfolioFinal .productArtName,.portfolioFinal .galleryMeta h3,.portfolioFinal .serviceSummary strong{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1023px){
+ .portfolioFinal .productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portfolioFinal .homeProducts .productTile:first-child{grid-column:1/-1}
+ .portfolioFinal .homeProducts .productTile:first-child .productArt{aspect-ratio:16/7}
+ .portfolioFinal .homeHero{grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+ .portfolioFinal .serviceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .jd.portfolioFinal{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+ .portfolioFinal header{padding-top:max(12px,env(safe-area-inset-top))}
+ .portfolioFinal .homeProducts .productArt{min-height:0}
+ .portfolioFinal .productArtName{font-size:clamp(16px,4.7vw,23px)}
+ .portfolioFinal .homeServices a,.portfolioFinal .galleryBottom a,.portfolioFinal .textBtn,.portfolioFinal header .btn,.portfolioFinal .menuToggle{min-height:44px}
+ .portfolioFinal .launchWaitlist form{display:grid;grid-template-columns:minmax(0,1fr)}
+ .portfolioFinal .launchWaitlist button{width:100%}
+ .portfolioFinal footer.experienceFooter{padding-bottom:max(27px,env(safe-area-inset-bottom))}
+ .portfolioFinal .introDismiss{bottom:max(25px,env(safe-area-inset-bottom));right:max(25px,env(safe-area-inset-right))}
+ .portfolioFinal .cinemaCorner{top:max(25px,env(safe-area-inset-top))}
+}
+@media(max-width:359px){
+ .portfolioFinal .proofBar{grid-template-columns:1fr}
+ .portfolioFinal .proofBar>div{grid-template-columns:minmax(80px,.7fr) minmax(0,1fr);align-items:center;padding:9px 0;border-left:0;border-bottom:1px solid var(--jd-line)}
+ .portfolioFinal .proofBar>div:first-child{padding:9px 0;border-bottom:1px solid var(--jd-line)}
+ .portfolioFinal .proofBar>div:last-child{border-bottom:0}
+ .portfolioFinal .proofBar strong{font-size:20px}
+ .portfolioFinal .proofBar span{font-size:12px}
+ .portfolioFinal .galleryMeta{gap:6px}
+ .portfolioFinal .galleryMeta h3{font-size:22px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .portfolioFinal header nav.expanded{max-height:calc(100dvh - 82px)}
+ .portfolioFinal .jdIntro .introContent{padding:10px}
+ .portfolioFinal .cinemaMark{width:68px;height:68px;margin-bottom:8px}
+ .portfolioFinal .introName{font-size:clamp(24px,6vh,40px)}
+ .portfolioFinal .introMeter{margin-top:12px}
+}
