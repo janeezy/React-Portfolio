@@ -35,3 +35,5 @@
  .mobile-main .quantity{gap:4px}
  .mobile-main .bag-line{gap:8px;grid-template-columns:60px minmax(0,1fr)}
 }
+
+html{scroll-behavior:smooth;scroll-padding-top:80px;scroll-padding-bottom:90px}.small-nav{overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.mobile-header .back-link,.topbar .back-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center}.mobile-main{min-width:0}.mobile-app .lab-foot a{display:inline-block;padding:8px 0}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

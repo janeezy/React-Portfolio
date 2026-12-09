@@ -1,0 +1,20 @@
+/* Native inertial scrolling, lightweight history controls, and clear paths back. */
+html{scroll-behavior:smooth;scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.portfolioFinal .portfolioTrail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 0 0;color:var(--jd-muted);font-size:13px;line-height:1.4}
+.portfolioFinal .portfolioTrail a{font-size:13px;min-height:44px;color:var(--jd-accent)}
+.portfolioFinal .portfolioTrail>span{font-weight:700;color:var(--jd-ink)}
+.portfolioFinal .portfolioTrail>svg{width:13px;height:13px;opacity:.65}
+.portfolioFinal main[data-page]:not([data-page=home])>section{padding-top:clamp(18px,3vw,48px)}
+.portfolioFinal .portfolioControls{position:fixed;z-index:40;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:3px;padding:5px;border:1px solid #d5c9bc;border-radius:13px;background:#fffdf9f5;box-shadow:0 10px 32px #251b1820;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:calc(100vw - 24px)}
+.portfolioFinal .portfolioControls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:8px;border-radius:8px;color:#332b29;background:transparent;font-size:13px;touch-action:manipulation}
+.portfolioFinal .portfolioControls button svg{width:19px;height:19px}
+.portfolioFinal .portfolioControls .navBack{color:#fff;background:var(--jd-accent);padding-inline:12px}
+.portfolioFinal .portfolioControls button:disabled{opacity:.35;cursor:not-allowed;background:transparent;color:var(--jd-ink)}
+.portfolioFinal .controlSeparator{width:1px;height:24px;background:var(--jd-line);margin:0 1px;flex:none}
+.portfolioFinal footer.experienceFooter{padding-bottom:calc(91px + env(safe-area-inset-bottom,0px))}
+.portfolioFinal header nav.expanded{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.portfolioFinal .bookingCalendar{overscroll-behavior:contain}
+@media(hover:hover) and (pointer:fine){.portfolioFinal .portfolioControls button:not(:disabled):hover{background:#eee5dc}.portfolioFinal .portfolioControls .navBack:not(:disabled):hover{background:#85271d}}
+@media(max-width:760px){.portfolioFinal .portfolioControls{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:2px}.portfolioFinal .portfolioControls button{min-width:44px;min-height:44px}.portfolioFinal .portfolioTrail{padding-top:8px;gap:5px}.portfolioFinal .portfolioControls .navBack{padding-inline:9px}.portfolioFinal:has(input:focus,textarea:focus,select:focus) .portfolioControls{display:none}.portfolioFinal header nav.expanded{max-height:min(65dvh,calc(100dvh - 100px));padding-bottom:8px}}
+@media(max-width:359px){.portfolioFinal .portfolioControls .navBack span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
