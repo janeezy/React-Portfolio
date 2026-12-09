@@ -207,3 +207,124 @@ body:has(.studioEdition){background:#f5f7fa!important;color:#111923!important}
 .jd.studioEdition .studioNext h3{font-size:22px;margin:0}
 @media(max-width:1050px){.jd.studioEdition .ventureIndex{grid-template-columns:repeat(2,minmax(0,1fr))}.jd.studioEdition .studioProjectCase{grid-template-columns:1fr}}
 @media(max-width:760px){.jd.studioEdition .ventureIndex,.jd.studioEdition .ventureDetail,.jd.studioEdition .studioIndexBanner{grid-template-columns:1fr}.jd.studioEdition .ventureArt{min-height:190px;aspect-ratio:16/10}.jd.studioEdition .ventureDetail .ventureArt{min-height:240px;grid-row:1}.jd.studioEdition .ventureIndex.compact{grid-template-columns:1fr}.jd.studioEdition .ventureMeta{padding-top:10px}.jd.studioEdition .studioProjectCase .studioPreview{min-height:0}.jd.studioEdition .studioIndexVisual{display:none}.jd.studioEdition .projectArt{min-height:185px}.jd.studioEdition .studioNext{align-items:flex-start;flex-direction:column}.jd.polished.experience.studioEdition #home .homeIntro h1{font-size:clamp(40px,10vw,64px)}}
+
+/* Individual product design systems. Mobile prototypes have their own navigation and states. */
+.jd.studioEdition .studioProjectCase .studioPhone{width:min(100%,350px);min-height:665px;display:flex;flex-direction:column;border:8px solid #1b2532;border-radius:38px;padding:17px 15px 9px;box-shadow:0 28px 65px #0f172a30;font-size:13px;overflow:hidden}
+.jd.studioEdition .studioPhone .phoneStatus{margin-bottom:17px}
+.jd.studioEdition .studioPhone .phoneBrand{margin-bottom:15px;font-size:25px}
+.jd.studioEdition .phoneScreen{flex:1;min-width:0}
+.jd.studioEdition .phoneScreen h4{font-size:34px;margin:12px 0;letter-spacing:-.065em}
+.jd.studioEdition .phoneScreen h5{font-size:20px;margin:12px 0 0}
+.jd.studioEdition .phoneSectionTitle{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0 8px}
+.jd.studioEdition .phoneSectionTitle strong{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.jd.studioEdition .phoneSectionTitle small{font-size:10px;opacity:.72}
+.jd.studioEdition .phoneSectionTitle button{padding:3px 6px;font-size:10px;min-height:26px}
+.jd.studioEdition .studioPhone .phoneNav{display:flex;gap:5px;border-top:1px solid #0002;padding:8px 0 0;margin-top:8px}
+.jd.studioEdition .phoneNav button{flex:1;background:transparent;border:0;border-radius:9px;display:grid;place-items:center;gap:3px;font-size:10px;min-height:44px}
+.jd.studioEdition .phoneNav button span{font-size:18px}
+.jd.studioEdition .phoneNav button[aria-current=page]{background:#0000000b;font-weight:800}
+.jd.studioEdition .phoneReceipt,.jd.studioEdition .phoneEmpty{min-height:230px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:20px;border:1px solid #0002;border-radius:18px;margin:20px 0}
+.jd.studioEdition .phoneReceipt svg,.jd.studioEdition .phoneEmpty svg{width:37px;height:37px}
+.jd.studioEdition .phoneReceipt p,.jd.studioEdition .phoneEmpty p{font-size:13px;margin:0;color:var(--phoneInk)}
+.jd.studioEdition .phone-booking{--phoneBg:#fcf7ef;--phoneInk:#4a3428}
+.jd.studioEdition .bookingIllustration{background:#e8c7a6;border-radius:17px;min-height:141px;padding:15px;position:relative;overflow:hidden;isolation:isolate}
+.jd.studioEdition .bookingIllustration>span{font-size:9px;letter-spacing:.055em;font-weight:700}
+.jd.studioEdition .bookingIllustration h4{font-family:Georgia,serif;font-weight:500;line-height:1.04;font-size:34px;max-width:70%;margin:12px 0 0}
+.jd.studioEdition .sunDisc{position:absolute;width:115px;height:115px;border-radius:50%;right:-6px;bottom:-22px;background:#a2694d;z-index:-1;box-shadow:0 0 0 17px #e3b18d,0 0 0 33px #efd2b9}
+.jd.studioEdition .appointmentList{display:grid;gap:4px}
+.jd.studioEdition .appointmentList button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;background:#fff9;border:1px solid transparent;padding:5px;border-radius:8px}
+.jd.studioEdition .appointmentList button.selected{border-color:#b08b73;background:#f4e3d3}
+.jd.studioEdition .appointmentList button>span:nth-child(2){display:grid;gap:3px}
+.jd.studioEdition .appointmentList button b{font-size:11px}
+.jd.studioEdition .appointmentList button small{font-size:9px}
+.jd.studioEdition .serviceThumb{width:30px;height:34px;border-radius:7px;background:linear-gradient(145deg,#b99a7c,#e9d8bd)}
+.jd.studioEdition .serviceThumb-1{background:linear-gradient(145deg,#8c7c69,#cdb79d)}
+.jd.studioEdition .serviceThumb-2{background:linear-gradient(145deg,#748e7b,#d9e3c9)}
+.jd.studioEdition .phoneDays{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:7px}
+.jd.studioEdition .phoneDays button{display:grid;place-items:center;gap:2px;min-height:39px;font-weight:700}
+.jd.studioEdition .phoneDays button small{font-size:9px}
+.jd.studioEdition .phone-money{--phoneBg:#edf3fa;--phoneInk:#172c45}
+.jd.studioEdition .moneyBalance{padding:17px 14px;border-radius:17px;background:#172e47;color:#f5f8ff;display:grid;gap:8px}
+.jd.studioEdition .moneyBalance strong{font-size:33px;letter-spacing:-.06em;line-height:1.1}
+.jd.studioEdition .moneyBalance strong span{font-size:19px;color:#bdcce1}
+.jd.studioEdition .moneySpark svg{width:100%;height:65px}
+.jd.studioEdition .moneyStats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jd.studioEdition .moneyStats>div{display:grid;gap:5px;background:white;border-radius:9px;padding:11px}
+.jd.studioEdition .moneyStats b{font-size:19px;letter-spacing:-.05em}
+.jd.studioEdition .transactionList{display:grid;gap:5px}
+.jd.studioEdition .transactionList>div{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #172e4715}
+.jd.studioEdition .transactionList>div>span:nth-child(2){display:grid;gap:3px}
+.jd.studioEdition .transactionList small{font-size:10px;opacity:.65}
+.jd.studioEdition .transactionList b{font-size:11px}
+.jd.studioEdition .transactionIcon{display:grid;place-items:center;width:30px;height:30px;background:#d6e5f7;border-radius:10px;font-weight:700}
+.jd.studioEdition .moneyGoal{display:grid;gap:14px;background:white;padding:18px;border-radius:16px}
+.jd.studioEdition .moneyGoal>strong{font-size:31px;letter-spacing:-.05em}.jd.studioEdition .moneyGoal>strong span{font-size:13px}
+.jd.studioEdition .phone-shop{--phoneBg:#f5f2eb;--phoneInk:#35392c}
+.jd.studioEdition .phone-shop .phoneBrand{font-family:Georgia,serif;font-weight:500;font-size:25px}
+.jd.studioEdition .shopCampaign{position:relative;isolation:isolate;overflow:hidden;background:#d8d1c3;min-height:165px;border-radius:8px;padding:16px;display:grid;align-content:center}
+.jd.studioEdition .shopCampaign small{font-size:9px;letter-spacing:.07em}
+.jd.studioEdition .shopCampaign h4{font:500 36px/.95 Georgia,serif;letter-spacing:-.06em;max-width:60%}
+.jd.studioEdition .shopSculpture{position:absolute;z-index:-1;inset:0}
+.jd.studioEdition .shopSculpture i{position:absolute;display:block;width:52px;height:111px;right:13px;bottom:15px;border-radius:34% 34% 35% 35%/18% 18% 60% 60%;background:linear-gradient(90deg,#9a927b,#e2dbcc 40%,#aaa18b);box-shadow:10px 12px 15px #3a342a30;transform:rotate(12deg)}
+.jd.studioEdition .shopSculpture i:nth-child(2){right:62px;bottom:8px;width:62px;height:62px;border-radius:13% 13% 45% 45%;background:linear-gradient(100deg,#6b7659,#b2b59b);transform:rotate(-8deg)}
+.jd.studioEdition .shopProductGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jd.studioEdition .shopProductGrid>div{display:grid;gap:3px}
+.jd.studioEdition .shopProductGrid b{font-size:12px}
+.jd.studioEdition .shopProductGrid button{min-height:30px}
+.jd.studioEdition .productImage{height:85px;display:grid;place-items:center;background:#e4ddd0;border-radius:6px}
+.jd.studioEdition .productImage i{display:block;width:32px;height:59px;background:linear-gradient(90deg,#9d8b72,#d8c8ae 50%,#b5a28a);border-radius:29% 29% 40% 40%/20% 20% 55% 55%;box-shadow:8px 9px 10px #56483224}
+.jd.studioEdition .productImage.olive{background:#e3e5d7}
+.jd.studioEdition .productImage.olive i{width:55px;height:34px;border-radius:10% 10% 45% 45%;background:linear-gradient(90deg,#707b5e,#a9b39a)}
+.jd.studioEdition .productImage.clay{background:#e8d9cf}
+.jd.studioEdition .productImage.clay i{width:38px;height:40px;border-radius:10% 10% 35% 35%;background:linear-gradient(90deg,#a16e58,#d9a38a)}
+.jd.studioEdition .bagItems>div{display:grid;grid-template-columns:75px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #0002}
+.jd.studioEdition .bagItems>div>span{display:grid;gap:4px;align-content:center}
+.jd.studioEdition .quantityControl{display:flex;align-items:center;gap:9px}
+.jd.studioEdition .quantityControl button{min-height:29px;padding:2px 9px}
+.jd.studioEdition .phone-wellbeing{--phoneBg:#e8f0eb;--phoneInk:#25463e}
+.jd.studioEdition .stillHero{min-height:220px;border-radius:100px 100px 18px 18px;background:#264b40;color:#eff8ed;display:grid;justify-items:center;align-content:center;text-align:center;padding:14px}
+.jd.studioEdition .stillHero>span{font-size:9px;letter-spacing:.09em}
+.jd.studioEdition .stillHero h4{font:400 32px/.95 Georgia,serif;color:#f0f8e9;letter-spacing:-.045em;margin:10px 0}
+.jd.studioEdition .stillOrb{width:65px;height:65px;border-radius:50%;margin:11px 0;background:radial-gradient(circle at 30% 25%,#d1e5b9,#7fa88c 70%);box-shadow:0 0 0 9px #b4d3b519,0 0 0 18px #b4d3b510}
+.jd.studioEdition .ritualButton{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff!important}
+.jd.studioEdition .ritualButton>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#dbe9d8}
+.jd.studioEdition .moodGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.jd.studioEdition .moodGrid button{display:grid;place-items:center;gap:4px;font-size:11px}
+.jd.studioEdition .moodGrid button span{font-size:22px}
+.jd.studioEdition .commerceBrowser{max-width:960px;color:#17283f;background:#fff}
+.jd.studioEdition .commerceBrowser .browserBar{background:#e7edf5;border-bottom-color:#dbe3ee}
+.jd.studioEdition .commerceBrowser .browserInside{grid-template-columns:115px minmax(0,1fr)}
+.jd.studioEdition .commerceBrowser .browserNav{background:#f1f5fa;border-right-color:#e2e8f0;min-height:440px;padding:12px 8px;position:relative;gap:9px}
+.jd.studioEdition .commerceBrowser .browserNav strong{color:#2453b8;font-size:25px;margin-bottom:15px}
+.jd.studioEdition .commerceBrowser .browserNav button{text-align:left;background:transparent;border:0;padding:8px;font-size:11px;color:#3f5069}
+.jd.studioEdition .commerceBrowser .browserNav button.chosen{color:#2453b8;background:#dfeafa;font-weight:800}
+.jd.studioEdition .orbitAccount{position:absolute;bottom:12px;left:8px;display:grid;gap:3px;font-weight:800;color:#2453b8}
+.jd.studioEdition .orbitAccount span{font-size:9px;color:#4d5968}
+.jd.studioEdition .browserMain h4{font-size:clamp(20px,2.4vw,27px);line-height:1.1;letter-spacing:-.055em;margin:4px 0}
+.jd.studioEdition .commerceBrowser .browserMetrics>div{padding:12px;border-color:#e1e7ef;background:#f9fbfd;gap:6px}
+.jd.studioEdition .commerceBrowser .browserMetrics>div span{color:#267b5b;font-size:10px;font-weight:700}
+.jd.studioEdition .commerceBrowser .browserMetrics strong{font-size:clamp(14px,1.8vw,25px)}
+.jd.studioEdition .orbitChartPanel{border:1px solid #e1e7ef;border-radius:9px;padding:12px;margin:12px 0}
+.jd.studioEdition .orbitChart{display:grid;grid-template-columns:30px 1fr;gap:6px}
+.jd.studioEdition .chartTicks{display:grid;align-content:space-between;font-size:9px;color:#64758c;padding:8px 0}
+.jd.studioEdition .commerceBrowser .browserChart{height:135px;margin:0;background:repeating-linear-gradient(to top,#fff 0 32px,#e6edf6 32px 33px);border-color:#dce4ef;padding:7px;gap:8px}
+.jd.studioEdition .commerceBrowser .browserChart>div{background:#4779cc}
+.jd.studioEdition .commerceBrowser .browserChart>div:nth-child(2n){background:#b3caeb}
+.jd.studioEdition .orbitChartLabels{display:flex;justify-content:space-between;margin:6px 6px 0 36px;font-size:9px;color:#4d5968}
+.jd.studioEdition .orbitSearch{border:1px solid #d5deea;background:#f8fafc;padding:8px;font-size:11px;min-height:34px;width:100%;margin-bottom:8px}
+.jd.studioEdition .orbitOrders{display:grid;gap:0}
+.jd.studioEdition .orbitOrders>div{display:grid;grid-template-columns:.75fr 1.3fr .8fr .9fr;gap:6px;align-items:center;padding:9px 4px;border-bottom:1px solid #e3e8ef;font-size:10px}
+.jd.studioEdition .orbitOrders .orbitTableHead{background:#f1f5fa;font-size:10px;color:#53637a}
+.jd.studioEdition .orbitOrders>div>span:nth-child(2){display:grid;gap:3px}
+.jd.studioEdition .orbitOrders small{font-size:9px;color:#627187}
+.jd.studioEdition .orbitStatus{padding:4px 5px;background:#e2f2e7;border-radius:4px;color:#1c6241!important;font-size:9px;font-weight:700!important;text-align:center}
+.jd.studioEdition .orbitStatus.pending{background:#fff0d5;color:#8f601f!important}
+.jd.studioEdition .orbitStatus.shipped{background:#e1edfc;color:#2453b8!important}
+.jd.studioEdition .browserMobileNav{display:none}
+.jd.studioEdition .orbitInventory>div{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-bottom:1px solid #e1e7ef;padding:10px 0}
+.jd.studioEdition .orbitInventory>div>span:last-child{display:flex;gap:6px;align-items:center}
+.jd.studioEdition .orbitInventory .inStock{color:#267b5b}.jd.studioEdition .orbitInventory .lowStock{color:#9e5a1a}
+.jd.studioEdition .inventoryNote{font-size:12px!important;margin:12px 0!important}
+.jd.studioEdition .workflowBrowser .node{border-color:#d2dde9;background:#edf3fa}
+.jd.studioEdition .workflowBrowser .node.active{background:#e4f3ea;border-color:#87b6a0}
+@media(max-width:760px){.jd.studioEdition .commerceBrowser .browserInside{grid-template-columns:1fr}.jd.studioEdition .commerceBrowser .browserNav{display:none}.jd.studioEdition .browserMobileNav{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}.jd.studioEdition .browserMobileNav button{min-height:34px}.jd.studioEdition .studioProjectCase .studioPhone{border-width:6px;padding:12px 10px 8px;min-height:630px;border-radius:29px}.jd.studioEdition .orbitOrders>div{font-size:9px;gap:4px}.jd.studioEdition .commerceBrowser .browserMetrics>div{padding:6px}.jd.studioEdition .phoneSectionTitle strong{font-size:12px}}
