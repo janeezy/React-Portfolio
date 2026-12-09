@@ -1,12 +1,12 @@
 
 /* Single portfolio design system: editorial ivory, charcoal and warm red. */
-:root{--jd-bg:#f8f6f1;--jd-paper:#fffdf9;--jd-ink:#191a20;--jd-muted:#53565e;--jd-line:#dedbd4;--jd-accent:#a93629;--jd-dark:#20222b;--jd-font:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root{--jd-bg:#f8f6f1;--jd-paper:#fffdf9;--jd-ink:#191a20;--jd-muted:#53565e;--jd-line:#dedbd4;--jd-accent:#a93629;--jd-dark:#20222b;--jd-font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 html{font-size:16px!important;scroll-padding-top:95px}
 body{background:var(--jd-bg)!important;color:var(--jd-ink)!important}
 .jd.portfolioFinal{width:100%;max-width:1512px;margin:0 auto;padding:0 clamp(20px,5.4vw,82px);font:16px/1.6 var(--jd-font);color:var(--jd-ink);--mint:var(--jd-accent);--line:var(--jd-line)}
 .portfolioFinal *{min-width:0;box-sizing:border-box}
 .portfolioFinal h1,.portfolioFinal h2,.portfolioFinal h3,.portfolioFinal h4{font-family:var(--jd-font);color:var(--jd-ink);font-weight:760;text-wrap:balance;letter-spacing:-.055em;line-height:1.09}
-.portfolioFinal h2{font-size:clamp(35px,5vw,68px);margin:12px 0 18px}
+.portfolioFinal h2{font-size:clamp(33px,4.6vw,64px);margin:12px 0 18px}
 .portfolioFinal h3{font-size:clamp(22px,2.4vw,30px);margin:13px 0 9px}
 .portfolioFinal h4{font-size:19px;margin:10px 0}
 .portfolioFinal p{color:var(--jd-muted);font-size:16px;line-height:1.7;max-width:68ch;margin:12px 0 18px}
@@ -263,3 +263,42 @@ body{background:var(--jd-bg)!important;color:var(--jd-ink)!important}
 @media(max-width:760px){.jd.portfolioFinal{padding-inline:18px}.portfolioFinal header{padding:12px 0}.portfolioFinal header .logo img{width:38px;height:38px}.portfolioFinal .brandName{font-size:14px}.portfolioFinal header .btn{padding:10px 12px;font-size:12px;min-height:41px}.portfolioFinal .menuToggle{font-size:12px;padding:8px;min-height:41px}.portfolioFinal .homeHero{grid-template-columns:1fr;gap:25px;padding:30px 0}.portfolioFinal .homeIntro h1{font-size:clamp(44px,11vw,70px);margin:18px 0 16px}.portfolioFinal .heroDescription{font-size:17px;margin-bottom:20px}.portfolioFinal .homeOverline{font-size:10px}.portfolioFinal .studioHeroLinks .btn,.portfolioFinal .studioHeroLinks .outlineBtn{padding:12px 14px;font-size:14px;min-height:46px}.portfolioFinal .portraitStage{max-width:510px;margin:auto;padding:8px 12px 15px 8px;width:100%}.portfolioFinal .portraitImage{border-radius:72px 8px 0 0}.portfolioFinal .portraitImage img{aspect-ratio:1.1;max-height:390px;object-position:center 16%}.portfolioFinal .portraitBack{inset:0 0 40px 25px;border-radius:95px 12px 12px 12px}.portfolioFinal .portraitSignature{padding:11px 13px}.portfolioFinal .proofBar{gap:0;padding:11px 0;margin-bottom:32px}.portfolioFinal .proofBar>div{padding:5px 10px}.portfolioFinal .proofBar strong{font-size:clamp(17px,4.5vw,25px)}.portfolioFinal .proofBar span{font-size:11px;line-height:1.35}.portfolioFinal .homeServices{gap:7px}.portfolioFinal .homeServices a{font-size:13px;padding:13px 10px;grid-template-columns:19px minmax(0,1fr);min-height:67px;gap:8px}.portfolioFinal .homeServices a>svg:first-child{width:19px;height:19px}.portfolioFinal .homeServices a>svg:last-child{display:none}.portfolioFinal .homeFeature,.portfolioFinal .homeEditorial,.portfolioFinal .caseGrid,.portfolioFinal .ventureDetail,.portfolioFinal .aboutIntro{grid-template-columns:1fr;gap:19px}.portfolioFinal .homeFeature{padding:25px}.portfolioFinal .featureArtwork{min-height:200px;max-width:360px}.portfolioFinal .featureWindow{height:150px}.portfolioFinal .featureWindow>div{height:100px}.portfolioFinal .featurePhone{height:170px;width:88px}.portfolioFinal .featurePhone>div:nth-child(2){height:45px}.portfolioFinal .featurePhone>div{height:18px}.portfolioFinal .sectionHeading{align-items:flex-start;flex-direction:column;gap:5px}.portfolioFinal .sectionHeading .textBtn{min-height:30px}.portfolioFinal .productGrid,.portfolioFinal .galleryGrid{grid-template-columns:1fr;gap:23px}.portfolioFinal .homeProducts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portfolioFinal .homeProducts .productTile:first-child{grid-column:1/-1}.portfolioFinal .homeProducts .productTile:first-child .productArt{aspect-ratio:16/8}.portfolioFinal .homeProducts .productArt{min-height:126px;aspect-ratio:1.1}.portfolioFinal .homeProducts .productMark{width:43px;height:43px;font-size:29px;border-radius:12px}.portfolioFinal .homeProducts .productArtName{font-size:17px}.portfolioFinal .homeProducts .productMeta h3{font-size:18px}.portfolioFinal .homeProducts .productMeta p{font-size:12px;line-height:1.4}.portfolioFinal .homeProducts .kicker{font-size:9px}.portfolioFinal .productArrow{width:17px;height:17px;right:8px;bottom:8px}.portfolioFinal .homeEditorial{gap:15px}.portfolioFinal .editorialLinks a{font-size:13px;padding:8px 11px}.portfolioFinal .galleryGrid{gap:25px}.portfolioFinal .appPreview{min-height:200px}.portfolioFinal .galleryMeta h3{font-size:25px}.portfolioFinal .venturePoster{min-height:240px;grid-row:1}.portfolioFinal .venturePoster>span{font-size:63px}.portfolioFinal .venturePoster>strong{font-size:28px}.portfolioFinal .aboutPhoto{max-width:340px;aspect-ratio:1.1}.portfolioFinal .serviceGrid,.portfolioFinal .serviceColumns,.portfolioFinal .masterDetails,.portfolioFinal .masterHero,.portfolioFinal .skills,.portfolioFinal .flow{grid-template-columns:1fr}.portfolioFinal .masterStats{grid-template-columns:1fr 1fr}.portfolioFinal .serviceEnd,.portfolioFinal .masterOutcome{align-items:flex-start;flex-direction:column}.portfolioFinal .channels{grid-template-columns:1fr}.portfolioFinal .books{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portfolioFinal .books article{padding:10px}.portfolioFinal .bookingHead{grid-template-columns:1fr}.portfolioFinal .bookingPortrait{display:none}.portfolioFinal .bookingCalendar iframe{height:1050px}.portfolioFinal footer.experienceFooter{align-items:flex-start}.portfolioFinal .footerLinks{flex-basis:100%}}
 @media(max-width:365px){.portfolioFinal header .brandName{display:none}.portfolioFinal .homeServices{grid-template-columns:1fr}.portfolioFinal .homeIntro h1{font-size:42px}.portfolioFinal .homeProducts{grid-template-columns:1fr}.portfolioFinal .homeProducts .productTile:first-child{grid-column:1}}
 @media(prefers-reduced-motion:reduce){.portfolioFinal *,.portfolioFinal *:before,.portfolioFinal *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.portfolioFinal .jdIntro{display:none}.portfolioFinal .experiencePortrait{transform:none!important}}
+
+/* Refined final pass: self-hosted display type, actual product preview, readable contrast. */
+.portfolioFinal{--display-font:'Poppins',system-ui,sans-serif}
+.portfolioFinal h1,.portfolioFinal h2,.portfolioFinal h3,.portfolioFinal .brandName{font-family:var(--display-font);font-weight:700;letter-spacing:-.055em}
+.portfolioFinal .homeIntro h1{font-size:clamp(44px,6.25vw,92px);line-height:1.04;letter-spacing:-.075em;text-wrap:initial}
+.portfolioFinal .homeOverline,.portfolioFinal .kicker,.portfolioFinal small,.portfolioFinal .previewLabel{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.portfolioFinal .heroDescription{font-size:clamp(17px,1.35vw,20px);line-height:1.55}
+.portfolioFinal .homeHero{align-items:center;padding-top:clamp(32px,5vw,80px);gap:clamp(26px,4vw,65px)}
+.portfolioFinal .homeIntro h1 em{font-style:normal}
+.portfolioFinal .homeFeature{grid-template-columns:1fr 1.15fr;padding:clamp(24px,4vw,54px);gap:clamp(20px,3vw,42px)}
+.portfolioFinal .featureLive{display:block;width:100%;min-width:0}
+.portfolioFinal .featureLive:hover{text-decoration:none}
+.portfolioFinal .featureLive .appPreview{background:#dce4ff;border:1px solid #fff3;aspect-ratio:16/11;min-height:220px}
+.portfolioFinal .featureLive .previewFrame{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.portfolioFinal .featureLive:hover .previewFrame{transform:translateY(3px)}
+.portfolioFinal .previewLoading{position:absolute;inset:0;display:grid;align-content:center;gap:12px;padding:24px;background:#f4f6fb;pointer-events:none}
+.portfolioFinal .previewLoading div{height:12px;background:#d9e1eb;border-radius:4px;width:75%}
+.portfolioFinal .previewLoading div:nth-child(2){width:92%}.portfolioFinal .previewLoading div:nth-child(3){width:56%}
+.portfolioFinal .productTile:focus-visible,.portfolioFinal .galleryCard>a:focus-visible,.portfolioFinal .featureLive:focus-visible{outline-offset:5px}
+.portfolioFinal .introName{font-family:var(--display-font);letter-spacing:-.065em;font-weight:700}
+.portfolioFinal .portraitIndex{display:none}
+.portfolioFinal .portraitSignature .portraitCoordinate{display:none}
+.portfolioFinal .portraitBack{background:linear-gradient(145deg,#eac4b2,#f4e3d8);border-radius:100px 16px 16px 16px}
+.portfolioFinal .portraitImage{border-radius:78px 12px 0 0}
+.portfolioFinal .portraitSignature{border-radius:0 0 12px 12px}
+.portfolioFinal .portraitImage img{aspect-ratio:4/4.55;object-position:50% 20%;max-height:510px}
+.portfolioFinal .experiencePortrait{box-shadow:0 22px 56px #251b1820}
+.portfolioFinal .homeEditorial h2,.portfolioFinal .homeFeature h2{letter-spacing:-.065em}
+@media(prefers-reduced-motion:no-preference){
+ .portfolioFinal:not(:has(.jdIntro)) .portraitBack{animation:backIn 1s .1s cubic-bezier(.22,1,.36,1) both}
+ .portfolioFinal:not(:has(.jdIntro)) .portraitRing{animation:ringReveal 1.1s .15s cubic-bezier(.22,1,.36,1) both}
+ .portfolioFinal:not(:has(.jdIntro)) .portraitSignature{animation:signatureReveal .65s .22s cubic-bezier(.22,1,.36,1) both}
+ .portfolioFinal:not(:has(.jdIntro)) .proofBar{animation:panelIn .55s .3s ease both}
+ @keyframes backIn{from{transform:translate(12px,12px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+ @keyframes ringReveal{from{transform:rotate(-30deg) scale(.92);opacity:0}to{transform:rotate(-17deg) scale(1);opacity:1}}
+ @keyframes signatureReveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media(max-width:760px){.portfolioFinal .homeIntro h1{font-size:clamp(40px,10.2vw,64px);letter-spacing:-.065em}.portfolioFinal .homeFeature{grid-template-columns:1fr;padding:22px}.portfolioFinal .featureLive .appPreview{min-height:180px}.portfolioFinal .portraitImage img{aspect-ratio:1.05;max-height:400px;object-position:50% 15%}.portfolioFinal .portraitImage{border-radius:60px 10px 0 0}.portfolioFinal .portraitBack{border-radius:80px 10px 10px 10px}.portfolioFinal .homeHero{padding-top:27px}.portfolioFinal .homeFeature h2{font-size:clamp(29px,7vw,45px)}}
+@media(max-width:370px){.portfolioFinal .homeIntro h1{font-size:clamp(34px,10.3vw,38px)}.portfolioFinal .studioHeroLinks .btn,.portfolioFinal .studioHeroLinks .outlineBtn{padding:10px 11px;font-size:13px}}
