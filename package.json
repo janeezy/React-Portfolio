@@ -26,7 +26,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "test:studio": "node scripts/verify-studio.cjs",
-    "prebuild": "npm run test:studio"
+    "prebuild": "npm run test:studio && npm run test:navigation",
+    "test:navigation": "node scripts/verify-navigation.cjs"
   },
   "eslintConfig": {
     "extends": [
