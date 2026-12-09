@@ -1,0 +1,118 @@
+
+/* Service-led hero and editorial system. Preserve the existing portfolio palette. */
+.portfolioFinal .homeIntro .commercialHeadline{font-size:clamp(39px,4.7vw,72px);line-height:1.04;letter-spacing:-.065em;max-width:15ch;margin:20px 0 22px}
+.portfolioFinal .commercialHeadline .headlineLine{display:block;white-space:normal;overflow-wrap:normal}
+.portfolioFinal .commercialHeadline .headlineLine em{font-style:normal;color:var(--jd-accent)}
+.portfolioFinal .heroDescription{max-width:48ch;font-size:clamp(16px,1.3vw,19px);margin-bottom:14px}
+.portfolioFinal .heroIdentity{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 21px;color:var(--jd-muted);font-size:13px;font-weight:650}
+.portfolioFinal .heroIdentity a{min-height:32px;color:var(--jd-accent);font-size:13px}
+.portfolioFinal .studioHeroLinks .textBtn{flex-basis:auto;padding-inline:5px}
+.portfolioFinal .homeOverline{font-size:11px;line-height:1.6;letter-spacing:.025em}
+.portfolioFinal .homeOverline>span{flex:none}
+.portfolioFinal .homeConversion{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;border-top:1px solid var(--jd-line);padding:30px 0 12px}
+.portfolioFinal .homeConversion h2{font-size:clamp(28px,3.8vw,52px);margin:7px 0}
+.portfolioFinal .homeConversion p{margin:8px 0 0}
+.portfolioFinal .homeConversion>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.portfolioFinal .editorialShowcase{display:grid;gap:20px;min-width:0;margin:20px 0 30px}
+.portfolioFinal .editorialCompact{margin:0 0 12px}
+.portfolioFinal .editorFeatureGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
+.portfolioFinal .editorFeatured,.portfolioFinal .editorNewsletter,.portfolioFinal .editorDispatch,.portfolioFinal .editorFollow{position:relative;min-width:0;overflow:hidden;border-radius:13px;isolation:isolate;display:flex;flex-direction:column}
+.portfolioFinal .editorFeatured{padding:clamp(20px,3vw,36px);background:#22232b;color:#f8f4ec}
+.portfolioFinal .editorCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.portfolioFinal .editorPlatform{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:750;white-space:nowrap;letter-spacing:0}
+.portfolioFinal .editorPlatform>span{display:grid;place-items:center;width:30px;height:30px;background:#fff2;color:inherit;border:1px solid currentColor;border-radius:8px;font-size:19px;line-height:1;flex:none}
+.portfolioFinal .editorTopic,.portfolioFinal .editorEyebrow,.portfolioFinal .editorDispatch time{font:650 10px/1.5 ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
+.portfolioFinal .editorFeatured .editorTopic,.portfolioFinal .editorFeatured .editorEyebrow{color:#f3b4a1}
+.portfolioFinal .loopArt{width:100%;height:auto;max-height:160px;margin:15px 0 6px;color:#fff}
+.portfolioFinal .editorFeaturedText{margin-top:auto}
+.portfolioFinal .editorFeatured h3,.portfolioFinal .editorNewsletter h3{font-size:clamp(27px,3.2vw,47px);letter-spacing:-.055em;line-height:1.08;margin:10px 0 13px}
+.portfolioFinal .editorFeatured h3{color:#f8f4ec}
+.portfolioFinal .editorFeatured p{font-size:15px;color:#ddd9d8;line-height:1.6;margin:0}
+.portfolioFinal .editorFeatured blockquote{margin:20px 0 17px;padding-left:13px;border-left:3px solid #f3b4a1;font-family:Georgia,serif;font-size:clamp(20px,2.1vw,28px);line-height:1.35;color:#fff1e0}
+.portfolioFinal .editorFeaturedBottom{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;padding-top:15px;border-top:1px solid #ffffff25}
+.portfolioFinal .editorFeaturedBottom strong{display:block;font-size:26px;color:#f3b4a1;letter-spacing:-.04em}
+.portfolioFinal .editorFeaturedBottom span{display:block;font-size:11px;color:#d0c8c4}
+.portfolioFinal .editorFeaturedBottom a{color:#fff3e7;font-size:14px;min-height:44px}
+.portfolioFinal .editorNewsletter{padding:clamp(20px,3vw,36px);background:#f1ddce;color:#542b21;border:1px solid #e4cabb}
+.portfolioFinal .editorNewsletter .editorTopic,.portfolioFinal .editorNewsletter .editorEyebrow{color:#863c2b}
+.portfolioFinal .editorQuestion{font:700 clamp(120px,20vw,235px)/.8 Georgia,serif;color:#b5583e;text-align:right;padding:10px 14px 0;letter-spacing:-.12em;transform:rotate(-8deg);opacity:.85}
+.portfolioFinal .editorNewsletterText{margin-top:auto}
+.portfolioFinal .editorNewsletter h3{font-family:Georgia,serif;color:#3e2823;font-weight:500;line-height:1.02}
+.portfolioFinal .editorNewsletter p{font-size:15px;line-height:1.6;color:#64473b;margin:0 0 18px}
+.portfolioFinal .editorNewsletterActions{display:flex;gap:9px 14px;flex-wrap:wrap;align-items:center}
+.portfolioFinal .editorNewsletterActions .btn{min-height:48px;color:white}
+.portfolioFinal .editorNewsletterActions>a:not(.btn){color:#542b21;min-height:44px;font-size:13px}
+.portfolioFinal .editorHomeDispatch{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.portfolioFinal .editorDispatchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.portfolioFinal .editorDispatch{background:var(--jd-paper);border:1px solid var(--jd-line)}
+.portfolioFinal .editorDispatch .editorCardTop{padding:15px 18px;color:#46464c}
+.portfolioFinal .editorDispatch .editorPlatform>span,.portfolioFinal .editorFollow .editorPlatform>span,.portfolioFinal .editorFollowBar .editorPlatform>span{background:#1d212b;color:white;border:0}
+.portfolioFinal .editorDispatch .editorTopic{color:#8e382c}
+.portfolioFinal .editorDispatch time{color:#6b625e}
+.portfolioFinal .dispatchArtwork{min-height:100px;display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,24px);padding:20px 12px;background:#dce7dc;color:#294939;font:750 clamp(22px,3.3vw,46px)/1.1 'Poppins',system-ui,sans-serif;letter-spacing:-.055em}
+.portfolioFinal .dispatch-economics .dispatchArtwork{background:#dce7dc;color:#294939}
+.portfolioFinal .dispatch-value .dispatchArtwork{background:#e5e2ef;color:#49456d}
+.portfolioFinal .dispatch-effort .dispatchArtwork{background:#f1d9d3;color:#763f39}
+.portfolioFinal .dispatch-future .dispatchArtwork{background:#e3e7ed;color:#3e526b}
+.portfolioFinal .dispatchArtArrow{font-size:1.25em;opacity:.65;font-weight:500}
+.portfolioFinal .editorDispatchBody{display:flex;flex-direction:column;flex:1;padding:18px;gap:0}
+.portfolioFinal .editorDispatch h3{font-size:clamp(21px,2vw,28px);margin:8px 0}
+.portfolioFinal .editorDispatch p{font-size:14px;margin:0 0 13px;line-height:1.6}
+.portfolioFinal .editorDispatchBottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.portfolioFinal .editorDispatchBottom>span{font-size:11px;color:#68646a}
+.portfolioFinal .editorDispatchBottom a{font-size:13px;min-height:44px}
+.portfolioFinal .editorFollow{justify-content:center;padding:clamp(20px,3vw,36px);border:1px solid var(--jd-line);background:#ebe7de}
+.portfolioFinal .editorFollow h3,.portfolioFinal .editorFollowBar h3,.portfolioFinal .editorCommission h3{margin:7px 0}
+.portfolioFinal .editorFollow p{margin:5px 0 15px}
+.portfolioFinal .editorProfileLinks{display:flex;flex-wrap:wrap;gap:8px}
+.portfolioFinal .editorFollow .editorProfileLinks{display:grid}
+.portfolioFinal .editorProfileLinks>a{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;min-height:48px;padding:8px 10px;border:1px solid #cfc8bd;border-radius:8px;color:#28282f;font-size:13px;overflow-wrap:anywhere}
+.portfolioFinal .editorProfileLinks>a:hover{background:#fff;text-decoration:none}
+.portfolioFinal .editorProfileLinks .editorPlatform{font-size:11px}
+.portfolioFinal .editorProfileLinks .editorPlatform>span{width:25px;height:25px;font-size:16px}
+.portfolioFinal .editorFollow .textBtn{margin-top:12px}
+.portfolioFinal .editorDispatchHeading,.portfolioFinal .editorFollowBar,.portfolioFinal .editorCommission{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--jd-line)}
+.portfolioFinal .editorDispatchHeading h3{margin-bottom:0}
+.portfolioFinal .editorFilters{margin:0}
+.portfolioFinal .editorCommission{background:#eee7dd;border:1px solid var(--jd-line);padding:22px;border-radius:12px}
+.portfolioFinal .editorCommission p{margin:5px 0 0}
+.portfolioFinal .editorBooksHeading{border-top:1px solid var(--jd-line);padding-top:25px}
+.portfolioFinal .portfolioShare{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}
+.portfolioFinal .portfolioShare button{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.portfolioFinal .shareStatus{font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.portfolioFinal .replayIntro{min-height:44px}
+.portfolioFinal .editorFeatured :focus-visible{outline-color:#f3b4a1;outline-offset:3px}
+.portfolioFinal .editorialShowcase :focus-visible{outline-width:3px}
+@media(prefers-reduced-motion:no-preference){
+ .portfolioFinal .portfolioMotionIn{animation:jdSectionReveal .62s cubic-bezier(.22,1,.36,1) var(--motion-delay,0ms) both}
+ @keyframes jdSectionReveal{from{opacity:.15;transform:translateY(17px)}to{opacity:1;transform:none}}
+ .portfolioFinal .editorFeatured.portfolioMotionIn .loopArt{animation:jdEditorialArt .85s .1s cubic-bezier(.22,1,.36,1) both}
+ @keyframes jdEditorialArt{from{opacity:.4;transform:translateX(-15px) scale(.97)}to{opacity:1;transform:none}}
+ .portfolioFinal .editorQuestion{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+ .portfolioFinal .editorNewsletter:hover .editorQuestion{transform:rotate(0) scale(1.045)}
+ .portfolioFinal .editorialShowcase a>svg,.portfolioFinal .homeConversion a>svg,.portfolioFinal .studioHeroLinks a>svg{transition:transform .25s ease}
+ .portfolioFinal .editorialShowcase a:hover>svg,.portfolioFinal .homeConversion a:hover>svg,.portfolioFinal .studioHeroLinks a:hover>svg{transform:translate(2px,-2px)}
+}
+@media(max-width:1180px){.portfolioFinal header nav{gap:10px}.portfolioFinal header nav a{font-size:12px}.portfolioFinal .studioHeroLinks .textBtn{flex-basis:100%}}
+@media(max-width:900px){.portfolioFinal .editorFeatureGrid{grid-template-columns:1fr 1fr}.portfolioFinal .homeIntro .commercialHeadline{font-size:clamp(34px,4.8vw,48px)}}
+@media(max-width:760px){
+ .portfolioFinal .homeIntro .commercialHeadline{font-size:clamp(37px,9vw,62px);max-width:16ch}
+ .portfolioFinal .heroDescription{font-size:17px}
+ .portfolioFinal .heroIdentity{font-size:12px;margin-bottom:15px}
+ .portfolioFinal .homeOverline{font-size:10px}
+ .portfolioFinal .studioHeroLinks .btn,.portfolioFinal .studioHeroLinks .outlineBtn,.portfolioFinal .studioHeroLinks .textBtn{min-height:48px}
+ .portfolioFinal .editorFeatureGrid,.portfolioFinal .editorHomeDispatch,.portfolioFinal .editorDispatchGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .portfolioFinal .editorQuestion{font-size:136px;padding-top:20px}
+ .portfolioFinal .editorFeatured h3,.portfolioFinal .editorNewsletter h3{font-size:clamp(27px,7vw,40px)}
+ .portfolioFinal .editorFeatured,.portfolioFinal .editorNewsletter,.portfolioFinal .editorFollow{padding:20px}
+ .portfolioFinal .editorCommission{padding:18px}
+ .portfolioFinal .editorialShowcase a:not(.editorProfileLinks>a){min-height:44px}
+ .portfolioFinal .editorProfileLinks{width:100%}
+ .portfolioFinal .editorProfileLinks>a{flex:1 1 200px}
+ .portfolioFinal .editorFollow .editorProfileLinks>a{flex:auto}
+ .portfolioFinal .homeConversion{padding-top:24px;gap:12px}
+ .portfolioFinal .homeConversion>div:last-child{width:100%}
+ .portfolioFinal .homeConversion>div:last-child a{flex:1 1 180px}
+}
+@media(max-width:359px){.portfolioFinal .homeIntro .commercialHeadline{font-size:33px}.portfolioFinal .homeOverline{font-size:9px}.portfolioFinal .editorFeatured,.portfolioFinal .editorNewsletter,.portfolioFinal .editorFollow{padding:16px}.portfolioFinal .editorTopic{font-size:9px}.portfolioFinal .dispatchArtwork{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.portfolioFinal .portfolioMotionIn{animation:none!important}.portfolioFinal .editorNewsletter:hover .editorQuestion{transform:rotate(-8deg)}}
