@@ -1,0 +1,188 @@
+/* Direct access to Janeezy and hiring stays visible at every width. */
+.portfolioFinal .channelMark { width: 23px; height: auto; flex: none }
+.portfolioFinal header .directChannel {
+  min-height: 44px; margin-left: 4px; padding: 0 5px;
+  color: #191a20; font-size: 15px; letter-spacing: -.045em; font-weight: 780;
+}
+.portfolioFinal header .directChannel:hover { color: #ae2218; text-decoration: none }
+.portfolioFinal header .hireTop { padding-inline: 20px; font-size: 14px }
+.portfolioFinal header nav { gap: clamp(16px,1.9vw,28px) }
+.portfolioFinal header nav a { font-size: 14px }
+.portfolioFinal .clientHero {
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.95fr);
+  gap: clamp(30px,5.25vw,82px); padding: clamp(36px,4.2vw,66px) 0;
+}
+.portfolioFinal .clientHero .homeOverline { font-size: 11px; letter-spacing: .05em; color: #66544c }
+.portfolioFinal .clientHero .homeOverline span { width: 8px; height: 8px; background: #34745b; box-shadow: 0 0 0 4px #34745b19 }
+.portfolioFinal .homeIntro .clientTitle {
+  margin: 20px 0; font-size: clamp(34px,4.87vw,74px); line-height: 1.06;
+  font-weight: 700; letter-spacing: -.055em; word-spacing: .018em;
+}
+.portfolioFinal .clientTitle .headlineLine:last-child { animation-delay: .18s }
+.portfolioFinal .homeIntro .clientTitle em {
+  font: italic 1.21em/1.03 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.055em; color: var(--jd-accent);
+}
+.portfolioFinal .clientHero .heroDescription { font-size: clamp(16px,1.29vw,19px); line-height: 1.6; margin-bottom: 24px; max-width: 52ch; text-wrap: pretty }
+.portfolioFinal .heroDescription strong { color: var(--jd-ink) }
+.portfolioFinal .heroDescription a { display: inline; white-space: nowrap }
+.portfolioFinal .clientHero .studioHeroLinks { gap: 12px }
+.portfolioFinal .clientHero .studioHeroLinks a { padding-inline: 19px }
+.portfolioFinal .clientFacts {
+  display: flex; padding: 0; margin: clamp(25px,2.4vw,36px) 0 0; list-style: none;
+  gap: 0; align-items: flex-start;
+}
+.portfolioFinal .clientFacts li { display: grid; gap: 3px; color: var(--jd-muted); font-size: clamp(11px,.94vw,14px); line-height: 1.35 }
+.portfolioFinal .clientFacts li + li { border-left: 1px solid #d5d1c9; margin-left: clamp(14px,1.8vw,28px); padding-left: clamp(14px,1.8vw,28px) }
+.portfolioFinal .clientFacts b { font: 700 clamp(17px,1.65vw,25px)/1.2 var(--display-font); letter-spacing: -.05em; color: var(--jd-ink) }
+.portfolioFinal .clientHero .portraitStage { padding: 0; overflow: visible }
+.portfolioFinal .clientHero .portraitRing, .portfolioFinal .clientHero .portraitBack { display: none }
+.portfolioFinal .clientHero .experiencePortrait { box-shadow: 0 18px 36px -24px #2c16153d; border-radius: 95px 16px 16px 16px }
+.portfolioFinal .clientHero .portraitImage { border-radius: 95px 16px 0 0 }
+.portfolioFinal .clientHero .portraitImage img { aspect-ratio: 1.12; max-height: 480px; object-position: center 19% }
+.portfolioFinal .clientHero .portraitSignature { display: block; padding: 0; border-radius: 0 0 16px 16px; background: #202128 }
+.portfolioFinal a.portraitChannel { padding: 14px 18px; display: flex; align-items: center; gap: 16px; color: white; text-decoration: none }
+.portfolioFinal a.portraitChannel img { width: 23%; aspect-ratio: 16/9; height: auto; object-fit: cover; border-radius: 6px }
+.portfolioFinal .portraitChannel strong { color: white; display: flex; gap: 7px; align-items: center; font-size: clamp(15px,1.3vw,20px); letter-spacing: -.03em }
+.portfolioFinal .portraitChannel strong + span { font-size: clamp(12px,.95vw,14px); margin-top: 5px; color: #dedee4 }
+.portfolioFinal .portraitChannel .playDisc {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: none;
+  margin-left: auto; border: 1px solid #ffffff73; border-radius: 50%; color: white;
+  transition: background .25s, color .25s;
+}
+.portfolioFinal .playDisc svg { width: 16px; height: 16px; margin-left: 2px }
+.portfolioFinal a.portraitChannel:hover .playDisc { background: white; color: #191a20 }
+.portfolioFinal .hireMenu { border-top: 1px solid #d4d0c8; padding-top: clamp(26px,3.8vw,56px); margin-bottom: 16px }
+.portfolioFinal .hireMenu .sectionHeading { margin-top: 0 }
+.portfolioFinal .hireGroups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 32px }
+.portfolioFinal .hireGroup { display: flex; flex-direction: column; padding-inline: clamp(20px,2.45vw,38px) }
+.portfolioFinal .hireGroup:first-child { padding-left: 0 }
+.portfolioFinal .hireGroup:last-child { padding-right: 0 }
+.portfolioFinal .hireGroup + .hireGroup { border-left: 1px solid var(--jd-line) }
+.portfolioFinal .hireGroup h3 { font-size: clamp(19px,1.8vw,27px); line-height: 1.25; margin: 13px 0 0 }
+.portfolioFinal .hireGroup .hireIcon { width: 30px; height: 30px; color: var(--jd-accent); stroke-width: 1.8 }
+.portfolioFinal .hireGroup p { font-size: 15px; margin: 12px 0 21px; line-height: 1.55; text-wrap: pretty }
+.portfolioFinal .hireLinks { margin-top: auto; margin-bottom: 8px }
+.portfolioFinal .hireLinks a { display: flex; justify-content: space-between; color: var(--jd-ink); padding: 12px 0; border-top: 1px solid var(--jd-line); font-size: 15px; min-height: 48px; line-height: 1.4 }
+.portfolioFinal .hireLinks a svg { color: var(--jd-accent) }
+.portfolioFinal .hireLinks a:hover { color: var(--jd-accent); text-decoration: none }
+.portfolioFinal .hireLinks a:hover svg { transform: translate(2px,-2px) }
+.portfolioFinal .hireGroup .textBtn { align-self: flex-start }
+.portfolioFinal .watchJane {
+  background: #1e2027; color: white; padding: clamp(24px,3.25vw,50px);
+  border-radius: 16px; margin: 10px 0 14px;
+}
+.portfolioFinal .watchJane a { color: white }
+.portfolioFinal .watchIntro, .portfolioFinal .watchActions { display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.portfolioFinal .watchIntro { margin-bottom: 26px }
+.portfolioFinal .watchIntro .kicker { color: #f5bfad; display: flex; align-items: center; gap: 10px }
+.portfolioFinal .watchIntro h2 { color: #fffaf3; font-size: clamp(34px,3.8vw,58px); margin: 12px 0 0 }
+.portfolioFinal .watchIntro .visitChannel { border: 1px solid #ffffff76; border-radius: 7px; font-size: 15px; min-height: 46px; padding: 9px 16px; gap: 10px }
+.portfolioFinal .watchIntro .visitChannel:hover { background: #faf6f0; color: var(--jd-ink); text-decoration: none }
+.portfolioFinal .watchFeatures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2vw,32px) }
+.portfolioFinal .watchFeatures .watchFeature { display: flex; align-items: stretch; gap: 0; flex-direction: column; text-decoration: none }
+.portfolioFinal .watchPoster { display: grid; position: relative; overflow: hidden; aspect-ratio: 16/9; background: #693830; border-radius: 9px }
+.portfolioFinal .watchFeature + .watchFeature .watchPoster { background: #303e54 }
+.portfolioFinal .watchPoster img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .4s }
+.portfolioFinal .watchFeature:hover img { transform: scale(1.035) }
+.portfolioFinal .watchFallback { font: italic clamp(26px,3vw,43px) Georgia,serif; margin: auto; letter-spacing: -.035em }
+.portfolioFinal .videoPlay { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 680; padding: 7px 12px; position: absolute; bottom: 12px; left: 12px; background: #15151ae8; border: 1px solid #ffffff60; border-radius: 25px }
+.portfolioFinal .videoPlay svg { width: 12px }
+.portfolioFinal .watchTitle { display: flex; justify-content: space-between; gap: 16px; margin: 19px 0 6px; font: 700 clamp(21px,1.8vw,28px)/1.25 var(--display-font); letter-spacing: -.045em }
+.portfolioFinal .watchFeature:hover .watchTitle { color: #f5bfad }
+.portfolioFinal .watchTitle svg { color: #f5bfad; width: 21px }
+.portfolioFinal .watchDescription { font-size: 15px; font-weight: 400; line-height: 1.6; color: #dcdbdf; text-wrap: pretty }
+.portfolioFinal .watchActions { margin-top: 24px; border-top: 1px solid #ffffff36; padding-top: 18px; justify-content: flex-start }
+.portfolioFinal .watchActions a { gap: 9px; font-size: 14px; min-height: 44px }
+.portfolioFinal .watchActions .otherChannels { margin-left: auto; color: #f7c5b7 }
+.portfolioFinal .watchJane :focus-visible, .portfolioFinal .homeFeature :focus-visible { outline-color: #f7c5b7 }
+.portfolioFinal #youtube { padding-top: 24px }
+.portfolioFinal #youtube .channelsTitle { font-size: clamp(29px,3vw,45px); margin-top: 44px }
+.portfolioFinal .briefActions,.portfolioFinal .copyContact { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap }
+.portfolioFinal .copyContact { margin-top: 14px; font-size: 15px; gap: 4px 10px }
+.portfolioFinal .copyContact button { display: flex; gap: 6px; align-items: center; font-size: 13px; min-height: 44px; padding: 6px }
+.portfolioFinal .serviceBody .secondaryLink { min-height: 44px }
+.portfolioFinal details.serviceCard { scroll-margin-top: 8px }
+
+@media(max-width:1100px){
+  .portfolioFinal header nav a { font-size: 13px }
+  .portfolioFinal header nav { gap: 14px }
+}
+@media(max-width:1050px){
+  .portfolioFinal header .menuToggle { order: 3; width: 44px; height: 44px; padding: 0; justify-content: center }
+  .portfolioFinal header .menuToggle svg { width: 20px; height: 20px }
+  .portfolioFinal header nav.expanded { gap: 0 }
+  .portfolioFinal header nav a { font-size: 15px }
+  .portfolioFinal .clientHero { gap: 24px; grid-template-columns: minmax(0,1.2fr) minmax(0,.9fr) }
+  .portfolioFinal .clientHero .portraitImage img { aspect-ratio: .85 }
+  .portfolioFinal a.portraitChannel { gap: 10px; padding: 13px }
+  .portfolioFinal .portraitChannel .playDisc { width: 34px; height: 34px }
+  .portfolioFinal .clientHero .studioHeroLinks a { padding: 10px 14px; font-size: 14px }
+  .portfolioFinal .hireLinks a { font-size: 14px }
+}
+@media(min-width:761px) and (max-width:920px){
+  .portfolioFinal .clientHero .portraitChannel img { display: none }
+  .portfolioFinal .clientHero .portraitImage img { aspect-ratio: .77 }
+  .portfolioFinal .clientHero .studioHeroLinks { gap: 8px }
+  .portfolioFinal .clientHero .studioHeroLinks a { padding-inline: 10px; font-size: 13px }
+  .portfolioFinal .clientFacts li + li { padding-left: 10px; margin-left: 10px }
+  .portfolioFinal .clientFacts b { font-size: 16px }
+  .portfolioFinal .hireGroup { padding-inline: 14px }
+}
+@media(max-width:760px){
+  .portfolioFinal header { gap: 8px }
+  .portfolioFinal header .logo { gap: 6px }
+  .portfolioFinal header .directChannel { font-size: 14px; gap: 4px; padding: 0 3px; margin: 0 }
+  .portfolioFinal .channelMark { width: 20px }
+  .portfolioFinal header .hireTop { font-size: 13px; padding: 10px 12px }
+  .portfolioFinal header .hireTop svg { display: none }
+  .portfolioFinal .clientHero { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 }
+  .portfolioFinal .clientHero .homeOverline { font-size: 10px; letter-spacing: .03em }
+  .portfolioFinal .homeIntro .clientTitle { margin: 16px 0; font-size: clamp(29px,9vw,58px); letter-spacing: -.052em; line-height: 1.08 }
+  .portfolioFinal .clientHero .heroDescription { font-size: 16px; line-height: 1.55; margin: 0 0 18px }
+  .portfolioFinal .clientHero .studioHeroLinks { gap: 8px }
+  .portfolioFinal .clientHero .studioHeroLinks a { flex: 1; padding-inline: 8px; font-size: 14px; gap: 6px }
+  .portfolioFinal .clientHero .portraitStage { width: 100%; max-width: 100%; margin: 22px 0 }
+  .portfolioFinal .clientHero .portraitImage { border-radius: 52px 12px 0 0 }
+  .portfolioFinal .clientHero .portraitImage img { aspect-ratio: 1.21; max-height: 410px; object-position: center 20% }
+  .portfolioFinal .clientHero .homeIntro { display: contents }
+  .portfolioFinal .clientFacts { order: 4; margin: 0; justify-content: space-between }
+  .portfolioFinal .clientFacts li { font-size: 12px }
+  .portfolioFinal .clientFacts b { font-size: clamp(15px,4.3vw,20px) }
+  .portfolioFinal .clientFacts li + li { padding-left: 12px; margin-left: 8px }
+  .portfolioFinal .clientHero { row-gap: 0 }
+  .portfolioFinal .hireMenu .sectionHeading { flex-direction: row; align-items: flex-end; gap: 8px }
+  .portfolioFinal .hireMenu .sectionHeading h2 { font-size: clamp(24px,6.6vw,34px) }
+  .portfolioFinal .hireMenu .sectionHeading a { font-size: 12px; white-space: nowrap; gap: 3px; min-height: 30px }
+  .portfolioFinal .hireGroups { grid-template-columns: 1fr; margin-top: 24px }
+  .portfolioFinal .hireGroup { padding: 0 }
+  .portfolioFinal .hireGroup + .hireGroup { border: 0; border-top: 1px solid var(--jd-line); margin-top: 20px; padding-top: 28px }
+  .portfolioFinal .hireGroup h3 { font-size: 23px; margin-top: 8px }
+  .portfolioFinal .hireGroup p { margin: 8px 0 14px }
+  .portfolioFinal .hireLinks a { font-size: 15px }
+  .portfolioFinal .watchJane { padding: 24px 18px; margin-top: 0 }
+  .portfolioFinal .watchIntro { margin-bottom: 20px }
+  .portfolioFinal .watchIntro h2 { font-size: clamp(23px,6vw,32px) }
+  .portfolioFinal .watchIntro .visitChannel { font-size: 14px; min-height: 44px }
+  .portfolioFinal .watchFeatures { grid-template-columns: 1fr; gap: 26px }
+  .portfolioFinal .watchActions { display: grid; gap: 3px }
+  .portfolioFinal .watchActions .otherChannels { margin-left: 0 }
+  .portfolioFinal .watchTitle { margin-top: 14px }
+  .portfolioFinal .watchDescription { font-size: 14px }
+  .portfolioFinal .bookingHead { grid-template-columns: minmax(0,1fr) }
+  .portfolioFinal .bookingHead .bookingPortrait { display: none }
+}
+@media(max-width:380px){
+  .portfolioFinal header .brandName { display: none }
+  .portfolioFinal .clientHero .studioHeroLinks a { font-size: 12px; padding-inline: 5px }
+  .portfolioFinal .clientHero .portraitChannel { gap: 9px; padding-inline: 10px }
+  .portfolioFinal .portraitChannel strong { font-size: 14px }
+  .portfolioFinal .portraitChannel strong + span { font-size: 11px }
+  .portfolioFinal .clientFacts li { font-size: 10px }
+  .portfolioFinal .clientFacts li + li { padding-left: 8px; margin-left: 6px }
+  .portfolioFinal .clientFacts b { font-size: 14px }
+}
+@media(max-width:359px){
+  .portfolioFinal .clientHero .portraitChannel img { display: none }
+  .portfolioFinal .homeIntro .clientTitle { font-size: 8.8vw }
+}
