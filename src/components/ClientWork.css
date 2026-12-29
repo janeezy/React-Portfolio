@@ -174,7 +174,7 @@
   .portfolioFinal .bookingHead .bookingPortrait { display: none }
 }
 @media(max-width:380px){
-  .portfolioFinal header .brandName { display: none }
+
   .portfolioFinal .clientHero .studioHeroLinks a { font-size: 12px; padding-inline: 5px }
   .portfolioFinal .clientHero .portraitChannel { gap: 9px; padding-inline: 10px }
   .portfolioFinal .portraitChannel strong { font-size: 14px }
@@ -184,6 +184,14 @@
   .portfolioFinal .clientFacts b { font-size: 14px }
 }
 @media(max-width:359px){
+  .portfolioFinal header .brandName { display: none }
   .portfolioFinal .clientHero .portraitChannel img { display: none }
   .portfolioFinal .homeIntro .clientTitle { font-size: 8.8vw }
+}
+@media(min-width:360px) and (max-width:410px){
+  .portfolioFinal header { gap: 6px }
+  .portfolioFinal header .logo { gap: 5px }
+  .portfolioFinal header .logo img { width: 32px; height: 32px }
+  .portfolioFinal header .brandName { display: grid; font-size: 13px }
+  .portfolioFinal header .hireTop { padding-inline: 9px }
 }
