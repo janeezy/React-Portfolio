@@ -100,10 +100,10 @@ function Feature({video}) {
           src={'https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg'}
           onLoad={e=>{if(e.currentTarget.naturalWidth<300)setUnavailable(true)}}
           onError={()=>setUnavailable(true)}/>}
-      <span className="videoPlay"><Play fill="currentColor" aria-hidden="true"/> Watch {video.label.toLowerCase()}</span>
     </span>
     <span className="watchTitle">{video.title}<ArrowUpRight aria-hidden="true"/></span>
     <span className="watchDescription">{video.copy}</span>
+    <span className="videoPlay"><Play fill="currentColor" aria-hidden="true"/> Watch {video.label.toLowerCase()} on YouTube</span>
   </a>;
 }
 

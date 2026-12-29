@@ -86,7 +86,8 @@
 .portfolioFinal .watchPoster img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .4s }
 .portfolioFinal .watchFeature:hover img { transform: scale(1.035) }
 .portfolioFinal .watchFallback { font: italic clamp(26px,3vw,43px) Georgia,serif; margin: auto; letter-spacing: -.035em }
-.portfolioFinal .videoPlay { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 680; padding: 7px 12px; position: absolute; bottom: 12px; left: 12px; background: #15151ae8; border: 1px solid #ffffff60; border-radius: 25px }
+.portfolioFinal .videoPlay { display: flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 680; color: #f7c5b7 }
+.portfolioFinal .watchFeature:hover .videoPlay { text-decoration: underline; text-underline-offset: 4px }
 .portfolioFinal .videoPlay svg { width: 12px }
 .portfolioFinal .watchTitle { display: flex; justify-content: space-between; gap: 16px; margin: 19px 0 6px; font: 700 clamp(21px,1.8vw,28px)/1.25 var(--display-font); letter-spacing: -.045em }
 .portfolioFinal .watchFeature:hover .watchTitle { color: #f5bfad }
