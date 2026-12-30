@@ -1,0 +1,117 @@
+/* Pair each role with its existing service and offer link. */
+.portfolioFinal .roleDirectory {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px 18px;
+  margin-bottom: 12px;
+}
+.portfolioFinal .roleGroup h3,
+.portfolioFinal .serviceCategory > h3 {
+  font-size: clamp(19px,1.65vw,24px);
+  letter-spacing: -.04em;
+  line-height: 1.3;
+  margin: 4px 0 14px;
+}
+.portfolioFinal .roleGroup .homeServices {
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin: 0;
+}
+.portfolioFinal .roleGroup .homeServices a {
+  grid-template-columns: 23px minmax(0,1fr) 16px;
+  min-height: 98px;
+  padding: 14px;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.portfolioFinal .roleGroup .homeServices strong { display: block; letter-spacing: -.02em }
+.portfolioFinal .roleGroup .homeServices a > svg:last-child { display: block }
+.portfolioFinal .roleSkills {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--jd-muted);
+  font-weight: 400;
+}
+.portfolioFinal .roleDirectory .roleChannel {
+  grid-column: 3;
+  justify-self: start;
+  min-height: 44px;
+  gap: 7px;
+  font-size: 14px;
+}
+.portfolioFinal .roleChannel svg:first-child { width: 23px; height: 23px }
+.portfolioFinal .serviceCategory { margin: 36px 0 }
+.portfolioFinal .serviceCategory .serviceGrid { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 }
+.portfolioFinal .serviceCard .roleTitle { text-transform: uppercase; font-size: 11px }
+.portfolioFinal .serviceCard .roleDetailTag { margin-bottom: 12px }
+.portfolioFinal .serviceCategory details.serviceCard { scroll-margin-top: 6px }
+.portfolioFinal .serviceCategory .serviceCard summary { min-height: 100%; align-content: start }
+.portfolioFinal .serviceCategory .serviceCard[open] summary { min-height: 0 }
+.portfolioFinal header .youtubeIcon { width: 19px; height: auto }
+.portfolioFinal header .mobileChannel { display: none }
+@media (min-width:1051px) and (max-width:1280px){
+  .portfolioFinal header nav { gap: 11px }
+  .portfolioFinal header nav a { font-size: 12px }
+  .portfolioFinal header .brandName > span { display: none }
+}
+@media (max-width:1050px) {
+  .portfolioFinal header .mobileChannel {
+    display: inline-flex; min-height: 44px; gap: 5px;
+    font-size: 14px; color: var(--jd-ink); letter-spacing: -.03em;
+  }
+  .portfolioFinal header nav a[href="#youtube"] { display: none }
+  .portfolioFinal header .menuToggle { order: 3 }
+  .portfolioFinal .roleDirectory { gap: 10px }
+  .portfolioFinal .roleGroup .homeServices a { padding: 12px 10px; gap: 8px; font-size: 15px; min-height: 111px }
+  .portfolioFinal .serviceCategory .serviceGrid { grid-template-columns: minmax(0,1fr) }
+}
+@media (min-width:801px) and (max-width:990px) {
+  .portfolioFinal .roleGroup h3 { font-size: 17px }
+  .portfolioFinal .roleGroup .homeServices a { grid-template-columns: 19px minmax(0,1fr); min-height: 122px }
+  .portfolioFinal .roleGroup .homeServices a > svg:last-child { display: none }
+  .portfolioFinal .roleGroup .homeServices a > svg:first-child { width: 19px }
+}
+@media (max-width:800px) {
+  .portfolioFinal .roleDirectory { grid-template-columns: minmax(0,1fr); gap: 22px }
+  .portfolioFinal .roleDirectory .roleChannel { grid-column: 1; margin-top: -14px }
+  .portfolioFinal .roleGroup h3 { margin: 0 0 10px }
+  .portfolioFinal .roleGroup .homeServices a { min-height: 78px; padding: 13px; gap: 10px }
+  .portfolioFinal .roleGroup .homeServices { gap: 8px }
+}
+@media (max-width:520px) {
+  .portfolioFinal header { gap: 7px }
+  .portfolioFinal header .menuToggle { padding: 0; width: 44px; height: 44px; justify-content: center }
+  .portfolioFinal header .menuToggle span, .portfolioFinal header .btn svg { display: none }
+  .portfolioFinal header .menuToggle svg { width: 20px; height: 20px }
+  .portfolioFinal header .logo { gap: 6px }
+  .portfolioFinal header .btn { padding-inline: 10px }
+  .portfolioFinal header .mobileChannel { gap: 4px; font-size: 13px }
+  .portfolioFinal header .logo img { width: 33px; height: 33px }
+}
+@media (max-width:380px) {
+  .portfolioFinal header .brandName { display: none }
+  .portfolioFinal .roleGroup .homeServices a { padding: 12px 10px; gap: 7px; grid-template-columns: 20px minmax(0,1fr) 15px }
+}
+/* Align the cards within each row even when one role needs two lines. */
+@media (min-width:801px) {
+  @supports (grid-template-rows: subgrid) {
+    .portfolioFinal .roleGroup {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+    .portfolioFinal .roleGroup .homeServices {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+    .portfolioFinal .roleGroup h3 { margin-bottom: 2px }
+  }
+}
+@media (min-width:1051px) {
+  .portfolioFinal .serviceCategory .serviceGrid { display: flex; flex-wrap: wrap }
+  .portfolioFinal .serviceCategory .serviceCard { flex: 1 1 30% }
+  .portfolioFinal .serviceCategory .serviceCard[open] { flex-basis: 100% }
+}

@@ -1,6 +1,6 @@
 import React from 'react';
 import FilmmakingMasterclass from './FilmmakingMasterclass';
-import { Code2,Workflow,Headphones,TrendingUp,FileText,Video,GraduationCap,Users,Compass,ArrowUpRight,ArrowRight,CheckCircle } from 'lucide-react';
+import { Code2,Workflow,Headphones,TrendingUp,FileText,Video,GraduationCap,Users,Compass,ArrowUpRight,ArrowRight,CheckCircle,Youtube } from 'lucide-react';
 
 const offers=[
  {icon:Code2,tag:'ENGINEERING',title:'Web, mobile & application development',intro:'Websites, mobile applications, SaaS tools, product features and integrations from concept to release.',deliver:['Marketing websites, customer portals and responsive dashboards','React Native and Expo apps for iOS and Android','SaaS interfaces, new product features, authentication and API integrations','Testing, deployment and performance improvement'],tools:['React','Next.js','TypeScript','React Native','Expo','REST APIs','Supabase','Git'],proof:'Shipped a revenue-generating consumer app on iOS and Android; experience building responsive interfaces, APIs and secure sign-in flows.',cv:'frontend',page:'frontend',action:'Discuss a build'},
@@ -13,4 +13,77 @@ const offers=[
  {icon:Users,tag:'TEAM WORKSHOP',title:'Team AI training',intro:'Practical workshops tailored to your team, tools and goals.',deliver:['Choose a relevant workflow, support or creative problem','Guided walkthrough and hands-on practice','Typical two-hour session for up to eight people','Take-home guide and agreed learning outcomes'],tools:['AI literacy','Workflow design','Prompting','Responsible AI use'],price:'Custom quote',action:'Discuss team training'},
  {icon:Compass,tag:'ADVISORY · 60 MINUTES',title:'Technical & product consulting',intro:'Get an independent perspective on a technical problem, product plan or business process.',deliver:['Requirements and integration review','Product strategy, MVP scoping and technical options','Automation opportunities and implementation priorities','Written priorities after the session'],tools:['Product strategy','SaaS','Fintech','Automation','Technical delivery'],price:'€150 / session',action:'Book an introductory call'}
 ];
-export default function ServiceStudio(){const [opened,setOpened]=React.useState(null);React.useEffect(()=>{const sync=()=>{const match=window.location.hash.match(/^#offer([0-8])$/);if(match)setOpened(Number(match[1]))};sync();window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync)},[]);return <><div className="serviceGrid">{offers.map((o,i)=><details className="serviceCard" id={'offer'+i} key={o.title} open={opened===i} onToggle={e=>{if(e.currentTarget.open)setOpened(i);else setOpened(prev=>prev===i?null:prev)}}><summary><span className="serviceIcon"><o.icon size={23} aria-hidden="true"/></span><span className="serviceSummary"><span className="serviceEyebrow">{o.tag}</span><strong>{o.title}</strong><span className="serviceTeaser">{o.intro}</span></span><span className="serviceExpand" aria-hidden="true"/></summary><div className="serviceBody">{o.masterclass?<FilmmakingMasterclass/>:<><div className="serviceColumns"><div><h4>What I deliver</h4><ul className="deliverables">{o.deliver.map(x=><li key={x}><CheckCircle size={16} aria-hidden="true"/>{x}</li>)}</ul></div><div className="serviceProof"><span className="serviceEyebrow">{o.price?'ENGAGEMENT':'SELECTED EXPERIENCE'}</span><h4>{o.price||'Practical experience'}</h4>{o.proof&&<p>{o.proof}</p>}<div className="serviceTools">{o.tools.map(t=><span key={t}>{t}</span>)}</div></div></div>{i===0&&<div className="serviceSamples"><a href="#studio">Explore web and mobile applications <ArrowUpRight/></a></div>}{i===1&&<div className="serviceSamples"><a href="/apps/northstar/index.html" target="_blank" rel="noopener noreferrer">Explore a delivery workflow <ArrowUpRight/></a></div>}{o.sample==='writing'&&<div className="serviceSamples"><a href="#writing">Read published essays and books <ArrowUpRight/></a><a href="/writing.html">View writing profile <ArrowUpRight/></a></div>}{o.sample==='creative'&&<div className="serviceSamples"><a href="https://youtu.be/H_MQxokbUhA">Watch Did You Mean It? <ArrowUpRight/></a><a href="#youtube">Explore all channels <ArrowUpRight/></a><a href="/motion-workflow.gif">Workflow GIF <ArrowUpRight/></a><a href="/motion-idea.gif">Motion sample <ArrowUpRight/></a></div>}<div className="serviceActions"><a className="btn" href="#contact">{o.action} <ArrowRight/></a>{o.cv&&<a className="secondaryLink" href={'/cv-jane-'+o.cv+'.pdf'} download>Download CV <ArrowUpRight/></a>}{o.page&&<a className="secondaryLink" href={'/'+o.page+'.html'}>Career profile <ArrowUpRight/></a>}</div></>}</div></details>)}</div><div className="serviceEnd"><div><span className="serviceEyebrow">NOT SURE WHERE TO START?</span><h3>Tell me what you need.</h3><p>Let’s discuss the role or problem and choose the right way to work together.</p></div><a className="btn" href="#contact">Choose a time <ArrowRight/></a></div></>}
+
+// IDs match the existing #offer0 … #offer8 routes, independent of display order.
+const categories = [
+  { title: 'Engineering & product', roles: [
+    { id: 0, role: 'Software Engineer', skills: 'Websites, mobile apps & SaaS' },
+    { id: 1, role: 'Automation Specialist', skills: 'AI workflows, APIs & integrations' },
+    { id: 8, role: 'Technical & Product Consultant', skills: 'Product strategy & technical reviews' },
+  ]},
+  { title: 'Customer experience', roles: [
+    { id: 2, role: 'Technical Support Specialist', skills: 'Payments, troubleshooting & onboarding' },
+    { id: 3, role: 'Sales & Customer Success Specialist', skills: 'Sales, account management & retention' },
+    { id: 4, role: 'Technical Writer', skills: 'API guides, help articles & product copy' },
+  ]},
+  { title: 'Creative work & training', roles: [
+    { id: 5, role: 'AI Filmmaker & Video Editor', skills: 'Short films, explainers & social video' },
+    { id: 6, role: 'AI Filmmaking Instructor', skills: 'Masterclass & private AI lessons' },
+    { id: 7, role: 'AI Trainer', skills: 'Hands-on workshops for teams' },
+  ]},
+];
+
+export function RoleDirectory() {
+  return <div className="roleDirectory">
+    {categories.map(({ title, roles }) =>
+      <div className="roleGroup" key={title}>
+        <h3>{title}</h3>
+        <div className="homeServices">
+          {roles.map(({id, role, skills}) => {
+            const Icon = offers[id].icon;
+            return <a key={id} href={'#offer'+id}>
+              <Icon aria-hidden="true"/>
+              <span><strong>{role}</strong><span className="roleSkills">{skills}</span></span>
+              <ArrowUpRight aria-hidden="true"/>
+            </a>;
+          })}
+        </div>
+      </div>
+    )}
+    <a className="roleChannel" href="https://www.youtube.com/@iamjaneezy" target="_blank" rel="noopener noreferrer">
+      <Youtube aria-hidden="true"/> Janeezy on YouTube <ArrowUpRight aria-hidden="true"/>
+    </a>
+  </div>;
+}
+
+function ServiceCard({id:i,role,opened,setOpened}) {
+  const o = offers[i];
+  return <details className="serviceCard" id={'offer'+i} open={opened===i} onToggle={e=>{if(e.currentTarget.open)setOpened(i);else setOpened(prev=>prev===i?null:prev)}}><summary><span className="serviceIcon"><o.icon size={23} aria-hidden="true"/></span><span className="serviceSummary"><span className="serviceEyebrow roleTitle">{role}</span><strong>{o.title}</strong><span className="serviceTeaser">{o.intro}</span></span><span className="serviceExpand" aria-hidden="true"/></summary><div className="serviceBody"><div className="serviceEyebrow roleDetailTag">{o.tag}</div>{o.masterclass?<FilmmakingMasterclass/>:<><div className="serviceColumns"><div><h4>What I deliver</h4><ul className="deliverables">{o.deliver.map(x=><li key={x}><CheckCircle size={16} aria-hidden="true"/>{x}</li>)}</ul></div><div className="serviceProof"><span className="serviceEyebrow">{o.price?'ENGAGEMENT':'SELECTED EXPERIENCE'}</span><h4>{o.price||'Practical experience'}</h4>{o.proof&&<p>{o.proof}</p>}<div className="serviceTools">{o.tools.map(t=><span key={t}>{t}</span>)}</div></div></div>{i===0&&<div className="serviceSamples"><a href="#studio">Explore web and mobile applications <ArrowUpRight/></a></div>}{i===1&&<div className="serviceSamples"><a href="/apps/northstar/index.html" target="_blank" rel="noopener noreferrer">Explore a delivery workflow <ArrowUpRight/></a></div>}{o.sample==='writing'&&<div className="serviceSamples"><a href="#writing">Read published essays and books <ArrowUpRight/></a><a href="/writing.html">View writing profile <ArrowUpRight/></a></div>}{o.sample==='creative'&&<div className="serviceSamples"><a href="https://www.youtube.com/@iamjaneezy" target="_blank" rel="noopener noreferrer">Janeezy on YouTube <ArrowUpRight/></a><a href="https://youtu.be/H_MQxokbUhA">Watch Did You Mean It? <ArrowUpRight/></a><a href="#youtube">Explore all channels <ArrowUpRight/></a><a href="/motion-workflow.gif">Workflow GIF <ArrowUpRight/></a><a href="/motion-idea.gif">Motion sample <ArrowUpRight/></a></div>}<div className="serviceActions"><a className="btn" href="#contact">{o.action} <ArrowRight/></a>{o.cv&&<a className="secondaryLink" href={'/cv-jane-'+o.cv+'.pdf'} download>Download CV <ArrowUpRight/></a>}{o.page&&<a className="secondaryLink" href={'/'+o.page+'.html'}>Career profile <ArrowUpRight/></a>}</div></>}</div></details>;
+}
+
+function selectedOffer() {
+  const match=window.location.hash.match(/^#offer([0-8])$/);
+  return match ? Number(match[1]) : null;
+}
+
+export default function ServiceStudio() {
+  const [opened,setOpened]=React.useState(selectedOffer);
+  React.useEffect(()=>{
+    const sync=()=>setOpened(selectedOffer());
+    window.addEventListener('hashchange',sync);
+    return ()=>window.removeEventListener('hashchange',sync);
+  },[]);
+  return <>
+    {categories.map(({title,roles})=>
+      <div className="serviceCategory" key={title}>
+        <h3>{title}</h3>
+        <div className="serviceGrid">
+          {roles.map(({id,role})=>
+            <ServiceCard key={id} id={id} role={role} opened={opened} setOpened={setOpened}/>
+          )}
+        </div>
+      </div>
+    )}
+    <div className="serviceEnd"><div><span className="serviceEyebrow">NOT SURE WHERE TO START?</span><h3>Tell me what you need.</h3><p>Let’s discuss the role or problem and choose the right way to work together.</p></div><a className="btn" href="#contact">Choose a time <ArrowRight/></a></div>
+  </>;
+}
