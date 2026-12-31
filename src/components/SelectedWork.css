@@ -118,3 +118,23 @@
 }
 @media(max-width:600px){.portfolioFinal .jdBookLinks a{width:100%}.portfolioFinal .jdMast .jdFiverr{min-height:36px}.portfolioFinal .jdMastSide p{margin-bottom:5px}}
 
+
+/* Keep the primary action on each card focused on trying the demo. */
+.portfolioFinal .jdCodeLinks,.portfolioFinal .jdScreenHeading {
+ display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px;
+}
+.portfolioFinal .jdScreenHeading {justify-content:space-between;margin:0 0 12px}
+.portfolioFinal #studio .jdScreenHeading h3 {margin:0}
+.portfolioFinal #studio .jdSource,.portfolioFinal #products .jdSource {
+ display:inline-flex; align-items:center; gap:7px; color:#242b3d;
+ font:650 15px/1.35 var(--jd-font); min-height:44px;
+ text-decoration:underline; text-underline-offset:4px; text-decoration-color:#8f918f;
+}
+.portfolioFinal #studio .jdSource svg,.portfolioFinal #products .jdSource svg {width:17px;height:17px;flex-shrink:0}
+.portfolioFinal #studio .jdSource:hover,.portfolioFinal #products .jdSource:hover {color:var(--jd-accent); text-decoration-color:currentColor}
+.portfolioFinal .jdSource:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.portfolioFinal .jmEditor + .jdCodeLinks {margin-top:16px}
+@media(max-width:600px){
+ .portfolioFinal .jdMast .jdCodeLinks {column-gap:16px}
+ .portfolioFinal #studio .jdSource,.portfolioFinal .jdMast .jdCodeLinks .jdFiverr {font-size:14px;min-height:44px}
+}

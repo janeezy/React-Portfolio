@@ -1,4 +1,5 @@
 import React from 'react';
+import ProjectSource from './ProjectSource';
 import { Download, Smartphone, ChevronLeft, ChevronRight } from 'lucide-react';
 import './MobileShowcase.css';
 
@@ -61,7 +62,7 @@ export function MobileDesk({initial}){
     <small>Try the live preview with sample data. Open the full app to save changes on your device or add it to your home screen. Bookings and orders are simulated.</small>
    </div>
    <div className="jmStage"><div className="jmDevice"><iframe src={url(app)+'?embed=1'} key={app.id} title={app.name+' live preview'} loading="eager"/></div></div>
-   <div className="jmGallery"><h3>App screenshots</h3><Screens a={app}/></div>
+   <div className="jmGallery"><div className="jdScreenHeading"><h3>App screenshots</h3><ProjectSource id={app.id} name={app.name}>View code</ProjectSource></div><Screens a={app}/></div>
   </div>
   <div className="jmEnd"><div><h3>Need a mobile app for your business?</h3><p>I design user flows, prototype screens and build mobile apps and web apps.</p></div><a className="jmPrimary" href="#contact">Discuss an app</a></div>
  </div>
@@ -139,6 +140,7 @@ function TemplateEditor(){
    </div>
    <div className="jmOutput"><canvas ref={ref} width="1080" height="1920" role="img" aria-label={a.name+' '+styles[layout]+'. '+(headline||a.prompts[i])}/></div>
   </div>
+  <div className="jdCodeLinks"><ProjectSource id="design" name="screenshot editor">View editor code on GitHub</ProjectSource></div>
   <div className="jmEnd"><div><h3>Bring your own brand.</h3><p>I can design a set of app screenshots, a reusable social kit or a website template for your product.</p></div><div className="jmActions"><a className="jmPrimary" href="#offer9">Design services</a><a href={fiverr} target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div></div>
  </div>
 }
