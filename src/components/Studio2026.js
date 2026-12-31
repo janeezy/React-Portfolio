@@ -107,7 +107,7 @@ function WorkShelf(){
  return <div className="jdShelf">
   <div className="sectionHeading"><div><span className="kicker">SERVICES FOR BUSINESSES</span><h2>Where can I help?</h2></div><a className="textBtn" href="#services">View all services</a></div>
   <div className="jmNeed">{routes.map(([Icon,title,desc,action,link])=><a href={link} key={link}><Icon size={25} aria-hidden="true"/><strong>{title}</strong><span>{desc}</span><span>{action}</span></a>)}</div>
-  <MobileBanner small/>
+  <MobileBanner small/><nav aria-label="Interactive mobile concepts" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:12,margin:'20px 0'}}><strong>Try a mobile app</strong>{[['fintech','Send a payment'],['saas','Resolve a ticket'],['consumer','Book a workshop']].map(([key,label])=><a key={key} style={{padding:'12px 18px',border:'1px solid currentColor',borderRadius:28,color:'inherit'}} href={'/mobile-lab.html#'+key}>{label} ↗</a>)}</nav>
   <div className="jmHomeLinks"><a href="#studio">See all {catalogue.length+3} projects</a><a href="#work">My experience</a></div>
  </div>;
 }
@@ -117,7 +117,7 @@ function WorkIndex(){
  return <div className="jdIndex">
    <div className="jdMast"><div><span className="kicker">SELECTED WORK</span><h2>Interactive work samples.</h2></div><div className="jdMastSide"><p>Explore how I design and build for businesses. Try a booking flow, automate a lead follow-up or trace a payment using sample data.</p><div className="jdCodeLinks"><ProjectSource>Browse code on GitHub</ProjectSource><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div></div></div>
    <div className="jdChoices" role="group" aria-label="Filter projects"><a className="jmBrowse" href="#studio-mobile">Mobile samples</a><a className="jmBrowse" href="#studio-design">Templates &amp; design</a>{groups.map(f=><button type="button" key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f}>{f}</button>)}</div>
-   {filter==='All work'&&<MobileBanner/>}<div className="jdTiles" aria-live="polite">{visible.map(p=><WorkTile item={p} key={p.id}/>)}</div>
+   {filter==='All work'&&<><MobileBanner/><nav aria-label="Interactive mobile concepts" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:12,margin:'20px 0'}}><strong>Try a mobile app</strong>{[['fintech','Send a payment'],['saas','Resolve a ticket'],['consumer','Book a workshop']].map(([key,label])=><a key={key} style={{padding:'12px 18px',border:'1px solid currentColor',borderRadius:28,color:'inherit'}} href={'/mobile-lab.html#'+key}>{label} ↗</a>)}</nav></>}<div className="jdTiles" aria-live="polite">{visible.map(p=><WorkTile item={p} key={p.id}/>)}</div>
    <div className="jdCommission"><div><h3>What would you like to build?</h3><p>A short brief or a screenshot is enough to start.</p></div><a className="btn" href="#contact">Discuss a project</a></div>
  </div>;
 }
