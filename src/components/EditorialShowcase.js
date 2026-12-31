@@ -1,19 +1,61 @@
 import React from 'react';
-import {ArrowUpRight, ArrowRight, BookOpen, Mail, Youtube, Link2} from 'lucide-react';
+import { Link2, Mail } from 'lucide-react';
 
 const publication='https://janeezyofficial.substack.com/';
 const profiles={X:'https://x.com/iamjaneezy',Threads:'https://www.threads.com/@iam_janeezy'};
-const posts=[
- {id:'coding',platform:'X',topic:'AI / ENGINEERING',title:'Who pays for the AI coding loop?',summary:'Repeated generation, review and correction all consume tokens. Productivity should be measured by the cost of reliable software, not the volume of code generated.',quote:'Stop selling us the illusion of productivity.',date:'2026-12-03',label:'3 Dec 2026',views:'75K',url:'https://x.com/iamjaneezy/status/2128420606093697471'},
- {id:'economics',platform:'Threads',topic:'AI / ECONOMICS',title:'The economics of replacing people with AI',summary:'What happens to the wider economy when automation reduces the salaries that support consumer spending?',date:'2026-12-06',label:'6 Dec 2026',views:'17.9K',url:'https://www.threads.com/@iam_janeezy/post/DgnAFe2CCqf'},
- {id:'value',platform:'X',topic:'TECHNOLOGY / HUMANITY',title:'Is our value measured by what we earn?',summary:'AI challenges the idea that human intelligence and worth should be measured by economic usefulness.',date:'2026-12-06',label:'6 Dec 2026',url:'https://x.com/iamjaneezy/status/2129426302058820065'},
- {id:'effort',platform:'Threads',topic:'RELATIONSHIPS / HUMANITY',title:'When extraordinary effort becomes expected',summary:'Repeated generosity can become an expectation, and the moment it stops, it can be mistaken for disappointment.',date:'2026-12-06',label:'6 Dec 2026',url:'https://www.threads.com/@iam_janeezy/post/Dgl4X7YCJDJ'},
- {id:'future',platform:'X',topic:'SOCIETY / HUMANITY',title:'What kind of world are we leaving behind?',summary:'A reflection on the responsibility of creating a safer, more stable future for children.',date:'2026-11-26',label:'26 Nov 2026',url:'https://x.com/iamjaneezy/status/2125906311065841907'}
-];
-function PlatformMark({platform}){return <span className={'editorPlatform platform-'+platform.toLowerCase()}><span aria-hidden="true">{platform==='X'?'𝕏':platform==='Threads'?'@':<BookOpen size={18}/>}</span>{platform}</span>}
-function LoopArt(){const gradientId=React.useId();return <svg className="loopArt" viewBox="0 0 360 160" fill="none" aria-hidden="true"><defs><linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="1"><stop stopColor="#f4b39b"/><stop offset="1" stopColor="#ba5a44"/></linearGradient></defs><g stroke="currentColor" opacity=".14"><path d="M0 40h360M0 80h360M0 120h360M90 0v160M180 0v160M270 0v160"/></g><path d="M60 80C60 21 135 21 180 80S300 139 300 80 225 21 180 80 60 139 60 80Z" stroke={"url(#"+gradientId+")"} strokeWidth="18" strokeLinecap="round"/><circle cx="60" cy="80" r="6" fill="#fff3de"/><circle cx="300" cy="80" r="6" fill="#fff3de"/><g fill="#eac8b5" fontSize="10" fontFamily="monospace"><text x="12" y="13">GENERATE / REVIEW</text><text x="218" y="151">CORRECT / REPEAT</text></g></svg>}
-function FeaturedPost(){const p=posts[0];return <div className="editorFeatured" data-motion><div className="editorCardTop"><PlatformMark platform={p.platform}/><span className="editorTopic">{p.topic}</span></div><LoopArt/><div className="editorFeaturedText"><span className="editorEyebrow">FEATURED CONVERSATION</span><h3>{p.title}</h3><p>{p.summary}</p><blockquote>{p.quote}</blockquote><div className="editorFeaturedBottom"><div><strong>{p.views}</strong><span>views · checked 9 Dec 2026</span></div><a href={p.url} target="_blank" rel="noopener noreferrer">Read original post <ArrowUpRight/></a></div></div></div>}
-function Newsletter(){return <div className="editorNewsletter" data-motion><div className="editorCardTop"><PlatformMark platform="Substack"/><span className="editorTopic">LONG-FORM ESSAYS</span></div><div className="editorQuestion" aria-hidden="true">?</div><div className="editorNewsletterText"><span className="editorEyebrow">THE NEWSLETTER</span><h3>The Uncomfortable Question.</h3><p>Exploring technology, money, startups and humanity. What I build, what fails, and what I learn.</p><div className="editorNewsletterActions"><a className="btn" href={publication+'subscribe'} target="_blank" rel="noopener noreferrer"><Mail/> Subscribe <ArrowUpRight/></a><a href={publication} target="_blank" rel="noopener noreferrer">Read the publication <ArrowUpRight/></a></div></div></div>}
-function Dispatch({post:p}){return <div className={'editorDispatch dispatch-'+p.id} data-motion><div className="editorCardTop"><PlatformMark platform={p.platform}/><time dateTime={p.date}>{p.label}</time></div><div className="dispatchArtwork" aria-hidden="true">{p.id==='economics'?<><span>AI</span><span className="dispatchArtArrow">↔</span><span>€</span></>:p.id==='value'?<><span>HUMAN</span><span className="dispatchArtArrow">≠</span><span>OUTPUT</span></>:p.id==='effort'?<><span>GIVE</span><span className="dispatchArtArrow">→</span><span>EXPECT</span></>:<><span>NOW</span><span className="dispatchArtArrow">→</span><span>NEXT</span></>}</div><div className="editorDispatchBody"><span className="editorTopic">{p.topic}</span><h3>{p.title}</h3><p>{p.summary}</p><div className="editorDispatchBottom">{p.views&&<span>{p.views} views · 9 Dec</span>}<a href={p.url} target="_blank" rel="noopener noreferrer">Read on {p.platform} <ArrowUpRight/></a></div></div></div>}
-export function EditorialShowcase({compact=false}){const [filter,setFilter]=React.useState('All');const visible=posts.slice(1).filter(p=>filter==='All'||p.platform===filter);return <div className={'editorialShowcase '+(compact?'editorialCompact':'')}><div className="editorFeatureGrid"><FeaturedPost/><Newsletter/></div>{compact?<div className="editorHomeDispatch"><Dispatch post={posts[1]}/><div className="editorFollow" data-motion><span className="editorEyebrow">FOLLOW THE CONVERSATION</span><h3>Ideas in motion.</h3><p>Short-form conversations on technology, business and life.</p><div className="editorProfileLinks"><a href={profiles.X} target="_blank" rel="noopener noreferrer"><PlatformMark platform="X"/> @iamjaneezy <ArrowUpRight/></a><a href={profiles.Threads} target="_blank" rel="noopener noreferrer"><PlatformMark platform="Threads"/> @iam_janeezy <ArrowUpRight/></a></div><a className="textBtn" href="#writing">Explore all writing <ArrowRight/></a></div></div>:<><div className="editorDispatchHeading" data-motion><div><span className="kicker">SELECTED DISPATCHES</span><h3>Conversations that matter.</h3></div><div className="galleryFilters editorFilters" aria-label="Filter published posts">{['All','X','Threads'].map(t=><button type="button" className={filter===t?'selected':''} aria-pressed={filter===t} key={t} onClick={()=>setFilter(t)}>{t}</button>)}</div></div><div className="editorDispatchGrid">{visible.map(p=><Dispatch key={p.id} post={p}/>)}</div><div className="editorFollowBar" data-motion><div><span className="editorEyebrow">CONNECT & FOLLOW</span><h3>Join the conversation.</h3></div><div className="editorProfileLinks"><a href={profiles.X} target="_blank" rel="noopener noreferrer"><PlatformMark platform="X"/> @iamjaneezy <ArrowUpRight/></a><a href={profiles.Threads} target="_blank" rel="noopener noreferrer"><PlatformMark platform="Threads"/> @iam_janeezy <ArrowUpRight/></a><a href="https://www.facebook.com/JaneezyOfficialBeats" target="_blank" rel="noopener noreferrer">Facebook <ArrowUpRight/></a><a href="#youtube"><Youtube/> YouTube <ArrowRight/></a></div></div><div className="editorCommission" data-motion><div><span className="editorEyebrow">TECHNICAL WRITING &amp; EDITORIAL</span><h3>Clear writing for complex products.</h3><p>API guides, help centres, product documentation, technical articles and explainers.</p></div><a className="btn" href="#offer4">Commission writing <ArrowUpRight/></a></div></>}</div>}
+const pieces=[
+ ['Substack','Work & money','19 Dec 2026','Everyone Wants to Replace Workers. Nobody Is Asking Who Will Buy the Products.','We are building an economy that increasingly wants human beings as customers but not as employees.','everyone-wants-to-replace-workers',true,true],
+ ['X','Engineering','3 Dec 2026','Who pays for the AI coding loop?','Stop selling us the illusion of productivity.','https://x.com/iamjaneezy/status/2128420606093697471',true,false,'75K views on 9 Dec 2026'],
+ ['Threads','Work & money','6 Dec 2026','The economics of replacing people with AI','A salary is a cost to one business and a customer’s spending money to another. What happens when that salary disappears?','https://www.threads.com/@iam_janeezy/post/DgnAFe2CCqf',false,false,'17.9K views on 9 Dec 2026'],
+ ['Substack','Society','24 Dec 2026','We Were Promised a Better Life. Why Are We All So Exhausted?','Humanity has become remarkably good at making life more efficient and remarkably bad at making it worth living.','we-were-promised-a-better-life-why',true,true],
+ ['Threads','Relationships','6 Dec 2026','When extraordinary effort becomes expected','If you always go out of your way for someone, what happens the first time you can’t?','https://www.threads.com/@iam_janeezy/post/Dgl4X7YCJDJ'],
+ ['Substack','Love & technology','13 Dec 2026','Is It Cheating If Your Partner Prefers Your AI Clone?','Imagine calling your girlfriend and hearing her say, “Can you put the other you on the phone?”','is-it-cheating-if-your-partner-prefers',true],
+ ['X','Technology & humanity','6 Dec 2026','Is our value measured by what we earn?','What does it say about us if a machine can change how much we think a person is worth?','https://x.com/iamjaneezy/status/2129426302058820065'],
+ ['Substack','Practical guides','9 Dec 2026','Give Yourself 365 Hours','Imagine dedicating just one hour every day to learning a new skill.','give-yourself-365-hours-how-to-use',true,true],
+ ['Substack','Relationships','7 Dec 2026','Love Is Not Enough','You can genuinely love someone and still be a terrible partner to them.','love-is-not-enough-what-nobody-tells',true,true],
+ ['X','Society','26 Nov 2026','What kind of world are we leaving behind?','On the responsibility we have to make the world safer for the children who will inherit it.','https://x.com/iamjaneezy/status/2125906311065841907'],
+ ['Substack','AI & power','27 Dec 2026','AI Won’t Resign. Who Becomes Less Necessary?','An AI agent doesn’t negotiate its salary.','ai-wont-resign-who-becomes-less-necessary',true]
+].map(([platform,topic,date,title,excerpt,path,quote,paid,views])=>({platform,topic,date,title,excerpt,quote,paid,views,href:platform==='Substack'?publication+'p/'+path:path}));
+const outside={target:'_blank',rel:'noopener noreferrer'};
+function Byline(){return <div className="jdByline"><img src="/demos/media/jane.webp" alt="" width="42" height="42" loading="lazy"/><div><strong>Jane Duru</strong><span>Writer, software engineer &amp; founder</span></div></div>}
+function LeadEssay(){
+ const essay=pieces[0];
+ return <article className="jdEssay">
+  <a className="jdIllustration" href={essay.href} {...outside} aria-label="Read the featured essay on Substack"><img alt="An industrial robot holding an empty shopping cart" width="1100" height="733" loading="lazy" src="/jd-essay-work.webp"/></a>
+  <div className="jdEssayCopy">
+   <div className="jdDateline">Substack · Featured essay · {essay.date}</div>
+   <h3><a href={essay.href} {...outside}>{essay.title}</a></h3>
+   <blockquote>“{essay.excerpt}”</blockquote>
+   <Byline/>
+   <div className="jdTextLinks"><a href={essay.href} {...outside}>Read on Substack</a><a href={pieces[2].href} {...outside}>Related Threads post</a></div>
+   <span className="jdAccess">Subscriber essay · Preview available</span>
+  </div>
+ </article>
+}
+function Piece({p}){
+ return <article className="jdPiece">
+  <div className="jdDateline">{p.platform} · {p.topic}</div>
+  <h4><a href={p.href} {...outside}>{p.title}</a></h4>
+  {p.quote?<blockquote>“{p.excerpt}”</blockquote>:<p>{p.excerpt}</p>}
+  <div className="jdPieceFoot"><a href={p.href} {...outside}>{p.paid?'Preview':'Read'} on {p.platform}</a><span>{p.views||p.date}</span></div>
+ </article>
+}
+export function EditorialShowcase({compact=false}){
+ const [filter,setFilter]=React.useState('Highlights');
+ const featured=filter==='Highlights';
+ const list=compact?pieces.slice(1,3):featured?pieces.slice(1):pieces.filter(p=>p.platform===filter);
+ return <div className="jdJournal">
+  {!compact&&<><p className="jdIntro">I build software for a living. I also write about what happens to the people on the other side of it. Sometimes that’s a worker negotiating a salary. Sometimes it’s a woman asking why her girlfriend prefers her AI clone.</p>
+  <div className="jdChoices" role="group" aria-label="Choose a publication">{['Highlights','Substack','X','Threads'].map(t=><button type="button" className="jdTab" aria-pressed={filter===t} key={t} onClick={()=>setFilter(t)}>{t}</button>)}</div></>}
+  {featured&&<LeadEssay/>}
+  <div className="jdPieces" aria-live="polite">{list.map(p=><Piece key={p.href} p={p}/>)}</div>
+  <div className="jdSubscribe">
+   <div><h3>The Uncomfortable Question</h3><p>Get my essays on technology, money and relationships in your inbox.</p></div>
+   <a className="btn" href={publication+'subscribe'} {...outside}><Mail size={18} aria-hidden="true"/> Subscribe on Substack</a>
+  </div>
+  <div className="jdFollow"><a href={publication+'archive'} {...outside}>Essay archive</a><a href={profiles.X} {...outside}>X · @iamjaneezy</a><a href={profiles.Threads} {...outside}>Threads · @iam_janeezy</a>{compact?<a href="#writing">All writing &amp; books</a>:<><a href="https://www.facebook.com/JaneezyOfficialBeats" {...outside}>Facebook</a><a href="#youtube">YouTube</a></>}<a href="#offer4">Commission writing</a></div>
+  {!compact&&<div className="jdCommission"><div><h3>Have a story or a product to explain?</h3><p>I write opinion pieces, technical articles, product guides and onboarding copy. <a href="/demos/index.html#play">See a before-and-after rewrite</a>.</p></div><a className="btn" href="#contact">Discuss a writing project</a></div>}
+ </div>
+}
 export function SharePortfolio(){const [status,setStatus]=React.useState('');const url='https://www.janeduru.site/';const copy=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);setStatus('Portfolio link copied.');return}}catch{}setStatus('Copy this link: '+url)};return <div className="portfolioShare"><button type="button" className="replayIntro" onClick={copy}><Link2 size={16}/> Copy portfolio link</button><span className="shareStatus" role="status">{status}</span></div>}
+

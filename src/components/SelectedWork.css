@@ -1,0 +1,91 @@
+/* Interactive work and publication, scoped to the portfolio. */
+.portfolioFinal .jdMast,.portfolioFinal .jdTitle,.portfolioFinal .jdCommission,.portfolioFinal .jdSubscribe,.portfolioFinal .jdPieceFoot{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.portfolioFinal .jdMast{align-items:flex-end}
+.portfolioFinal .jdMast h2{margin-bottom:0}
+.portfolioFinal .jdMast p{max-width:39ch;font-size:17px;margin:0 0 3px}
+.portfolioFinal .jdChoices{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0 26px}
+.portfolioFinal .jdChoices button{border:1px solid #d5d0c8;padding:11px 18px;font:650 15px/1.3 var(--jd-font);color:#403b36;border-radius:32px;background:transparent;cursor:pointer;min-height:44px}
+.portfolioFinal .jdChoices button:hover{border-color:var(--jd-accent)}
+.portfolioFinal .jdChoices [aria-pressed=true]{background:var(--jd-ink);color:white;border-color:var(--jd-ink)}
+.portfolioFinal .jdTiles,.portfolioFinal .jdTrio,.portfolioFinal .jdPieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px clamp(18px,2.4vw,36px)}
+.portfolioFinal .jdTrio{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.portfolioFinal .jdTrio a,.portfolioFinal a.jdLaunch{display:block;color:var(--jd-ink);text-decoration:none}
+.portfolioFinal .jdProject{padding:0 0 14px;border:0;border-bottom:1px solid var(--jd-line);background:transparent}
+.portfolioFinal .jdProject .appPreview,.portfolioFinal .jdCover,.portfolioFinal .jdTrio img{width:100%;height:auto;aspect-ratio:1000/601;object-fit:cover;border-radius:15px;display:block;transition:transform .28s}
+.portfolioFinal .jdProject .appPreview{display:flex}
+.portfolioFinal .jdProject .previewArrow,.portfolioFinal .jdProject .previewLabel{display:none}
+.portfolioFinal .jdLaunch:hover img,.portfolioFinal .jdTrio a:hover img{transform:translateY(-4px)}
+.portfolioFinal .jdTitle{margin-top:19px;gap:10px}
+.portfolioFinal .jdTitle h3,.portfolioFinal .jdTrio strong{font:700 clamp(23px,2.2vw,32px)/1.15 var(--display-font,var(--jd-font));display:block;letter-spacing:-.05em;margin:4px 0}
+.portfolioFinal .jdTrio strong{font-size:clamp(22px,2vw,28px)}
+.portfolioFinal .jdTrio .jdType{margin-top:16px}
+.portfolioFinal .jdType,.portfolioFinal .jdDateline{font:700 13px/1.5 var(--jd-font);letter-spacing:.065em;display:block;text-transform:uppercase;color:#9e3425}
+.portfolioFinal .jdGo{background:var(--jd-ink);color:white;font-size:14px;letter-spacing:-.015em;flex-shrink:0;white-space:nowrap;line-height:1.35;border-radius:30px;padding:12px 19px}
+.portfolioFinal .jdLaunch:hover .jdGo{background:var(--jd-accent)}
+.portfolioFinal .jdProject p,.portfolioFinal .jdTrio a>span:last-child{display:block;font:400 16px/1.55 var(--jd-font);color:var(--jd-muted);margin:7px 0 6px}
+.portfolioFinal .jdProject details{padding:0;margin:0;background:transparent;border:0}
+.portfolioFinal .jdProject summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;font-weight:650;color:var(--jd-accent);padding:10px 0;list-style:none}
+.portfolioFinal .jdProject summary::-webkit-details-marker{display:none}
+.portfolioFinal .jdProject summary:before{content:"+";font:500 20px/1 var(--jd-font)}
+.portfolioFinal .jdProject details[open] summary:before{content:"−"}
+.portfolioFinal .jdCommission,.portfolioFinal .jdSubscribe{padding:clamp(22px,3vw,42px);border-radius:14px;background:#efe9dd;margin-top:44px}
+.portfolioFinal .jdCommission h3,.portfolioFinal .jdSubscribe h3{margin:0 0 8px}
+.portfolioFinal .jdCommission p,.portfolioFinal .jdSubscribe p{margin:0}
+.portfolioFinal .jdCommission .btn,.portfolioFinal .jdSubscribe .btn{flex:none}
+.portfolioFinal .jdJournal{width:100%;margin:0;--paper-font:Georgia,'Times New Roman',serif}
+.portfolioFinal .jdJournal p.jdIntro{font:400 clamp(18px,1.55vw,22px)/1.58 var(--jd-font);max-width:76ch;letter-spacing:-.02em;color:#3e3937;margin-bottom:24px}
+.portfolioFinal .jdEssay{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(28px,3.8vw,60px);padding:30px 0 34px;border-block:1px solid #bfb9af;align-items:center}
+.portfolioFinal .jdEssay .jdIllustration{height:100%;width:100%;display:block;overflow:hidden;border-radius:8px}
+.portfolioFinal .jdIllustration img{width:100%;height:100%;min-height:340px;display:block;object-fit:cover;object-position:55% center;transition:transform .6s}
+.portfolioFinal .jdIllustration:hover img{transform:scale(1.035)}
+.portfolioFinal .jdEssay h3,.portfolioFinal .jdPiece h4,.portfolioFinal .jdSubscribe h3{font:400 clamp(30px,3.35vw,52px)/1.07 var(--paper-font);letter-spacing:-.044em;text-wrap:pretty;margin:12px 0 16px}
+.portfolioFinal .jdEssay h3 a,.portfolioFinal .jdPiece h4 a{font:inherit;letter-spacing:inherit;display:inline;color:#1f1b18}
+.portfolioFinal .jdJournal h3 a:hover,.portfolioFinal .jdJournal h4 a:hover{color:var(--jd-accent);text-decoration:none}
+.portfolioFinal .jdJournal blockquote{margin:0 0 22px;font:italic 400 clamp(20px,1.65vw,26px)/1.42 var(--paper-font);color:#40312c;letter-spacing:-.01em}
+.portfolioFinal .jdByline,.portfolioFinal .jdFollow,.portfolioFinal .jdTextLinks{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.portfolioFinal .jdByline{gap:12px;margin:0 0 20px}
+.portfolioFinal .jdByline img{border-radius:50%;object-fit:cover;width:42px;height:42px}
+.portfolioFinal .jdByline div{display:grid;gap:2px;flex:1}
+.portfolioFinal .jdByline span,.portfolioFinal .jdPieceFoot span,.portfolioFinal .jdAccess{color:#615e57;font-size:14px;line-height:1.5}
+.portfolioFinal .jdAccess{display:block;margin-top:5px}
+.portfolioFinal .jdTextLinks,.portfolioFinal .jdFollow{font-size:15px}
+.portfolioFinal .jdPieces{gap:0 clamp(28px,4vw,62px)}
+.portfolioFinal .jdPiece{display:flex;flex-direction:column;padding:30px 0;border-bottom:1px solid #d3ccc2}
+.portfolioFinal .jdPiece h4{font-size:clamp(26px,2.5vw,36px)}
+.portfolioFinal .jdPiece p{font-size:17px;line-height:1.6;margin:0 0 20px}
+.portfolioFinal .jdPieceFoot{margin-top:auto;flex-wrap:wrap;gap:8px 14px;font-size:15px}
+.portfolioFinal .jdSubscribe{background:#242229;color:#fff4e6;margin-top:32px}
+.portfolioFinal .jdSubscribe h3{font-size:clamp(28px,2.65vw,40px);color:inherit;margin:0 0 8px}
+.portfolioFinal .jdSubscribe p{color:#efe6e0}
+.portfolioFinal .jdSubscribe .btn{color:#231d1b;background:#ffceb4;border-color:#ffceb4}
+.portfolioFinal .jdSubscribe .btn:hover{color:#181416;background:white}
+.portfolioFinal .jdFollow{margin-top:14px;gap:4px 24px}
+.portfolioFinal .jdFollow a{min-height:44px}
+.portfolioFinal .jdFollow a:last-child{margin-left:auto}
+@media(max-width:980px){
+ .portfolioFinal .jdMast{align-items:start;flex-direction:column;gap:10px}
+ .portfolioFinal .jdMast p{max-width:63ch}
+ .portfolioFinal .jdChoices button{padding:10px 14px}
+ .portfolioFinal .jdEssay{grid-template-columns:.82fr 1fr}
+ .portfolioFinal .jdEssay h3{font-size:32px}
+ .portfolioFinal .jdTrio{gap:16px}
+}
+@media(max-width:760px){
+ .portfolioFinal .jdTrio,.portfolioFinal .jdTiles,.portfolioFinal .jdEssay,.portfolioFinal .jdPieces{grid-template-columns:1fr}
+ .portfolioFinal .jdTiles,.portfolioFinal .jdTrio{gap:26px}
+ .portfolioFinal .jdProject .appPreview{min-height:0}
+ .portfolioFinal .jdProject .jdType,.portfolioFinal .jdDateline{font-size:12px}
+ .portfolioFinal .jdTitle{margin-top:14px}
+ .portfolioFinal .jdGo{font-size:14px;padding:12px 14px}
+ .portfolioFinal .jdChoices{margin:18px 0 22px;gap:7px}
+ .portfolioFinal .jdChoices button{font-size:14px;padding:9px 13px}
+ .portfolioFinal .jdEssay{padding:18px 0 26px;gap:20px}
+ .portfolioFinal .jdEssay .jdIllustration img{min-height:0;height:auto;aspect-ratio:1.5}
+ .portfolioFinal .jdPiece{padding:24px 0}
+ .portfolioFinal .jdPieceFoot a,.portfolioFinal .jdTextLinks a{min-height:40px}
+ .portfolioFinal .jdTextLinks{gap:0 18px}
+ .portfolioFinal .jdFollow a:last-child{margin-left:0}
+ .portfolioFinal .jdCommission,.portfolioFinal .jdSubscribe{flex-direction:column;align-items:flex-start;gap:18px;margin-top:24px}
+ .portfolioFinal .jdSubscribe .btn,.portfolioFinal .jdCommission .btn{width:100%}
+}
+

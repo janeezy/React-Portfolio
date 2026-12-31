@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Riddle Playground · Onboarding review by Jane Duru</title>
+<style>
+@font-face{font-family:PlaySans;src:url(../fonts/sans.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:PlaySans;src:url(../fonts/bold.woff) format("woff");font-weight:700 950;font-display:swap}
+:root{--ink:#221c38;--paper:#fffdf6;--purple:#5841bd;--yellow:#ffe257;--line:#dedbd5;--muted:#625e70}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.48 PlaySans,Arial,sans-serif}
+button{color:inherit;cursor:pointer;background:transparent;border:0;font:inherit;font-weight:700;padding:0;touch-action:manipulation}
+button:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #401bdb;outline-offset:4px}
+button:disabled{cursor:default}
+button:not(:disabled){transition:background .16s,box-shadow .16s,transform .16s}
+h1,h2,h3,p,ol{margin:0}
+svg{display:block}
+[hidden]{display:none!important}
+.frame{width:min(1100px,91vw);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:clamp(20px,4vh,36px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+h1{font-size:clamp(1.17rem,2.1vw,1.52rem);letter-spacing:-.05em;line-height:1.15}
+.eyebrow{font-size:.875rem;letter-spacing:0;color:var(--muted);margin-top:4px}
+.logo{width:50px;height:50px;transform:rotate(-8deg)}
+.switch{background:#eeebe3;border-radius:32px;padding:4px;display:flex;gap:3px}
+.switch button{border-radius:24px;padding:11px 19px;font-size:.95rem;line-height:1.3}
+.switch button[aria-pressed="true"]{color:white;background:var(--ink)}
+.switch button[aria-pressed="false"]:hover{background:#fffaf0}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(28px,4vw,60px);padding-bottom:32px;align-items:start}
+.game{border:2.5px solid var(--ink);background:white;box-shadow:4px 5px 0 var(--ink);border-radius:30px;overflow:hidden}
+.sky{height:clamp(220px,32vh,310px);position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#bfafff;border-bottom:2px solid var(--ink)}
+.sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#49377830 1px,transparent 1.4px);background-size:16px 16px;z-index:-1}
+.sky>svg{position:absolute;height:100%;width:100%;max-width:680px;overflow:visible}
+#buddy{transform-origin:300px 194px;animation:bob 4.2s ease-in-out infinite}
+#eye{transform-origin:300px 111px;animation:blink 5s ease-in-out infinite}
+#sparks{transform-origin:300px 137px;animation:shine 3.2s ease-in-out infinite}
+@keyframes blink{0%,53%,56%,100%{transform:scaleY(1)}54.5%{transform:scaleY(.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes shine{0%,100%{transform:scale(.97)}45%{transform:scale(1.03)}}
+@keyframes arrive{from{transform:translateY(5px);opacity:.2}to{transform:none;opacity:1}}
+.stage{padding:clamp(26px,4vh,42px) clamp(20px,4vw,48px) clamp(28px,4.4vh,46px);text-align:center}
+.stage h2{font-size:clamp(1.85rem,3.15vw,2.65rem);letter-spacing:-.056em;line-height:1.12;text-wrap:balance;outline:none}
+.stage p{margin:12px auto 0;color:#49425d;font-size:1.08rem;max-width:35ch;text-wrap:pretty}
+.stage.appear{animation:arrive .2s ease-out}
+.cta,.opt{border:2px solid var(--ink);border-radius:15px;box-shadow:0 4px 0 var(--ink);min-height:54px}
+.cta{display:flex;justify-content:center;align-items:center;gap:9px;background:var(--yellow);padding:11px 16px;font-size:1.12rem;width:min(100%,324px);margin:24px auto 0}
+.cta:hover{background:#ffed93}
+.cta:active,.opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.game[data-state=question] .sky{height:140px}
+.game[data-state=question] .stage{padding:24px 24px 26px}
+.game[data-state=question] h2{font-size:clamp(1.38rem,2.25vw,1.85rem);line-height:1.23;letter-spacing:-.04em}
+.game[data-state=question] .number{font-weight:700;font-size:.9rem;color:var(--purple);margin:0 auto 10px}
+.game[data-state=solved] .sky{background:#9beacb}
+.game[data-state=solved] #buddy{animation:bob 1.6s ease-in-out infinite}
+.game[data-state=solved] #sparks{animation:shine 1.1s ease-in-out infinite}
+.options{display:flex;gap:12px;margin:21px 0 16px}
+.opt{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;background:#fff;padding:10px 8px;line-height:1.2}
+.opt:not(:disabled):hover{background:#eee8ff}
+.opt[disabled]{background:#ffebe5;color:#783025;box-shadow:0 2px 0;opacity:1}
+.opt svg,.hint svg{width:20px;height:20px;flex-shrink:0}
+.hint{color:#4b348f;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-inline:12px;border-radius:10px}
+.hint:hover,.hint[aria-expanded=true]{background:#f0edff}
+.stage .feedback,.stage .clue{font-size:1rem;padding:10px 14px;max-width:100%;border-radius:10px;margin:14px auto 0}
+.stage .feedback{color:#81321e;background:#fff0eb}
+.stage .clue{color:#3f3461;background:#f2effe}
+aside{padding:10px 0 0}
+.note-title,.logtitle{display:flex;align-items:center;gap:9px;font-weight:700}
+.note-title{font-size:.88rem;color:#573ab8}
+.note-title svg{width:20px;height:20px}
+aside h2{font-size:clamp(1.55rem,2.2vw,2rem);line-height:1.17;letter-spacing:-.04em;margin:12px 0}
+aside .body{font-size:1rem;color:#4f4b60;line-height:1.48;text-wrap:pretty}
+.marker{background:linear-gradient(transparent 62%,#ffe779 62%)}
+.measure{margin-top:17px;border-left:3px solid #866be5;padding-left:14px}
+.measure h3{font-size:1rem;margin-bottom:4px}
+.measure p{font-size:.94rem;color:var(--muted);line-height:1.45}
+.log{margin-top:24px;border-top:1px solid var(--line);padding-top:17px}
+.loghead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logtitle{font-size:1.13rem;letter-spacing:-.035em}
+.logtitle svg{width:22px;height:22px}
+#reset{font-size:.88rem;min-height:40px;padding:5px 10px;border-radius:9px;color:#4f36ac}
+#reset:hover{background:#eee8ff}
+.log ol{list-style:none;padding:0;margin:6px 0 8px;max-height:154px;overflow-y:auto;scrollbar-width:thin}
+.log li{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px 0;font-size:.86rem;border-top:1px dashed #ded9df;line-height:1.32}
+code{font:500 .84rem/1.38 ui-monospace,Menlo,Consolas,monospace;color:#473587;overflow-wrap:anywhere}
+.log li span{color:#625e70;text-align:right;font-size:.8rem}
+.log li.solved code{background:#c9f8df;color:#11452a;border-radius:5px;padding:1px 5px}
+.disclaimer{font-size:.83rem;color:var(--muted);text-wrap:pretty}
+@media(min-width:1300px) and (min-height:830px){header{padding-top:55px;padding-bottom:38px}aside{padding-top:18px}.log{margin-top:34px}}
+@media(max-width:980px){main{grid-template-columns:1.35fr 1fr;gap:32px}.frame{width:93%}.game[data-state=question] .stage{padding-inline:18px}.options{gap:9px}.opt{padding-inline:5px}.stage p{font-size:1rem}}
+@media(max-width:770px){.frame{max-width:565px;width:90vw}main{grid-template-columns:1fr;gap:26px}header{justify-content:center;padding-block:17px}.switch{width:100%;max-width:440px}.switch button{flex:1;padding:12px 6px}.logo{width:42px;height:42px}.sky{height:clamp(155px,40vw,235px)}.stage{padding:25px 20px 29px}.cta{margin-top:20px}.game{border-radius:23px;box-shadow:3px 4px 0}.game[data-state=question] .sky{height:113px}aside{padding:4px 2px}.measure p{font-size:1rem}.game[data-state=question] .stage{padding-top:18px;padding-bottom:18px}}
+@media(max-width:490px){.options{flex-direction:column;gap:10px;margin:16px 0 12px}.opt{min-height:44px;box-shadow:0 2px 0 var(--ink)}.sky>svg{width:113%}.stage h2{font-size:1.8rem}.game[data-state=question] .stage{padding-left:14px;padding-right:14px}.stage .clue,.stage .feedback{margin-top:10px;padding-block:8px}.game[data-state=question] .number{margin-bottom:6px}.brand{gap:9px}.switch button{font-size:.9rem}.eyebrow{font-size:.83rem}}
+@media(max-width:350px){.frame{width:91%}.logo{width:35px;height:35px}.eyebrow{font-size:.78rem}h1{font-size:1.09rem}.log li span{font-size:.75rem}code{font-size:.79rem}.switch button{padding-inline:1px}.stage{padding-inline:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="frame">
+ <div class="brand">
+  <svg aria-hidden="true" class="logo" viewBox="0 0 52 52"><path d="M25 2C16 9 11 1 7 11 4 18 2 17 2 24c0 6 6 9 6 16 1 7 9 5 15 9 7 4 11-5 18-5 8-2 5-10 9-17 2-8-6-10-7-17-2-7-9-3-18-8Z" fill="#ffe257" stroke="#221c38" stroke-width="2.2"/><path d="M19 19c0-10 16-10 15 0 0 6-8 5-8 11" fill="none" stroke="#221c38" stroke-width="5.6" stroke-linecap="round"/><circle cx="26" cy="38" r="3.3" fill="#221c38"/></svg>
+  <div><h1>The Riddle Playground</h1><p class="eyebrow">Onboarding review by Jane Duru</p></div>
+ </div>
+ <div class="switch" role="group" aria-label="Compare illustrative copy while you play">
+  <button type="button" id="draft" aria-pressed="false">First draft</button>
+  <button type="button" id="rewrite" aria-pressed="true">Jane’s rewrite</button>
+ </div>
+</header>
+<main class="frame">
+ <section class="game" id="game" aria-label="Playable example" data-state="intro">
+  <div class="sky" aria-hidden="true">
+   <svg viewBox="0 0 600 264" fill="none" stroke="#221c38" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.3">
+    <g id="sparks">
+     <path d="M104 139Q103 168 75 174Q105 173 110 203Q110 174 141 168Q110 170 104 139Z" fill="#ffe659" stroke-width="3.8"/>
+     <path d="M484 37Q484 61 461 65Q485 66 489 89Q490 65 512 61Q487 61 484 37Z" fill="#fffdf6" stroke-width="3.6"/>
+     <path d="M171 17L179 34 197 34 183 46 188 63 172 53 157 64 161 46 146 35 165 34Z" fill="#fffdf6" stroke-width="3.6"/>
+     <path d="M478 181L496 170 499 188 519 175 522 194" stroke-width="8" stroke="#ffe257"/>
+     <path d="M436 213l7 16m-28-14 3 19m39-30 15 13M104 83 77 69m44-3-12-24m-15 60-29 1" stroke-width="5.5"/>
+     <circle cx="158" cy="224" r="8" fill="#ff856f" stroke-width="3.5"/>
+     <circle cx="538" cy="119" r="6" fill="#fffdf6" stroke-width="3"/>
+     <circle cx="61" cy="217" r="4" fill="#221c38" stroke="none"/>
+     <circle cx="434" cy="29" r="4.5" fill="#221c38" stroke="none"/>
+    </g>
+    <g id="buddy">
+     <path d="M228 184Q192 198 174 162" stroke-width="12"/>
+     <path d="M189 161C201 145 197 132 189 132 183 132 181 142 175 142L160 123Q147 109 142 121C139 128 154 141 151 143L136 137Q120 129 118 140C116 147 132 153 137 156 118 151 116 163 124 169Q145 185 169 175Z" fill="#fffdf6"/>
+     <path d="M153 141q13 5 15 18m13-16-9 10" stroke-width="3"/>
+     <path d="M159 173Q174 162 188 153C194 149 204 162 200 167L172 188Q162 192 159 173Z" fill="#ffe657"/>
+     <path d="M366 177Q416 191 430 144" stroke-width="12"/>
+     <path d="M413 133Q407 117 412 108C410 88 413 74 424 75 433 76 427 103 431 107L442 87C450 75 460 82 456 92L447 112Q460 99 466 106 473 116 455 130C466 123 476 132 465 143Q452 156 433 153Z" fill="#fffdf6"/>
+     <path d="M430 109Q409 114 410 129M449 111Q432 114 427 128" stroke-width="3"/>
+     <path d="M407 128Q412 124 418 128L445 145Q453 151 443 163 440 166 432 162L405 145Q398 141 407 128Z" fill="#ffe657"/>
+     <path d="M242 191Q220 207 218 283H380Q368 213 344 197Z" fill="#6940bb"/>
+     <path d="M266 224l-2 18m49-19 2 24" stroke="#fffdf6" stroke-width="5"/>
+     <path d="M212 199Q200 222 221 231Q301 259 374 219Q392 208 381 191L303 186Z" fill="#9d87ff"/>
+     <path d="M293 56Q292 33 303 19M289 53Q270 33 254 39M299 53Q314 34 329 37" stroke-width="7"/>
+     <path d="M210 197C177 180 170 148 193 111Q207 85 228 68C260 40 310 40 343 51 388 62 400 98 402 131 419 185 385 206 351 215Q272 235 210 197Z" fill="#ff914a" stroke-width="5"/>
+     <path d="M206 109Q235 57 294 56" stroke="#ffbf7f" stroke-width="8"/>
+     <path d="M239 88Q246 78 258 80M316 75Q330 64 343 80" stroke-width="5"/>
+     <g id="eye">
+      <ellipse cx="259" cy="121" rx="32" ry="36" transform="rotate(9 259 121)" fill="#fffdf6"/>
+      <ellipse cx="324" cy="116" rx="34" ry="38" transform="rotate(-10 324 116)" fill="#fffdf6"/>
+      <ellipse cx="271" cy="121" rx="12" ry="18" fill="#221c38"/><ellipse cx="319" cy="119" rx="12" ry="18" fill="#221c38"/>
+      <circle cx="275" cy="114" r="4.8" fill="white" stroke="none"/><circle cx="323" cy="112" r="4.8" fill="white" stroke="none"/>
+     </g>
+     <ellipse fill="#fa6659" stroke="none" cx="222" cy="155" rx="18" ry="11"/><ellipse fill="#fa6659" stroke="none" cx="366" cy="148" rx="18" ry="11"/>
+     <path d="M261 163Q296 178 338 156C345 201 275 217 261 163Z" fill="#221c38"/>
+     <path d="M273 182Q295 168 324 184C309 200 287 201 273 182Z" fill="#ff8693" stroke-width="3"/>
+     <path d="M254 167q1-7 9-8m68-7q8-1 12 6" stroke-width="3.5"/>
+    </g>
+   </svg>
+  </div>
+  <div class="stage" id="stage"></div>
+ </section>
+ <aside>
+  <div class="note-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20l5-1 12-12a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15Z"/><path d="m14 6 4 4M5 15l4 4"/></svg>Copy audit · Illustrative drafts</div>
+  <div id="note" aria-live="polite"></div>
+  <div class="measure"><h3>What I’d measure</h3><p>Of the new players who land here, how many solve their first riddle in the same visit?</p></div>
+  <section class="log" aria-label="Local event log">
+   <div class="loghead">
+    <h3 class="logtitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></svg>Session events</h3>
+    <button id="reset">Reset demo</button>
+   </div>
+   <ol id="events" aria-live="polite" aria-label="Events in this demo, newest first" tabindex="0"></ol>
+   <p class="disclaimer">Both drafts are examples created for this review. Events stay in this tab and disappear on reload.</p>
+  </section>
+ </aside>
+</main>
+<script>
+const riddles=[
+ {q:"I’m full of holes, but I still hold water. What am I?",answers:["A towel","A sponge","A bucket"],correct:1,hint:"You squeeze me over the kitchen sink.",why:"A sponge traps water in its tiny holes.",miss:["A towel absorbs water, but look for something full of little holes.","Water would leak out of a bucket full of holes."]},
+ {q:"I’m tall when I’m young and short when I’m old. What am I?",answers:["A candle","A tree","A shadow"],correct:0,hint:"You might blow me out on your birthday.",why:"A candle gets shorter as the wax melts.",miss:["A tree grows taller with age. Think of something that melts.","A shadow changes with the light. Look for something that slowly burns away."]},
+ {q:"I have hands and a face, but I can’t clap or smile. What am I?",answers:["A mirror","A glove","A clock"],correct:2,hint:"My hands can point to twelve.",why:"A clock has a face and hands that tell you the time.",miss:["A mirror only reflects your face. Look for hands that turn.","A glove fits a hand. Think of something with a round face."]}
+];
+const el=id=>document.getElementById(id);
+let revised=true,screen="intro",index=0,misses=[],hint=false,seenHint=false;
+const triangle='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4Q6 1 9 3L21 11Q23 12 21 13L9 21Q6 23 6 20Z"/></svg>';
+const lamp='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17c0-5-4-4-4-9a7 7 0 0 1 14 0c0 5-4 4-4 9Zm1 4h4"/></svg>';
+function log(name){
+ const row=document.createElement("li"),label=document.createElement("code"),meta=document.createElement("span");
+ label.textContent=name;meta.textContent=(revised?"Rewrite":"Draft")+(screen==="intro"?"":" · Q"+(index+1));
+ if(name==="riddle_solved")row.className="solved";
+ row.append(label,meta);el("events").prepend(row);el("events").scrollTop=0;
+}
+function audit(){
+ const first=screen==="intro",playing=screen==="question",last=index===riddles.length-1;
+ const title=first?"Make the first click clear.":playing?(misses.length?"Make mistakes useful.":"Keep the hint easy to find."):(last?"Give the game a clear ending.":"Reward the right answer.");
+ const copy=first?
+ (revised?"“Play first riddle” tells players exactly what opens. I’d also tell them they can use a hint before they start.":"“Continue” leaves players guessing. Will it open a game, an account form or a list of rules? Switch to the rewrite to compare."):
+ playing?(misses.length?
+ (revised?"Explain why that answer doesn’t fit. A small clue lets the player try again without giving the answer away.":"“Incorrect” gives no clue about what went wrong. A player who’s stuck has no new information."):
+ (revised?"“Show a hint” lets a player ask for help without worrying that the answer will be revealed.":"“Help” could mean instructions or support. The player has to click to discover there’s a hint.")):
+ (revised?(last?"Tell players they finished the set and make it clear that replay starts from the beginning.":"Explain why the answer works. Let players decide whether to try another riddle."):
+ (last?"“Continue” restarts the set without telling players they’ve reached the end.":"“Correct” confirms the choice but misses a chance to explain how the clues fit."));
+ el("note").innerHTML='<h2><span class="marker">'+title+'</span></h2><p class="body">'+copy+'</p>';
+}
+function paint(focus){
+ const s=el("stage"),r=riddles[index],last=index===riddles.length-1;
+ el("game").dataset.state=screen;
+ el("draft").setAttribute("aria-pressed",String(!revised));
+ el("rewrite").setAttribute("aria-pressed",String(revised));
+ s.classList.toggle("appear",focus==="heading");
+ if(screen==="question"){
+  const wrong=misses[misses.length-1],message=r.miss[wrong>r.correct?wrong-1:wrong];
+  s.innerHTML='<p class="number">'+(revised?"Riddle "+(index+1)+" of "+riddles.length:"Question "+(index+1))+'</p><h2 tabindex="-1" id="heading">'+r.q+'</h2>'+
+   '<div class="options">'+r.answers.map((a,i)=>'<button class="opt" id="answer'+i+'" data-id="'+i+'"'+(misses.includes(i)?' disabled':'')+'>'+a+'</button>').join("")+'</div>'+
+   '<button class="hint" id="hint" aria-controls="clue" aria-expanded="'+hint+'">'+lamp+(revised?(hint?"Hide hint":"Show a hint"):"Help")+'</button>'+
+   '<p class="clue" id="clue"'+(hint?'':' hidden')+'>'+r.hint+'</p>'+
+   '<p class="feedback" id="feedback" tabindex="-1"'+(misses.length?'':' hidden')+'>'+(misses.length?(revised?message:"Incorrect."):"")+'</p>';
+  s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>guess(Number(b.dataset.id)));
+  el("hint").onclick=toggleHint;
+ }else{
+  const first=screen==="intro";
+  const title=first?(revised?"Ready for a riddle?":"Welcome, player!"):(revised?(last?"You solved all three!":"You got it!"):"Correct.");
+  const text=first?(revised?"Pick one of three answers. If you get stuck, you can ask for a hint.":"Select an option to begin your session."):(revised?r.why:"Your response has been recorded.");
+  const button=revised?(first?"Play first riddle":last?"Play again":"Try another riddle"):"Continue";
+  s.innerHTML='<h2 id="heading" tabindex="-1">'+title+'</h2><p>'+text+'</p><button id="continue" class="cta">'+(revised?triangle:"")+button+'</button>';
+  el("continue").onclick=advance;
+ }
+ audit();
+ if(focus)el(focus).focus({preventScroll:true});
+}
+function changeVariant(next){
+ if(revised===next)return;
+ revised=next;log("copy_switched");paint();
+}
+function advance(){
+ const again=screen==="solved"&&index===riddles.length-1;
+ if(screen==="solved")index=(index+1)%riddles.length;
+ hint=seenHint=false;misses=[];screen="question";
+ if(again)log("set_replayed");
+ log("riddle_started");paint("heading");
+}
+function guess(n){
+ if(screen!=="question"||misses.includes(n))return;
+ if(n===riddles[index].correct){screen="solved";log("riddle_solved");paint("heading")}
+ else{misses.push(n);log("answer_missed");paint("feedback")}
+}
+function toggleHint(){
+ hint=!hint;
+ if(hint&&!seenHint){log("hint_opened");seenHint=true}
+ paint("hint");
+}
+function reset(){
+ index=0;misses=[];hint=seenHint=false;screen="intro";
+ el("events").replaceChildren();log("landing_viewed");paint();
+}
+el("reset").onclick=()=>{reset();el("heading").scrollIntoView({block:"center"})};
+el("draft").onclick=()=>changeVariant(false);
+el("rewrite").onclick=()=>changeVariant(true);
+reset();
+</script>
+</body>
+</html>

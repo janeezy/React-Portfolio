@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Website lead routing</title>
+<style>
+@font-face{font-family:Relay;src:url(../fonts/sans.woff) format('woff');font-style:normal;font-weight:400 549;font-display:swap}
+@font-face{font-family:Relay;src:url(../fonts/bold.woff) format('woff');font-style:normal;font-weight:550 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#221f36;--muted:#655f78;--line:#e4e0ed;--purple:#6537db;--lilac:#f3eeff;--green:#10765a;--red:#af3e28}
+body{margin:0;background:#fdfcff;color:var(--ink);font:1rem/1.45 Relay,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid #dcd7e7;background:#fff;box-shadow:0 2px 3px #30234308;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:.72rem;padding:.68rem 1rem;font-size:.94rem;line-height:1.28;font-weight:650;transition:background .16s,box-shadow .16s,transform .16s}
+button:hover:enabled{background:#f7f5fe;box-shadow:0 2px 5px #30234310}
+button:active:enabled{transform:translateY(1px)}
+button:disabled,select:disabled{cursor:wait;opacity:.72}
+button:focus-visible,select:focus-visible,input:focus-visible + i{outline:3px solid #8562ea;outline-offset:3px}
+svg{width:1.14rem;height:1.14rem;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.frame{width:min(1140px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head,.brand,.intro,.stats,.stat,.title,.tools,.actions,.summary,.tag,.switch,.loghead,.event,.stamp,.result{display:flex;align-items:center}
+.head,.intro,.tools,.loghead{justify-content:space-between}
+.head{padding:1rem 0}
+.brand{font-weight:760;letter-spacing:-.055em;font-size:1.44rem;line-height:1.2;gap:.53rem}
+.brand svg{height:2rem;width:2rem;color:var(--purple)}
+.brand span{margin-left:.5rem;border-left:1px solid var(--line);padding:.26rem 0 .26rem 1rem;letter-spacing:0;font:400 .9rem/1.25 Relay,Arial,sans-serif;color:var(--muted)}
+#reset{font-size:.875rem;gap:.38rem;padding:.54rem .86rem;color:#484059;line-height:1.3}
+#reset svg{width:1rem;height:1rem}
+main{padding:clamp(1.3rem,3vw,2.4rem) 0}
+.intro{gap:1.5rem;margin-bottom:1.6rem}
+h1{font-size:clamp(1.75rem,3.2vw,2.4rem);line-height:1.17;letter-spacing:-.05em}
+.intro p{margin:.46rem 0 0;color:var(--muted)}
+.stats{gap:1.35rem}
+.stat{gap:.52rem;color:var(--muted);font-size:.92rem;white-space:nowrap}
+.stat+.stat{padding-left:1.35rem;border-left:1px solid var(--line)}
+.stat b{font-size:1.7rem;color:var(--ink);letter-spacing:-.05em;line-height:1.2;font-variant-numeric:tabular-nums}
+.panel,.log{border:1px solid var(--line);border-radius:1.25rem;background:#fff;box-shadow:0 4px 12px #29214e04}
+.graph{display:grid;grid-template-columns:1fr 8.6% 1fr 8.6% 1fr;align-items:center;padding:clamp(2rem,4.4vw,3.75rem) clamp(1.25rem,3.5vw,3.2rem);background:radial-gradient(#d7d1e8 .9px,transparent 1.15px) center / 16px 16px,#f6f5fc;border-radius:1.19rem 1.19rem 0 0}
+.node{position:relative;background:white;border:1px solid #dcd7e9;box-shadow:0 9px 24px #3726560c,0 2px 4px #37265609;border-radius:1rem;min-width:0;align-self:stretch;display:flex;flex-direction:column;transition:border-color .22s,box-shadow .22s;--tone:var(--purple);--tint:var(--lilac)}
+#form{border-color:#b9a2ff;box-shadow:0 0 0 3px #6337db11,0 8px 18px #4129800d}
+#crm{--tone:#2662be;--tint:#eaf3ff}
+#alert{--tone:#ad521d;--tint:#fff0df}
+.node.pending{border-color:#845af4!important;box-shadow:0 0 0 5px #6437db19!important}
+.node.done{border-color:#a7d7c6!important;box-shadow:0 6px 16px #0f7a530c!important}
+.node.failed{border-color:#edab96;box-shadow:0 0 0 3px #e8866a15}
+.title{padding:1.18rem 1.18rem .93rem;gap:.72rem}
+.icon{display:grid;place-items:center;flex:none;width:2.55rem;height:2.55rem;border-radius:.78rem;color:var(--tone);background:var(--tint)}
+.icon svg{width:1.38rem;height:1.38rem}
+h2{font-size:1.09rem;line-height:1.32;letter-spacing:-.027em}
+.body{padding:.02rem 1.18rem 1.15rem;flex:1}
+.pick{position:relative;display:flex;align-items:center;margin-bottom:.51rem}
+select{appearance:none;min-width:0;width:100%;border-radius:.55rem;background:#faf9fe;border:1px solid #ddd6ed;line-height:1.35;padding:.52rem 2rem .52rem .68rem;font-weight:610;font-size:.94rem;text-overflow:ellipsis}
+select:hover{border-color:#9c85d5}
+.pick svg{pointer-events:none;position:absolute;right:.6rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.body strong{font-size:1rem;line-height:1.35;display:block;margin:.52rem 0 .5rem;letter-spacing:-.017em}
+.body p{color:var(--muted);font-size:.9rem;line-height:1.44}
+.tag{gap:.42rem;padding:.78rem 1.18rem;border-top:1px solid #efecf5;font-weight:560;font-size:.85rem;line-height:1.35;color:var(--muted)}
+#form .tag{color:var(--purple)}
+.tag svg{height:1rem;width:1rem}
+.done .tag,#form.done .tag{color:var(--green)}
+.failed .tag{color:var(--red)}
+.pending .tag{color:var(--purple)}
+.pending .tag svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wire{position:relative;height:2px;z-index:2;background:repeating-linear-gradient(90deg,#aea3c9 0 5px,transparent 5px 9px);display:grid;place-items:center;pointer-events:none}
+.wire:before,.wire:after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:8px;height:8px;border:2px solid #aba0ca;border-radius:50%;background:#fff}
+.wire:before{left:-6px}
+.wire:after{right:-6px}
+.wire.ok,.wire.running{background:var(--purple)}
+.wire.ok:before,.wire.ok:after,.wire.running:before,.wire.running:after{border-color:var(--purple)}
+.wire.running i{position:absolute;background:var(--purple);width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 4px #6437db24;animation:across .45s linear both}
+@keyframes across{from{left:0}to{left:calc(100% - 9px)}}
+@keyframes down{from{top:0}to{top:calc(100% - 9px)}}
+.tools{gap:.9rem;flex-wrap:wrap;padding:1.1rem 1.5rem;border-top:1px solid var(--line)}
+.switch{gap:.65rem;position:relative;font-size:.93rem;cursor:pointer;color:#4e485f}
+.switch input{opacity:0;width:2.35rem;height:1.4rem;position:absolute;left:0;margin:0;cursor:pointer}
+.switch i{height:1.37rem;width:2.32rem;flex:none;background:#a49eb6;border-radius:1rem;padding:3px;transition:background .17s}
+.switch i:before{content:"";display:block;width:calc(1.37rem - 6px);height:100%;border-radius:50%;background:white;box-shadow:0 1px 3px #2b254229;transition:transform .17s}
+.switch input:checked+i{background:var(--purple)}
+.switch input:checked+i:before{transform:translateX(.95rem)}
+.actions{gap:.68rem}
+.primary{border-color:#6031d4;color:white;background:linear-gradient(180deg,#7849ec,#6331db);box-shadow:inset 0 1px 0 #ffffff31,0 3px 6px #4f20bf20}
+.primary:hover:enabled{background:#5524ca;box-shadow:0 4px 10px #5120b934}
+.summary{font-size:.94rem;gap:.68rem;color:#544278;border-top:1px solid #ebe7f5;background:#faf8ff;padding:.92rem 1.5rem;border-radius:0 0 1.19rem 1.19rem}
+.summary svg{color:var(--purple)}
+.summary.issue{color:#8f3424;background:#fff5ee}
+.summary.issue svg{color:var(--red)}
+.log{margin-top:1.4rem}
+.loghead{padding:1.16rem 1.5rem;gap:.9rem}
+.loghead span{font-size:.875rem;color:var(--muted)}
+#empty{padding:1.25rem 1.5rem;color:var(--muted);font-size:.94rem;border-top:1px solid #eeebf4}
+.event{padding:1rem 1.5rem;border-top:1px solid #eeebf4;gap:1.4rem;font-size:.92rem}
+.stamp{gap:.9rem;flex:0 0 16rem;font-weight:600;letter-spacing:-.01em}
+.stamp code{color:var(--muted);font-size:.82rem;letter-spacing:0;font-weight:400}
+.note{flex:1;color:#575169}
+.result{font-size:.86rem;color:var(--green);font-weight:600;gap:.4rem}
+.result svg{width:1rem;height:1rem}
+.result.issue{color:var(--red)}
+.result.same{color:var(--purple)}
+#more{margin:.75rem 1.5rem 1.3rem}
+@media(min-width:781px) and (max-width:980px){
+.graph{padding:2rem 1.05rem;grid-template-columns:1fr 5.2% 1fr 5.2% 1fr}
+.title{padding:1rem .85rem .75rem;gap:.5rem}.body{padding:0 .85rem .85rem}.tag{padding:.68rem .85rem}
+h2{font-size:1rem}.icon{width:2.15rem;height:2.15rem}.icon svg{width:1.26rem;height:1.26rem}
+.stats{gap:.8rem}.stat+.stat{padding-left:.8rem}
+.stamp{flex:0 0 12rem;gap:.62rem}.event{gap:.9rem}
+}
+@media(max-width:780px){
+.frame{width:min(94%,600px)}
+.head{padding:.7rem 0}.brand{font-size:1.23rem;gap:.35rem}.brand svg{width:1.7rem;height:1.7rem}
+.brand span{padding-left:.7rem;margin-left:.35rem;font-size:.84rem}
+#reset{padding:.48rem .7rem}
+main{padding:1rem 0}
+.intro{display:block;margin-bottom:.86rem}
+.intro p{font-size:.94rem;line-height:1.4;margin-top:.3rem}
+.stats{gap:1rem;margin-top:.64rem}.stat+.stat{padding-left:1rem}.stat b{font-size:1.13rem}.stat{gap:.4rem;font-size:.87rem}
+.graph{display:flex;flex-direction:column;padding:1rem;align-items:center}
+.wire{height:1.6rem;width:2px;background:repeating-linear-gradient(180deg,#aea3c9 0 4px,transparent 4px 7px)}
+.wire:before,.wire:after{left:50%;right:auto;transform:translateX(-50%);height:6px;width:6px}
+.wire:before{top:-5px}.wire:after{top:auto;bottom:-5px}
+.wire.running i{animation-name:down}
+.node{border-radius:.83rem;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) max-content;gap:.44rem .25rem;padding:.78rem .93rem}
+.title{padding:0;gap:.54rem}
+.icon{height:1.95rem;width:1.95rem;border-radius:.55rem}.icon svg{width:1.2rem;height:1.2rem}
+h2{font-size:1rem}
+.body{grid-column:1/-1;padding:0}
+.tag{grid-column:2;grid-row:1;border:0;padding:0;font-size:.8rem;gap:.29rem}
+.tag svg{width:.9rem;height:.9rem}
+.body strong{font-size:.93rem;margin:0 0 .08rem}.body p{font-size:.88rem}
+.pick{margin:0 0 .36rem}select{font-size:1rem;padding:.4rem 1.9rem .4rem .58rem}
+.tools{padding:.96rem;gap:.88rem}
+.switch{font-size:.9rem}.actions{width:100%;gap:.55rem}.actions button{flex:1;padding:.72rem .48rem;gap:.42rem}
+.summary{padding:.86rem .95rem;font-size:.89rem;align-items:flex-start;gap:.46rem}
+.summary svg{margin-top:.11rem}
+.log{margin-top:.95rem}.loghead,#empty,.event{padding:.94rem 1rem}
+.event{display:grid;grid-template-columns:1fr auto;gap:.48rem}.stamp{gap:.62rem;flex-wrap:wrap;font-size:.88rem}.note{grid-column:1/-1;font-size:.89rem}
+.result{grid-column:2;grid-row:1;font-size:.84rem}
+#more{margin:.52rem 1rem 1rem}
+}
+@media(max-width:400px){
+.brand span{font-size:.8rem}
+.graph{padding:.9rem .72rem}
+.node{padding:.67rem .69rem}
+.title{gap:.4rem}
+.title h2{font-size:.95rem}
+.tag{font-size:.79rem}
+.actions button{font-size:.86rem}
+.actions svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="3"/><path d="M3 8h18M7 5.3h.1M10 5.3h.1M7 12.5h10M7 16.5h6"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2.5 21v-1.6c0-3.1 2.4-5.3 5.6-5.3h3.8c1.3 0 2.4.3 3.2.9M18.5 9.5v6M15.5 12.5h6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M7.5 18.5 3 22V6.5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4Z"/><path d="M7.5 8.5h9M7.5 12.5h5.5"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l3.5 2"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.6v.2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.5v.1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8L6 20z" fill="currentColor"/></symbol>
+</svg>
+<header><div class="frame head">
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" stroke="none" fill="currentColor"/><path stroke="white" stroke-width="3.1" d="M8.2 17.7 16 9.9a5.6 5.6 0 0 1 7.9 7.9l-2.8 2.8M25.8 16.3 18 24.1a5.6 5.6 0 0 1-7.9-7.9l2.8-2.8M13.6 20.4l6.8-6.8"/></svg>Relay<span>Workflow demo</span></div>
+<button id="reset" type="button"><svg aria-hidden="true"><use href="#reset-icon"/></svg>Reset</button>
+</div></header>
+<main class="frame">
+<section class="intro">
+<div><h1>Website lead routing</h1><p>Turn an enquiry into a CRM contact and a sales alert. Replay it to test for duplicates.</p></div>
+<div class="stats"><div class="stat"><b id="contacts">0</b> CRM contacts</div><div class="stat"><b id="alerts">0</b> Sales alerts</div></div>
+</section>
+<section class="panel" aria-label="Interactive workflow">
+<div class="graph">
+<article class="node" id="form">
+<div class="title"><span class="icon"><svg aria-hidden="true"><use href="#page"/></svg></span><h2>Website form</h2></div>
+<div class="body">
+<label class="pick"><select id="lead" aria-label="Choose a sample enquiry"></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
+<p id="request"></p>
+</div>
+<div class="tag" id="formTag"></div>
+</article>
+<div class="wire" id="wire1" aria-hidden="true"><i></i></div>
+<article class="node" id="crm">
+<div class="title"><span class="icon"><svg aria-hidden="true"><use href="#person"/></svg></span><h2>CRM contact</h2></div>
+<div class="body"><strong id="contactName"></strong><p id="contactText"></p></div>
+<div class="tag" id="crmTag"></div>
+</article>
+<div class="wire" id="wire2" aria-hidden="true"><i></i></div>
+<article class="node" id="alert">
+<div class="title"><span class="icon"><svg aria-hidden="true"><use href="#chat"/></svg></span><h2>Sales alert</h2></div>
+<div class="body"><strong id="alertName"></strong><p id="alertText"></p></div>
+<div class="tag" id="alertTag"></div>
+</article>
+</div>
+<div class="tools">
+<label class="switch" id="fault"><input type="checkbox" id="fail" role="switch"><i aria-hidden="true"></i>Simulate alert failure</label>
+<p id="change" hidden>Choose another enquiry in the website form.</p>
+<div class="actions">
+<button type="button" class="primary" id="send"><svg aria-hidden="true"><use href="#play"/></svg>Send enquiry</button>
+<button type="button" id="replay" hidden><svg aria-hidden="true"><use href="#reset-icon"/></svg>Replay event</button>
+<button type="button" class="primary" id="retry" hidden><svg aria-hidden="true"><use href="#bolt"/></svg>Retry alert</button>
+</div>
+</div>
+<div class="summary" role="status" id="summary"></div>
+</section>
+<section class="log" aria-labelledby="history">
+<div class="loghead"><h2 id="history">Run history</h2><span id="runs">0 runs</span></div>
+<p id="empty">Send a sample enquiry to see which steps ran and which were skipped.</p>
+<div id="events"></div>
+<button type="button" id="more" hidden>Show all runs</button>
+</section>
+</main>
+<script>
+'use strict';
+const leads=[
+  {id:'EV-104',name:'Maya Okafor',org:'Leaf Studio',request:'I’d like a product demo.',task:'Book a demo'},
+  {id:'EV-105',name:'Leo Santos',org:'Field Works',request:'Can I get a team quote?',task:'Prepare a quote'},
+  {id:'EV-106',name:'Nia Cole',org:'Cove Design',request:'How do I start a trial?',task:'Arrange a trial'}
+];
+function makeState(){return {contacts:new Map(),alerts:new Set(),runs:[]}}
+function processEvent(state,lead,action,failed=false){
+  const key=lead.id,exists=state.contacts.has(key),sent=state.alerts.has(key);
+  let title,note,tone;
+  if(action==='retry'){
+    if(!exists||sent)return null;
+    state.alerts.add(key);
+    title='Recovered';note='Retried the sales alert only. The existing CRM contact stayed unchanged.';tone='ok';
+  }else if(exists){
+    title='Skipped';note=sent?'Duplicate event. No extra contact or sales alert.':'Duplicate event. The contact is safe. Retry the failed alert separately.';tone='same';
+  }else{
+    state.contacts.set(key,'CRM-'+(601+state.contacts.size));
+    if(failed){
+      title='Alert failed';note='Contact saved. The sales alert timed out before delivery.';tone='issue';
+    }else{
+      state.alerts.add(key);
+      title='Complete';note='Created one CRM contact and delivered one alert to the sales channel.';tone='ok';
+    }
+  }
+  const item={key,name:lead.name,title,note,tone};
+  state.runs.unshift(item);
+  return item;
+}
+const el=id=>document.getElementById(id);
+let state=makeState(),busy=false,expanded=false;
+const pick=()=>leads[Number(el('lead').value)];
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const tag=(id,style,symbol,txt)=>{
+  el(id).className='node '+style;
+  el(id+'Tag').innerHTML=icon(symbol)+txt;
+};
+const summary=(message,tone='')=>{
+  el('summary').className='summary '+tone;
+  el('summary').innerHTML=icon(tone==='issue'?'warn':tone==='ok'?'check':tone==='same'?'reset-icon':'info')+'<span>'+message+'</span>';
+};
+function showLog(){
+  const runs=state.runs;
+  el('runs').textContent=runs.length+(runs.length===1?' run':' runs');
+  el('empty').hidden=!!runs.length;
+  el('events').innerHTML=runs.slice(0,expanded?runs.length:4).map(r=>
+    '<div class="event"><div class="stamp"><code>'+r.key+'</code>'+r.name+'</div><div class="note">'+r.note+'</div><div class="result '+r.tone+'">'+icon(r.tone==='issue'?'warn':r.tone==='same'?'reset-icon':'check')+r.title+'</div></div>'
+  ).join('');
+  el('more').hidden=runs.length<=4;
+  el('more').textContent=expanded?'Show latest four':'Show all runs';
+}
+function render(result){
+  const lead=pick(),contact=state.contacts.get(lead.id),sent=state.alerts.has(lead.id),failed=!!contact&&!sent;
+  el('contacts').textContent=state.contacts.size;
+  el('alerts').textContent=state.alerts.size;
+  el('request').textContent=lead.request;
+  el('contactName').textContent=contact?lead.name:'Find or create contact';
+  el('contactText').textContent=contact?lead.org+' · '+contact:'Check the event ID before saving a new record.';
+  el('alertName').textContent=sent?'#sales · '+lead.org:failed?'Channel unavailable':'Notify #sales';
+  el('alertText').textContent=sent?lead.task+' for '+lead.name+'.':failed?'The message timed out. Your CRM contact is saved.':'Send the team a follow-up task with the lead’s details.';
+  tag('form',contact?'done':'',contact?'check':'bolt',lead.id);
+  tag('crm',contact?'done':'',contact?'check':'clock',contact?'Saved':'Waiting');
+  tag('alert',sent?'done':failed?'failed':'',sent?'check':failed?'warn':'clock',sent?'Delivered':failed?'Failed':'Waiting');
+  el('wire1').className='wire'+(contact?' ok':'');
+  el('wire2').className='wire'+(sent?' ok':'');
+  el('send').hidden=!!contact;
+  el('replay').hidden=!contact;
+  el('replay').className=failed?'':'primary';
+  el('retry').hidden=!failed;
+  el('fault').hidden=!!contact;
+  el('change').hidden=!contact;
+  el('change').textContent=state.contacts.size===leads.length?'All samples used. Reset to start again.':'Choose another enquiry in the website form.';
+  showLog();
+  if(result)summary(result.note,result.tone);
+  else if(failed)summary('The contact was saved. Retry just the alert to finish this run.','issue');
+  else if(sent)summary('This event has already run. Replay it to check the totals.','ok');
+  else if(el('fail').checked)summary('The next alert will time out. Send this enquiry to test recovery.','issue');
+  else summary('This demo uses fictional leads. No records or messages leave this page.');
+}
+function lock(flag){
+  busy=flag;
+  for(const id of ['reset','lead','fail','send','replay','retry'])el(id).disabled=flag;
+}
+const delay=()=>new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:450));
+async function run(action){
+  if(busy)return;
+  const lead=pick(),failed=el('fail').checked,retry=action==='retry',duplicate=state.contacts.has(lead.id)&&!retry;
+  const keyboard=document.activeElement===el(action);
+  lock(true);
+  if(!retry){
+    tag('form','pending','reset-icon',lead.id);
+    summary(duplicate?'Checking the event ID…':'Reading the website enquiry…');
+    el('wire1').className='wire running';
+    await delay();
+    tag('form','done','check',lead.id);
+    el('wire1').className='wire ok';
+    if(!duplicate){
+      tag('crm','done','check','Saved');
+      el('contactName').textContent=lead.name;
+      el('contactText').textContent=lead.org;
+      el('contacts').textContent=state.contacts.size+1;
+    }
+  }
+  if(!duplicate){
+    el('wire2').className='wire running';
+    tag('alert','pending','reset-icon','Sending');
+    summary(retry?'Retrying only the sales alert…':'Contact saved. Sending the sales alert…');
+    await delay();
+  }
+  const result=processEvent(state,lead,action,failed);
+  el('fail').checked=false;
+  lock(false);render(result);
+  if(keyboard)el(el('retry').hidden?'replay':'retry').focus({preventScroll:true});
+}
+el('lead').innerHTML=leads.map((lead,index)=>'<option value="'+index+'">'+lead.name+'</option>').join('');
+el('lead').onchange=()=>{el('fail').checked=false;render()};
+el('fail').onchange=()=>render();
+for(const action of ['send','retry','replay'])el(action).onclick=()=>run(action);
+el('reset').onclick=()=>{
+  state=makeState();expanded=false;
+  el('lead').value='0';el('fail').checked=false;render();
+  summary('Demo reset. Choose a sample enquiry to try the workflow again.');
+};
+el('more').onclick=()=>{expanded=!expanded;showLog()};
+render();
+</script>
+</body></html>
