@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9f3">
+<title>Daybreak · Wellness studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="./install.js" defer></script>
+<style>
+:root{--ink:#43221f;--sub:#795c54;--red:#883d31;--bg:#fff9f3;--line:#eadbd1;--peach:#f6d4bb;--serif:Georgia,'Times New Roman',serif;--bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#eaded4;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button{color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;letter-spacing:inherit;-webkit-tap-highlight-color:transparent;transition:opacity .15s,background .15s,transform .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible{outline:3px solid #ca6749;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 32px/1.08 var(--serif);letter-spacing:-.043em}
+h2{font-size:25px}h3{font-size:21px}
+p{color:var(--sub)}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+img{display:block;object-fit:cover}
+#app{background:var(--bg);width:min(100%,460px);min-height:100vh;min-height:100dvh;margin:auto;position:relative;box-shadow:0 6px 60px #482a2314;--g:clamp(16px,5.25vw,24px)}
+.page{padding:env(safe-area-inset-top,0px) var(--g) calc(106px + var(--bottom))}
+.row,.brand,.head,.between,.flex,.meta,.sub,.rail,.facts,.tabbar,.tabs,.arow{display:flex;align-items:center;gap:9px}
+.between,.head{justify-content:space-between}
+.head{height:73px}
+.brand{font:29px/1 var(--serif);letter-spacing:-1.55px;gap:7px}
+.brand svg{height:34px;width:36px;color:#a94e31}
+.circle,.heart{width:41px;height:41px;border-radius:50%;border:1px solid var(--line);flex-shrink:0}
+.heart{border:0}
+.heart[aria-pressed=true]{color:#a53626}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.glass{color:var(--ink);background:#fffaf0ea;backdrop-filter:blur(8px);border:0}
+.tag,.cap{font:600 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
+.tag{color:#95503e}
+.welcome{margin:6px 0 20px;font-size:clamp(30px,8.85vw,40px);line-height:1.1;letter-spacing:-1.5px}
+.welcome i,h1 i{color:#99503c}
+.banner,.photo{overflow:hidden;position:relative;border-radius:25px;background:#d7ac8e}
+.banner{height:clamp(207px,30.5vh,277px);color:#fff}
+.banner img,.photo img,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.banner:after,.photo:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#250e090b 35%,#2d100ae6)}
+.banner .feature{position:absolute;inset:0;z-index:1;align-items:end;justify-content:space-between;padding:20px;text-align:left;width:100%;border-radius:24px}
+.banner .feature:focus-visible{outline-offset:-6px}
+.banner .heart,.photo .heart{position:absolute;right:13px;top:13px;z-index:2}
+.cap{position:absolute;top:18px;left:17px;border-radius:20px;background:#fff2dfed;color:#623022;display:flex;align-items:center;gap:5px;padding:8px 11px;letter-spacing:.9px;font-size:10px}
+.cap svg{width:15px;height:15px}
+.fTitle{font:30px/1.1 var(--serif);display:block;letter-spacing:-1px}
+.small{display:block;font-size:14px;margin-top:6px;line-height:1.36;letter-spacing:0}
+.bookIcon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--ink);flex-shrink:0}
+.dots{display:flex;justify-content:center;margin:2px 0 9px}
+.dots button{width:30px;height:32px}
+.dots button:before{content:'';width:7px;height:7px;border-radius:20px;background:#e1cabe}
+.dots button[aria-pressed=true]:before{width:22px;background:#8b4739}
+.rail{gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px var(--g);margin-inline:calc(-1 * var(--g))}
+.rail::-webkit-scrollbar{display:none}
+.chips{margin-top:11px;margin-bottom:9px}
+.chips button,.slot{border:1px solid #ddc9bb;border-radius:22px;min-height:38px;flex-shrink:0;padding:7px 15px;font-size:14px;font-weight:500;line-height:1.2}
+.chips button[aria-pressed=true],.slot[aria-pressed=true],.day[aria-pressed=true],.primary{color:white;background:var(--ink);border-color:var(--ink)}
+.list .row{padding-block:11px;gap:2px}
+.list .row+.row{border-top:1px solid var(--line)}
+.list .row>button:first-child{text-align:left;flex:1;justify-content:flex-start;gap:14px;min-width:0}
+.list img{width:80px;height:73px;border-radius:16px;background:#e7c9ae}
+.lTitle{display:block;font:21px/1.15 var(--serif);letter-spacing:-.62px}
+.sub{font-size:14px;color:var(--sub);margin-top:6px;gap:6px}
+.foot,.tabbar{position:fixed;bottom:0;z-index:4;left:50%;transform:translateX(-50%);width:min(100%,460px);border-top:1px solid var(--line);background:#fffaf6f7;backdrop-filter:blur(15px);padding:11px 20px calc(13px + var(--bottom))}
+.tabbar{display:flex;justify-content:space-evenly;gap:0;padding:8px 6px calc(9px + var(--bottom))}
+.tabbar button{flex-direction:column;gap:3px;flex:1;font-size:12px;color:#7a625d;height:55px;line-height:1.2}
+.tabbar button span{display:grid;place-items:center;border-radius:24px;width:55px;height:31px}
+.tabbar button[aria-current=page]{color:#652c21;font-weight:600}
+.tabbar button[aria-current=page] span{background:#f8dfcf}
+.hero{height:clamp(190px,29vh,286px);overflow:hidden;background:#e6c6b1;margin:0 calc(-1 * var(--g));position:relative;border-radius:0 0 31px 31px}
+.hero .head{position:absolute;inset:0 var(--g) auto}
+.title{font-size:33px;margin-block:7px}
+.cost{font:25px var(--serif);letter-spacing:-.7px}
+.detail{margin-block:21px 16px}
+.detail .tag{font-size:11px;letter-spacing:1px}
+.detail p{font-size:15px;line-height:1.46}
+.section{margin-top:19px}
+.section h2{font-size:22px}
+.section .date{font-size:14px;color:var(--red)}
+.days{margin-top:10px}
+.day{flex-direction:column;gap:4px;padding:11px 2px;width:calc((100% - 35px)/6);min-width:48px;flex-shrink:0;border-radius:16px;border:1px solid var(--line);font-size:13px;line-height:1.2;background:#fffdf9}
+.day b{font:22px/1.1 var(--serif)}
+.slots{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-top:12px}
+.slot{font-size:15px;min-height:41px;padding:10px 0;background:#fffdf9}
+.primary,.secondary{width:100%;border-radius:18px;min-height:54px;font-size:16px;font-weight:600;padding:11px 15px}
+.secondary{border:1px solid #d6bbaa;min-height:46px}
+.primary:not(:disabled):hover{background:#6f332b}
+.note{font-size:13px;margin:14px 0;color:var(--sub);line-height:1.5}
+.tabs{background:#f1e4da;gap:2px;padding:4px;border-radius:28px;margin:18px 0}
+.tabs button{flex:1;border-radius:22px;height:39px;font-size:14px}
+.tabs button[aria-pressed=true]{background:#fffdfa;box-shadow:0 1px 5px #482a2318;font-weight:600}
+.ticket{overflow:hidden;border:1px solid var(--line);background:#fffdf9;border-radius:25px;margin-bottom:18px}
+.photo{height:clamp(158px,25vh,220px);border-radius:0;color:white}
+.photo:after{background:linear-gradient(180deg,#27150a08 32%,#2a1209d9)}
+.photo h2{position:absolute;left:19px;bottom:18px;z-index:1;font-size:30px}
+.when{position:absolute;left:15px;top:14px;border-radius:16px;background:#fff9f1f0;text-align:center;padding:9px 13px;color:var(--ink);line-height:1;z-index:1;font-size:11px;font-weight:600;letter-spacing:.8px}
+.when b{display:block;font:28px/1 var(--serif);margin-bottom:3px}
+.info{padding:17px 18px 18px}
+.arow{gap:12px;font-size:15px;line-height:1.35;margin-bottom:13px}
+.arow svg{color:#a55b44;width:20px}
+.actions{display:flex;gap:8px;border-top:1px dashed #d9c3b5;padding-top:16px;margin-top:17px}
+.actions button{font-size:14px;min-height:45px;padding:8px;border-radius:14px}
+.actions .secondary{width:43%}
+.empty{padding:32px 16px 27px;background:#f8eadd;text-align:center;border-radius:23px;margin-top:24px}
+.empty .bookIcon,.success{margin:0 auto 15px;width:57px;height:57px}
+.empty p{margin:9px 0 22px}
+.pagetitle{margin:7px 0 18px;font-size:36px}
+.center{text-align:center}
+.center h1{font-size:33px}
+.center p{font-size:15px;margin:10px 0 19px}
+.success{display:grid;place-items:center;border-radius:50%;background:#f7d8c2;color:#843524}
+.success svg{width:27px;height:27px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + var(--bottom));z-index:8;width:max-content;max-width:90%;font-size:14px;line-height:1.3;padding:11px 17px;border-radius:22px;background:#633629;color:white;box-shadow:0 5px 15px #27150a1a}
+#toast:empty{display:none}
+@media(max-width:365px){.brand{font-size:26px}.head{height:64px}.chips button{font-size:13px;padding:7px 12px}.list img{width:65px;height:66px}.list .row>button:first-child{gap:10px}.lTitle{font-size:19px}.sub{font-size:13px}.fTitle{font-size:25px}.banner .feature{padding:16px}.info{padding:15px}.title{font-size:29px}.page{padding-bottom:calc(95px + var(--bottom))}.day{min-width:43px}.cost{font-size:22px}.arow{font-size:14px}.section h2{font-size:21px}}
+@media(max-height:730px){.hero{height:180px}.detail{margin-block:16px 14px}.section{margin-top:14px}.banner{height:181px}.head{height:61px}.welcome{margin:3px 0 15px}.dots{margin-bottom:4px}.day{padding:8px 0}.slot{min-height:38px}.detail p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style></head>
+<body>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>
+const icons={
+ sun:'<path d="M1 18h22M4 21h16M5 15a7 7 0 0 1 14 0M12 2v3M5.5 4l1.6 2.6M18.5 4l-1.6 2.6M1.5 9l2.4 1.2M22.5 9l-2.4 1.2"/>',
+ menu:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g>',
+ heart:'<path d="M12 21 3.8 13C-2 6.7 6.4-.8 12 6.2 17.6-.8 26 6.7 20.2 13Z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ back:'<path d="m15 5-7 7 7 7"/>',
+ flower:'<path d="M12 20C3 20 2 12 2 9c6 0 10 5 10 11Zm0 0c9 0 10-8 10-11-6 0-10 5-10 11ZM7.5 10C8 6 12 3 12 3s4 3 4.5 7"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ sparkle:'<path d="M10 3c0 6 3 10 9 10-6 0-9 3-9 9 0-6-3-9-9-9 6 0 9-4 9-10ZM19 2v6m-3-3h6"/>',
+ leaf:'<path d="M20 3C10 6 3 5 4 14c1 9 19 9 16-11ZM3 21l12-11"/>'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>';
+const items=[
+ {name:'The Glow Facial',img:'facial',type:'Face',price:68,min:50,desc:'A gentle cleanse, a cool mask and a slow facial massage. A quiet pause for your skin.'},
+ {name:'Reformer Flow',img:'pilates',type:'Movement',price:32,min:45,desc:'A small-group Pilates session with guided stretches and slow, controlled movement.'},
+ {name:'Slow Release',img:'massage',type:'Body',price:85,min:60,desc:'A full hour of warm oils and unhurried massage. Choose gentle or firm pressure on arrival.'}
+];
+const params=new URLSearchParams(location.search),shot=params.get('shot'),temporary=params.has('shot')||params.has('embed');
+const key='daybreak:visits:v1',clock=()=>shot?new Date(2027,4,10,8,0):new Date();
+function day(n){const d=clock();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return +d}
+const date=(d,opts)=>new Date(d).toLocaleDateString('en-GB',opts),month=d=>date(d,{month:'short'}),weekday=d=>date(d,{weekday:'short'}),num=d=>new Date(d).getDate();
+const time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const startOf=v=>+new Date(new Date(v.d).setHours(Math.floor(v.t/60),v.t%60,0,0)),endOf=v=>startOf(v)+items[v.i].min*60000;
+const dates=Array.from({length:14},(_,i)=>i+1),slots=[540,630,720,840,960,1050];
+const valid=v=>v&&Number.isInteger(v.i)&&!!items[v.i]&&Number.isFinite(v.d)&&Number.isFinite(new Date(v.d).getTime())&&slots.includes(v.t)&&typeof v.id==='string'&&/^[a-z0-9]+$/i.test(v.id);
+let fav=[1],visits=[],storageOK=true;
+if(!temporary){try{const data=JSON.parse(localStorage.getItem(key));if(data&&Array.isArray(data.visits)&&Array.isArray(data.fav)){visits=data.visits.filter(valid);fav=data.fav.filter(i=>Number.isInteger(i)&&items[i])}}catch{storageOK=false}}
+if(shot)visits=[{id:'sample1',i:2,d:day(4),t:630},{id:'sample2',i:1,d:day(-3),t:960}];
+let screen=shot==='2'?'detail':shot==='3'?'visits':'home',source='home',active=shot==='2'?1:0,filter='All',featured=0,historyTab=false,selected=day(2),slot=shot==='2'?840:null,edit=null,current=null,toastTimer;
+const app=document.getElementById('app');
+function say(msg){const el=document.getElementById('toast');clearTimeout(toastTimer);el.textContent=msg;toastTimer=setTimeout(()=>el.textContent='',2100)}
+function store(){if(!temporary){try{localStorage.setItem(key,JSON.stringify({fav,visits}));storageOK=true}catch{storageOK=false}}if(!storageOK)say('Storage unavailable. Changes last for this visit.')}
+const action=(a,body,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-do="'+a+'" '+attrs+'>'+body+'</button>';
+const option=(a,label,on,cls='')=>action(a,label,cls,'aria-pressed="'+on+'"');
+const menu=glass=>'<button type="button" data-app-menu class="circle '+(glass?'glass':'')+'" aria-label="App options">'+icon('menu')+'</button>';
+const back=(glass=false)=>action('back',icon('back'),'circle '+(glass?'glass':''),'aria-label="Back"');
+const brand='<div class="brand"><svg aria-hidden="true" style="stroke-width:1.25" viewBox="0 0 24 24">'+icons.sun+'</svg>Daybreak</div>';
+const header=(title='')=>'<header class="head">'+(title?back()+'<b>'+title+'</b>':brand)+menu(false)+'</header>';
+const heart=(i,glass=false)=>action('fav:'+i,icon('heart'),'heart '+(glass?'glass':''),'aria-label="Save '+items[i].name+'" aria-pressed="'+fav.includes(i)+'"');
+const img=i=>'<img alt="" src="./'+items[i].img+'.webp" draggable="false">';
+const meta=i=>items[i].min+' min &nbsp;·&nbsp; €'+items[i].price;
+const tabs=()=>'<nav class="tabbar" aria-label="Main">'+[['home','flower','Discover'],['visits','calendar','My visits'],['saved','heart','Saved']].map(([s,k,t])=>action(s,'<span>'+icon(k)+'</span>'+t,'',screen===s?'aria-current="page"':'')).join('')+'</nav>';
+const foot=(a,t,off=false)=>'<div class="foot">'+action(a,t,'primary',off?'disabled':'')+'</div>';
+const note=()=>'<p class="note">'+(temporary?'Preview only. No real bookings or payments.':storageOK?'Demo only. Visits stay on this device. No real bookings or payments.':'Storage unavailable. Changes last for this visit only. No real bookings or payments.')+'</p>';
+function rows(ids){return '<div class="list">'+ids.map(i=>'<div class="row">'+action('open:'+i,img(i)+'<span><span class="lTitle">'+items[i].name+'</span><span class="sub">'+meta(i)+'</span></span>')+heart(i)+'</div>').join('')+'</div>'}
+function home(){
+ const i=featured;
+ return header()+'<h1 class="welcome">A little time <i>for you.</i></h1><div class="banner">'+img(i)+action('open:'+i,'<span class="cap">'+icon('sparkle')+'Studio pick</span><span><span class="fTitle">'+items[i].name+'</span><span class="small">'+meta(i)+'</span></span><span class="bookIcon">'+icon('calendar')+'</span>','feature')+heart(i,true)+'</div><div class="dots">'+items.map((s,j)=>action('feature:'+j,'','','aria-pressed="'+(i===j)+'" aria-label="Feature '+s.name+'"')).join('')+'</div><h2>Explore the studio</h2><div class="rail chips">'+['All','Face','Body','Movement'].map(f=>option('filter:'+f,f,f===filter)).join('')+'</div>'+rows([(i+1)%3,(i+2)%3,i].filter(j=>filter==='All'||items[j].type===filter))+note()+tabs()
+}
+function canBook(d,t,i=active,ignore=edit){
+ const test={d,t,i};return startOf(test)>+clock()&&!visits.some(v=>v.id!==ignore&&startOf(test)<endOf(v)&&startOf(v)<endOf(test))
+}
+function detail(){
+ const s=items[active],enabled=slot!==null&&canBook(selected,slot);
+ return '<div class="hero">'+img(active)+'<div class="head">'+back(true)+'<div class="flex">'+heart(active,true)+menu(true)+'</div></div></div><div class="detail"><div class="tag">'+(edit?'Reschedule · ':'')+s.type+' &nbsp; / &nbsp; '+s.min+' minutes</div><div class="between"><h1 class="title">'+s.name+'</h1><span class="cost">€'+s.price+'</span></div><p>'+s.desc+'</p></div><section class="section"><div class="between"><h2>Choose a day</h2><span class="date">'+date(selected,{month:'long',year:'numeric'})+'</span></div><div class="rail days">'+dates.map(n=>{const d=day(n);return action('day:'+n,weekday(d)+'<b>'+num(d)+'</b>','day','aria-label="'+date(d,{weekday:'long',day:'numeric',month:'long'})+'" aria-pressed="'+(selected===d)+'"')}).join('')+'</div></section><section class="section"><h2>Available times</h2><div class="slots">'+slots.map(t=>action('time:'+t,time(t),'slot','aria-pressed="'+(slot===t)+'" '+(canBook(selected,t)?'':'disabled'))).join('')+'</div></section>'+note()+foot('review',enabled?(edit?'Review change':'Review booking')+' · '+time(slot):'Choose a time',!enabled)
+}
+function ticket(v,actions=false){
+ const s=items[v.i];
+ return '<article class="ticket"><div class="photo">'+img(v.i)+'<div class="when"><b>'+num(v.d)+'</b>'+month(v.d).toUpperCase()+'</div><h2>'+s.name+'</h2>'+heart(v.i,true)+'</div><div class="info"><div class="arow">'+icon('calendar')+date(v.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div><div class="arow">'+icon('clock')+time(v.t)+' – '+time(v.t+s.min)+' &nbsp;·&nbsp; '+s.min+' min</div><div class="arow">'+icon('leaf')+'Daybreak Studio &nbsp;·&nbsp; €'+s.price+'</div>'+(actions?'<div class="actions">'+(historyTab?action('open:'+v.i,'Book again','primary'):action('change:'+v.id,'Reschedule','primary')+action('cancel:'+v.id,'Cancel','secondary'))+'</div>':'')+'</div></article>'
+}
+const empty=(k,title,desc)=>'<div class="empty"><div class="bookIcon">'+icon(k)+'</div><h2>'+title+'</h2><p>'+desc+'</p>'+action('home','Explore treatments','primary')+'</div>';
+function myVisits(){
+ const filtered=visits.filter(v=>(endOf(v)<=+clock())===historyTab).sort((a,b)=>(startOf(a)-startOf(b))*(historyTab?-1:1));
+ return header()+'<h1 class="pagetitle">My <i>visits</i></h1><div class="tabs">'+option('upcoming','Upcoming',!historyTab)+option('past','Past',historyTab)+'</div>'+(filtered.length?filtered.map(v=>ticket(v,true)).join(''):empty('calendar',historyTab?'No past visits':'Your diary is open',historyTab?'Completed visits will appear here.':'Find a little time for yourself.'))+note()+tabs()
+}
+function content(){
+ if(screen==='home')return home();
+ if(screen==='saved')return header()+'<h1 class="pagetitle">Saved <i>for later</i></h1>'+(fav.length?rows(fav):empty('heart','Keep your favourites','Tap a heart to save a treatment.'))+note()+tabs();
+ if(screen==='visits')return myVisits();
+ if(screen==='detail')return detail();
+ if(screen==='review')return header(edit?'Review change':'Review booking')+'<h1 class="pagetitle">One last <i>look.</i></h1>'+ticket({i:active,d:selected,t:slot})+'<p>This adds a visit to your demo diary. No payment is taken and no studio is contacted.</p>'+foot('confirm',edit?'Save new time':'Confirm demo booking');
+ if(screen==='cancel')return header('Manage visit')+'<h1 class="pagetitle">Cancel this visit?</h1>'+ticket(current)+action('visits','Keep my visit','secondary')+foot('remove','Cancel demo visit');
+ return header('My visits')+'<div class="center"><div class="success">'+icon('check')+'</div><h1>Time set <i>aside.</i></h1><p>Your demo visit is in your diary.</p></div>'+ticket(current)+note()+foot('visits','View my visits')
+}
+function render(stay=false){
+ const y=window.scrollY,rail=app.querySelector('.days'),x=rail?rail.scrollLeft:0;
+ app.innerHTML='<div class="page">'+content()+'</div>';
+ const r=app.querySelector('.days');
+ if(r){const b=r.querySelector('[aria-pressed=true]');r.scrollLeft=stay?x:(b?Math.max(0,b.offsetLeft-r.clientWidth/2):0)}
+ window.scrollTo(0,stay?y:0)
+}
+function go(s){screen=s;render()}
+function handle(input){
+ const [a,k]=input.split(':'),n=Number(k);
+ if(a==='fav'){
+  const add=!fav.includes(n);fav=add?[...fav,n]:fav.filter(i=>i!==n);render(true);say(add?'Saved for later':'Removed from saved');store();return
+ }
+ if(a==='feature'){featured=n;return render(true)}
+ if(a==='filter'){filter=k;return render(true)}
+ if(a==='home'||a==='visits'||a==='saved'){edit=null;historyTab=false;return go(a)}
+ if(a==='past'||a==='upcoming'){historyTab=a==='past';return render()}
+ if(a==='back'){if(screen==='review')return go('detail');if(screen==='detail')return go(source);historyTab=false;return go('visits')}
+ if(a==='open'){active=n;source=screen;selected=day(1);slot=null;edit=null;return go('detail')}
+ if(a==='day'){selected=day(n);slot=null;return render(true)}
+ if(a==='time'){if(canBook(selected,n))slot=n;return render(true)}
+ if(a==='review'&&slot!==null&&canBook(selected,slot,active,edit))return go('review');
+ if(a==='confirm'&&screen==='review'){
+  if(!canBook(selected,slot)){slot=null;go('detail');return say('Choose an available time.')}
+  current={i:active,d:selected,t:slot,id:edit||Date.now().toString(36)};
+  visits=visits.filter(v=>v.id!==current.id);visits.push(current);edit=null;historyTab=false;store();return go('done')
+ }
+ if(a==='change'||a==='cancel'){
+  current=visits.find(v=>v.id===k);if(!current)return;
+  if(a==='cancel')return go('cancel');
+  active=current.i;source='visits';selected=current.d>=day(1)&&current.d<=day(14)?current.d:day(1);slot=null;edit=k;return go('detail')
+ }
+ if(a==='remove'&&screen==='cancel'){visits=visits.filter(v=>v.id!==current.id);go('visits');say('Visit cancelled');store()}
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b&&!b.disabled)handle(b.dataset.do)});
+let touchX,touchY;
+app.addEventListener('touchstart',e=>{if(e.target.closest('.banner')){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}else touchX=null},{passive:true});
+app.addEventListener('touchend',e=>{if(touchX==null)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)handle('feature:'+((featured+(dx<0?1:2))%3));touchX=null},{passive:true});
+render();
+</script>
+</body></html>

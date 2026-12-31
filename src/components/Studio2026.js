@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
-import { RoleDirectory } from './ServiceStudio';
+import { ArrowUpRight, ArrowRight, Smartphone, Workflow, PenTool, TrendingUp, FileText, Video } from 'lucide-react';
+import { MobileBanner, MobileDesk, TemplateEditor } from './MobileShowcase';
 import ProductWaitlist from './ProductWaitlist';
 import { EditorialShowcase } from './EditorialShowcase';
 const apps=[
@@ -28,7 +28,7 @@ const ventures=[
 ];
 const url=a=>'/apps/'+a.id+'/index.html';
 const previewUrl=a=>url(a)+'?preview=1';
-export function StudioHeroLinks(){return <div className="studioHeroLinks"><a className="btn" href="#services">Build with me <ArrowUpRight/></a><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a><a className="textBtn" href="#studio">Try my demos</a><a className="textBtn" href="#writing">Read my writing</a></div>}
+export function StudioHeroLinks(){return <div className="studioHeroLinks"><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a><a className="btn" href="#studio">Try my work</a></div>}
 function AppPreview({app,feature=false}) {
  const ref=React.useRef(null);
  const [width,setWidth]=React.useState(0),[visible,setVisible]=React.useState(false),[loaded,setLoaded]=React.useState(false);
@@ -74,12 +74,16 @@ const appStories = {
  pocket:'Add an expense and follow its effect on your balance.',
  'form-field':'Choose a product, edit the shopping bag and try a checkout.'
 };
-const catalogue=[...newWork,...apps.map(a=>({...a,href:url(a),desc:appStories[a.id],detail:a.desc+' '+a.stack,group:a.type.startsWith('Mobile')?'Mobile apps':'Web apps',type:a.industry,action:'Open app'}))];
-const groups=['All work','Websites','Workflows','Payments','AI & product','Web apps','Mobile apps','Video'];
+const examples=[
+ {id:'sales',name:'Sales follow-up',group:'Sales & support',type:'Sales · Client development',desc:'Change the answers on a discovery call and see how I qualify the lead and write the follow-up.',detail:'A fictional sales conversation turns into a recommendation and an editable email. No message is sent.',action:'Try a call'},
+ {id:'support',name:'Support playbook',group:'Sales & support',type:'Support · Technical writing',desc:'See the same sign-in problem through the eyes of a customer, a support agent and an engineer.',detail:'Choose the invite problem, check membership and compare the help article with an internal runbook and customer reply.',action:'Open guide'}
+].map(p=>({...p,href:'/mobile/'+p.id+'/index.html',image:'/mobile/'+p.id+'/cover.webp'}));
+const catalogue=[newWork[0],newWork[1],...examples,...newWork.slice(2),...apps.filter(a=>a.type!=='Mobile experience').map(a=>({...a,href:url(a),desc:appStories[a.id],detail:a.desc+' '+a.stack,group:a.type.startsWith('Mobile')?'Mobile apps':'Web apps',type:a.industry,action:'Open app'}))];
+const groups=['All work','Websites','Workflows','Sales & support','Payments','AI & product','Web apps','Video'];
 function WorkTile({item:p}) {
  return <article className="jdProject">
   <a className="jdLaunch" href={p.href} aria-label={p.action+' · '+p.name}>
-    {p.cover?<img className="jdCover" alt="" width="1000" height="601" loading="lazy" src={'/demos/media/'+p.cover+'-cover.webp'}/>:<AppPreview app={p}/>}
+    {(p.cover||p.image)?<img className="jdCover" alt="" width="1000" height="601" loading="lazy" src={p.image||'/demos/media/'+p.cover+'-cover.webp'}/>:<AppPreview app={p}/>}
     <div className="jdTitle"><div><span className="jdType">{p.type}</span><h3>{p.name}</h3></div><span className="jdGo">{p.action}</span></div>
   </a>
   <p>{p.desc}</p>
@@ -89,18 +93,30 @@ function WorkTile({item:p}) {
   </div>
  </article>
 }
-function WorkShelf(){return <div className="jdShelf">
-  <div className="sectionHeading"><div><span className="kicker">03 / SELECTED WORK</span><h2>Work you can try.</h2></div><a className="textBtn" href="#studio">See all {catalogue.length} projects</a></div>
-  <div className="jdTrio">{[0,1,4].map(i=>{const p=catalogue[i];return <a key={p.id} href={p.href}><img width="1000" height="601" loading="lazy" src={'/demos/media/'+p.cover+'-cover.webp'} alt=""/><span className="jdType">{p.type}</span><strong>{p.name}</strong><span>{p.desc}</span></a>})}</div>
-</div>}
+function WorkShelf(){
+ const routes=[
+  [Smartphone,'Launch a product','Websites, dashboards, e-commerce and mobile apps.','Explore web & mobile','#offer0'],
+  [Workflow,'Cut the manual work','API integrations, workflow automation and payment troubleshooting.','Run a workflow','/demos/index.html#relay'],
+  [TrendingUp,'Follow up with leads','Sales discovery, qualification, account management and retention.','Try a discovery call','/mobile/sales/index.html'],
+  [FileText,'Help customers get unstuck','Technical support, help centres, onboarding and UX writing.','Read a support playbook','/mobile/support/index.html'],
+  [PenTool,'Design the experience','Mobile UI/UX, clickable prototypes, website templates and app screenshots.','Customise a template','#studio-design'],
+  [Video,'Show how it works','Product videos, AI filmmaking, editing and team workshops.','Watch a 24-second demo','/demos/index.html#video']
+ ];
+ return <div className="jdShelf">
+  <div className="sectionHeading"><div><span className="kicker">SERVICES &amp; SAMPLES</span><h2>Where can I help?</h2></div><a className="textBtn" href="#services">View all services</a></div>
+  <div className="jmNeed">{routes.map(([Icon,title,desc,action,link])=><a href={link} key={link}><Icon size={25} aria-hidden="true"/><strong>{title}</strong><span>{desc}</span><span>{action}</span></a>)}</div>
+  <MobileBanner small/>
+  <div className="jmHomeLinks"><a href="#studio">See all {catalogue.length+3} projects</a><a href="#work">My experience</a></div>
+ </div>;
+}
 function WorkIndex(){
  const [filter,setFilter]=React.useState('All work');
  const visible=catalogue.filter(p=>filter==='All work'||p.group===filter||(filter==='Workflows'&&['inbox','trace'].includes(p.id))||(filter==='Payments'&&p.id==='orders'));
  return <div className="jdIndex">
-   <div className="jdMast"><div><span className="kicker">SELECTED WORK</span><h2>Work you can try.</h2></div><div className="jdMastSide"><p>Build a custom order, route a support ticket or trace a payment that went wrong. These demos use sample data.</p><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div></div>
-   <div className="jdChoices" role="group" aria-label="Filter projects">{groups.map(f=><button type="button" key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f}>{f}</button>)}</div>
-   <div className="jdTiles" aria-live="polite">{visible.map(p=><WorkTile item={p} key={p.id}/>)}</div>
-   <div className="jdCommission"><div><h3>What would you like to build?</h3><p>Tell me what your customers need to do and where they get stuck.</p></div><a className="btn" href="#contact">Discuss a project</a></div>
+   <div className="jdMast"><div><span className="kicker">SELECTED WORK</span><h2>Work you can try.</h2></div><div className="jdMastSide"><p>Choose a project and try it with sample data. No sign-up needed.</p><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div></div>
+   <div className="jdChoices" role="group" aria-label="Filter projects"><a className="jmBrowse" href="#studio-mobile">Mobile apps</a><a className="jmBrowse" href="#studio-design">Templates &amp; design</a>{groups.map(f=><button type="button" key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f}>{f}</button>)}</div>
+   {filter==='All work'&&<MobileBanner/>}<div className="jdTiles" aria-live="polite">{visible.map(p=><WorkTile item={p} key={p.id}/>)}</div>
+   <div className="jdCommission"><div><h3>What would you like to build?</h3><p>A short brief or a screenshot is enough to start.</p></div><a className="btn" href="#contact">Discuss a project</a></div>
  </div>;
 }
 function ProductCover({v, detail=false}){
@@ -119,8 +135,8 @@ function ProductCover({v, detail=false}){
  </div>
 }
 function ProductTile({v}){return <div className={'productTile productPhase-'+v.phase}><a className="productCoverLink" href={'#products-'+v.id} aria-label={'Explore '+v.name}><ProductCover v={v}/><div className="productMeta"><span className={'productStatus status-'+v.phase}><span aria-hidden="true"/>{v.status}</span><h3>{v.name}</h3><p>{v.line}</p></div></a><div className="productTileActions">{v.website?<a className="productVisit" href={v.website} target="_blank" rel="noopener noreferrer">Play now <ArrowUpRight/></a>:<a className="productVisit" href={'#products-'+v.id}>Join waitlist <ArrowUpRight/></a>}<a className="productDetailLink" href={'#products-'+v.id}>Explore product <ArrowRight/></a></div></div>}
-export function StudioHome(){return <div className="studioHome"><div className="sectionHeading"><div><span className="kicker">01 / WHAT I DO</span><h2>Build. Improve. Automate.</h2></div><a className="textBtn" href="#services">All services <ArrowUpRight/></a></div><RoleDirectory/><div className="sectionHeading"><div><span className="kicker">02 / ZEMIO LABS</span><h2>What I’m building.</h2></div><a className="textBtn" href="#products">All products &amp; waitlists <ArrowUpRight/></a></div><div className="productGrid homeProducts">{ventures.filter(v=>v.phase!=='pipeline').map(v=><ProductTile v={v} key={v.id}/>)}</div><WorkShelf/><div className="sectionHeading"><div><span className="kicker">04 / WRITING</span><h2>The Uncomfortable Question</h2></div><a className="textBtn" href="#writing">All writing</a></div><EditorialShowcase compact/><div className="homeConversion" data-motion><div><span className="kicker">LET’S BUILD SOMETHING</span><h2>What can I solve for you?</h2><p>Software, automation, technical support or a new product.</p></div><div><a className="btn" href="#contact">Discuss a project <ArrowUpRight/></a><a className="outlineBtn" href="#offer1">Automate a workflow <ArrowRight/></a></div></div></div>}
-export function StudioPage(){const selected=window.location.hash.replace('#studio-',''),active=apps.find(a=>a.id===selected||a.legacy===selected);if(!active)return <WorkIndex/>;return <div className="studioPage"><span className="kicker">INDEPENDENT APPLICATIONS</span><a className="textBtn" href="#studio">← All applications</a><h2>{active.name}</h2><p>{active.desc}</p><div className="caseGrid"><AppPreview app={active}/><div><span className="kicker">{active.industry}</span><h3>{active.type}</h3><p>{active.stack}</p><p>Interactive concept using sample data.</p><a className="btn" href={url(active)} target="_blank" rel="noopener noreferrer">Launch application <ArrowUpRight/></a><a className="textBtn" href="#contact">Discuss a similar build <ArrowUpRight/></a></div></div></div>}
+export function StudioHome(){return <div className="studioHome"><WorkShelf/><div className="sectionHeading"><div><span className="kicker">ZEMIO LABS</span><h2>What I’m building.</h2></div><a className="textBtn" href="#products">All products &amp; waitlists <ArrowUpRight/></a></div><div className="productGrid homeProducts">{ventures.filter(v=>v.phase!=='pipeline').map(v=><ProductTile v={v} key={v.id}/>)}</div><div className="sectionHeading"><div><span className="kicker">ESSAYS &amp; COMMENTARY</span><h2>The Uncomfortable Question</h2></div><a className="textBtn" href="#writing">All writing</a></div><EditorialShowcase compact/><div className="homeConversion" data-motion><div><span className="kicker">LET’S BUILD SOMETHING</span><h2>What can I solve for you?</h2><p>Send a project brief or bring a problem to a 30-minute call.</p></div><div><a className="btn" href="#contact">Discuss a project <ArrowUpRight/></a><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div></div></div>}
+export function StudioPage(){const selected=window.location.hash.replace('#studio-',''),active=apps.find(a=>a.id===selected||a.legacy===selected);if(selected==='design')return <TemplateEditor/>;if(selected==='mobile'||active?.type==='Mobile experience')return <MobileDesk initial={active?.id}/>;if(!active)return <WorkIndex/>;return <div className="studioPage"><span className="kicker">INDEPENDENT APPLICATIONS</span><a className="textBtn" href="#studio">← All applications</a><h2>{active.name}</h2><p>{active.desc}</p><div className="caseGrid"><AppPreview app={active}/><div><span className="kicker">{active.industry}</span><h3>{active.type}</h3><p>{active.stack}</p><p>Interactive concept using sample data.</p><a className="btn" href={url(active)} target="_blank" rel="noopener noreferrer">Launch application <ArrowUpRight/></a><a className="textBtn" href="#contact">Discuss a similar build <ArrowUpRight/></a></div></div></div>}
 export function ProductsPage(){
  const active=ventures.find(v=>window.location.hash==='#products-'+v.id);
  return <div className="studioPage"><span className="kicker">ZEMIO LABS / ORIGINAL PRODUCTS</span>{active?<><a className="textBtn" href="#products">← All products</a><div className="ventureDetail"><div><span className={'productStatus status-'+active.phase}><span aria-hidden="true"/>{active.status}</span><h2>{active.name}</h2><h3>{active.line}</h3><p>{active.description}</p>{active.website&&<a className="btn productLiveButton" href={active.website} target="_blank" rel="noopener noreferrer">Play The Riddle Playground <ArrowUpRight/></a>}{active.live&&<div className="ventureLinks">{active.live.map(([name,href])=><a href={href} key={href} target="_blank" rel="noopener noreferrer">{name} <ArrowUpRight/></a>)}</div>}<div className="ventureWait"><ProductWaitlist product={active.name} updatesOnly={Boolean(active.website)}/></div></div><div className="productDetailVisual"><ProductCover v={active} detail/><p className="productArtNote">{active.website?'Original product artwork':'Illustrated product concept'}</p></div></div></>:<><h2>Products from Zemio Labs.</h2><p className="pageLead">Explore what is live, what we are building next, and what is in the pipeline.</p><div className="productGroupHeading"><h3>Now &amp; next.</h3><span>01 / CURRENT PRIORITIES</span></div><div className="productGrid priorityProducts">{ventures.filter(v=>v.phase!=='pipeline').map(v=><ProductTile v={v} key={v.id}/>)}</div><div className="productGroupHeading"><h3>Coming next.</h3><span>02 / PRODUCT PIPELINE</span></div><div className="productGrid pipelineProducts">{ventures.filter(v=>v.phase==='pipeline').map(v=><ProductTile v={v} key={v.id}/>)}</div><div className="archive"><span className="kicker">PREVIOUS RELEASE</span><h3>Ohh</h3><p>Previously shipped on iOS and Android by Zemio Labs. Now discontinued.</p><a href="#work">Explore my experience <ArrowUpRight/></a></div></>}</div>

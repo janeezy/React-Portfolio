@@ -1,0 +1,124 @@
+.portfolioFinal .jmBanner,.portfolioFinal .jmStudio,.portfolioFinal .jmNeed{--ink:#1f2027;--primary:#a83526;--muted:#585754;--line:#dedbd2;color:var(--ink);font:400 16px/1.5 var(--jd-font);min-width:0}
+.portfolioFinal .jmBanner{background:#e2e8fc;display:grid;grid-template-columns:45% 55%;align-items:center;overflow:hidden;border-radius:22px;margin:6px 0 33px;isolation:isolate}
+.portfolioFinal .jmMessage{padding:clamp(22px,3.8vw,60px) 0 clamp(22px,3.8vw,60px) clamp(22px,3.8vw,60px);position:relative;z-index:2}
+.portfolioFinal .jmMessage .jdType{color:#344380;font-size:13px}
+.portfolioFinal .jmMessage h3,.portfolioFinal .jmInfo h2,.portfolioFinal .jmHeading h2{color:#181d34;font:750 clamp(32px,3.8vw,60px)/1.02 var(--display-font,var(--jd-font));letter-spacing:-.055em;max-width:16ch;margin:12px 0 16px}
+.portfolioFinal .jmMessage p,.portfolioFinal .jmInfo p,.portfolioFinal .jmHeading p{font-size:clamp(16px,1.3vw,20px);line-height:1.55;letter-spacing:-.015em;color:#383e50;margin:0 0 22px;max-width:48ch}
+.portfolioFinal .jmActions,.portfolioFinal .jmTop,.portfolioFinal .jmEnd{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.portfolioFinal .jmActions a,.portfolioFinal .jmTop a{color:#28324a;font-size:15px;text-decoration:underline;text-underline-offset:4px;line-height:1.4;font-weight:650}
+.portfolioFinal a.jmPrimary,.portfolioFinal button.jmPrimary{display:inline-flex;align-items:center;gap:9px;justify-content:center;cursor:pointer;background:#191e31;color:white;border:0;text-decoration:none;font:680 15px/1.3 var(--jd-font);min-height:48px;padding:13px 20px;border-radius:10px;transition:background .22s}
+.portfolioFinal .jmActions a:hover,.portfolioFinal .jmTop a:hover{color:var(--primary)}
+.portfolioFinal a.jmPrimary:hover,.portfolioFinal button.jmPrimary:hover{background:#993222;color:white}
+.portfolioFinal button.jmPrimary:disabled{opacity:.5}
+.portfolioFinal .jmFan{position:relative;align-self:stretch;min-height:clamp(325px,28vw,410px);overflow:hidden}
+.portfolioFinal .jmFan a{display:block;position:absolute;top:24%;width:30%;border:5px solid #222329;border-radius:17% / 8.5%;box-shadow:0 15px 34px #1622493a;overflow:hidden;left:8%;transform:rotate(-11deg);transition:translate .24s;background:#fff}
+.portfolioFinal .jmFan a:nth-child(2){left:34%;z-index:2;top:10%;width:32%;transform:rotate(-1.5deg)}
+.portfolioFinal .jmFan a:last-child{left:62%;top:21%;transform:rotate(11deg)}
+.portfolioFinal .jmFan a:hover,.portfolioFinal .jmFan a:focus-visible{translate:0 -12px}
+.portfolioFinal .jmFan img{display:block;width:100%;height:auto}
+.portfolioFinal .jmStudio{margin:0 auto}
+.portfolioFinal .jmTop{justify-content:space-between;color:#62584f;font-size:15px;margin-bottom:20px}
+.portfolioFinal .jmTop span{padding:0 8px;color:#90897f}
+.portfolioFinal .jmSelect{border-bottom:1px solid var(--line);display:flex;gap:clamp(15px,3vw,50px);margin:0 0 22px}
+.portfolioFinal .jmSelect button{display:inline-flex;align-items:center;gap:11px;background:none;border:none;padding:8px 0 14px;color:#675e5a;border-bottom:3px solid transparent;letter-spacing:-.018em;font-size:17px}
+.portfolioFinal .jmSelect button[aria-pressed=true]{color:var(--ink);border-color:var(--primary)}
+.portfolioFinal .jmSelect img{border-radius:25%;display:block}
+.portfolioFinal .jmCase,.portfolioFinal .jmEditor{display:grid;grid-template-columns:minmax(0,1fr) minmax(425px,1fr);align-items:center;gap:24px clamp(28px,5vw,100px)}
+.portfolioFinal .jmInfo{align-self:end}
+.portfolioFinal .jmInfo h2{max-width:none}
+.portfolioFinal .jmInfo small,.portfolioFinal .jmFields small{display:block;font:400 14px/1.5 var(--jd-font);margin:14px 0 0;max-width:55ch;color:#5d5c57}
+.portfolioFinal .jmStage{grid-column:2;grid-row:1/3;position:relative;background:var(--wash);overflow:hidden;display:grid;place-items:center;padding:24px;border-radius:24px}
+.portfolioFinal .jmDevice{width:min(100%,390px);background:#19191c;border:7px solid #1b1b20;border-radius:40px;box-shadow:0 18px 34px -9px #0f182938;overflow:hidden;isolation:isolate;box-sizing:border-box}
+.portfolioFinal .jmDevice iframe{display:block;width:100%;height:clamp(610px,72vh,782px);border:0;background:#fff}
+.portfolioFinal .jmGallery{align-self:start;padding:16px 0 0;border-top:1px solid var(--line)}
+.portfolioFinal .jmGallery h3,.portfolioFinal .jmEnd h3{margin:0 0 13px;font-size:23px;letter-spacing:-.04em}
+.portfolioFinal .jmScreens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,24px);max-width:458px}
+.portfolioFinal .jmScreens button{appearance:none;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:transparent;padding:0;cursor:zoom-in;font-size:14px}
+.portfolioFinal .jmScreens img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 5px #1720331f;transition:transform .25s}
+.portfolioFinal .jmScreens button:hover img{transform:translateY(-4px)}
+.portfolioFinal .jmDialog{background:transparent;max-height:100dvh;max-width:100vw;margin:auto;border:0;padding:0;overflow:auto;position:fixed;inset:0}
+.portfolioFinal .jmDialog::backdrop{background:#151519da;backdrop-filter:blur(5px)}
+.portfolioFinal .jmDialog img{width:min(90vw,41vh,405px);height:auto;display:block;margin:auto;border-radius:18px}
+.portfolioFinal .jmDialogHeading,.portfolioFinal .jmDialogFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:white;font-size:15px;min-height:50px}
+.portfolioFinal .jmDialog button{color:white;background:transparent;border:0;min-width:44px;min-height:44px;padding:6px;display:grid;place-items:center}
+.portfolioFinal .jmEnd{background:#eee9dd;border-radius:18px;padding:clamp(20px,3vw,40px);margin-top:42px;justify-content:space-between}
+.portfolioFinal .jmEnd h3{font-size:clamp(22px,2.4vw,36px);margin:0 0 5px}
+.portfolioFinal .jmEnd p{margin:0;max-width:65ch;font-size:16px}
+.portfolioFinal .jmHeading h2{max-width:none;margin-bottom:12px}
+.portfolioFinal .jmHeading p{max-width:74ch}
+.portfolioFinal .jmFields{max-width:520px;display:grid;gap:15px}
+.portfolioFinal .jmFields label,.portfolioFinal .jmFields strong{display:block;margin:0;color:#363433;font:650 15px/1.5 var(--jd-font)}
+.portfolioFinal .jmFields input,.portfolioFinal .jmFields select{appearance:auto;display:block;font:450 16px/1.3 var(--jd-font);color:#23242a;background:white;border:1px solid #c9c4ba;border-radius:10px;margin-top:6px;min-height:48px;padding:11px;width:100%;min-width:0;box-sizing:border-box}
+.portfolioFinal .jmFields input::placeholder{color:#656167}
+.portfolioFinal .jmFields small{margin-top:-6px}
+.portfolioFinal .jmSwatches{display:flex;gap:13px;margin:9px 0}
+.portfolioFinal .jmSwatches button{width:44px;height:44px;border-radius:50%;border:2px solid #f8f6f1;background:linear-gradient(130deg,var(--swatch) 64%,var(--edge) 64%);box-shadow:0 0 0 1px #79736c}
+.portfolioFinal .jmSwatches button[aria-pressed=true]{box-shadow:0 0 0 3px #201e1c}
+.portfolioFinal .jmReset{background:none;border:none;padding:10px}
+.portfolioFinal .jmOutput{background:#e9e6df;min-height:575px;display:grid;place-items:center;padding:20px;overflow:hidden;border-radius:20px}
+.portfolioFinal .jmOutput canvas{display:block;width:auto;max-height:536px;max-width:100%;height:auto;box-shadow:0 8px 23px #1820441f}
+.portfolioFinal .jdChoices .jmBrowse{border:1px solid #d5d0c8;padding:11px 18px;font:650 15px/1.3 var(--jd-font);color:#403b36;border-radius:32px;background:transparent;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.portfolioFinal .jdChoices .jmBrowse:hover{border-color:var(--jd-accent)}
+.portfolioFinal .jmNeed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:14px 0 42px}
+.portfolioFinal .jmNeed a{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 24px 24px 4px;color:#262324;border-bottom:1px solid var(--line);text-decoration:none}
+.portfolioFinal .jmNeed a:hover strong{color:var(--jd-accent)}
+.portfolioFinal .jmNeed svg{color:#a73524;margin-bottom:6px}
+.portfolioFinal .jmNeed strong{font:750 clamp(20px,1.65vw,27px)/1.15 var(--display-font,var(--jd-font));letter-spacing:-.035em}
+.portfolioFinal .jmNeed span{font:430 16px/1.5 var(--jd-font);color:#605850;max-width:36ch}
+.portfolioFinal .jmNeed a span:last-child{font-size:15px;font-weight:700;color:#9e3425;margin-top:auto;padding-top:5px}
+.portfolioFinal .studioHome .jmBanner{margin-block:30px 42px}
+.portfolioFinal .studioHome .jmBanner h3{margin:10px 0 14px}
+.portfolioFinal .homeHero .homeIntro .studioHeroLinks{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 14px}
+.portfolioFinal .studioHeroLinks a.jdFiverr{background:#12513e;color:#fff;border-radius:9px}
+.portfolioFinal .jmHomeLinks{display:flex;gap:12px 28px;flex-wrap:wrap;margin:15px 0 0}
+.portfolioFinal .jmHomeLinks a{font-size:16px;min-height:40px;text-underline-offset:4px;text-decoration:underline}
+@media(max-width:980px){
+ .portfolioFinal .jmNeed{grid-template-columns:1fr 1fr}
+ .portfolioFinal .jmCase,.portfolioFinal .jmEditor{gap:20px;grid-template-columns:minmax(0,1fr) minmax(355px,1fr)}
+ .portfolioFinal .jmStage{padding:13px}
+ .portfolioFinal .jmFan{min-height:285px}
+ .portfolioFinal .jmMessage{padding:25px 0 25px 24px}
+ .portfolioFinal .jmMessage .jmActions{gap:14px}
+ .portfolioFinal .jmSelect button{font-size:15px}
+}
+@media(max-width:780px){
+ .portfolioFinal .jmBanner,.portfolioFinal .jmCase,.portfolioFinal .jmEditor{grid-template-columns:minmax(0,1fr)}
+ .portfolioFinal .jmMessage{padding:24px 20px 0}
+ .portfolioFinal .jmMessage p{margin-bottom:16px}
+ .portfolioFinal .jmStage{grid-row:auto;grid-column:auto}
+ .portfolioFinal .jmFan{min-height:0;height:clamp(186px,55vw,300px);max-width:520px;width:100%;margin:auto}
+ .portfolioFinal .jmFan a{border-width:3px}
+ .portfolioFinal .jmGallery{padding-top:0;border-top:0}
+ .portfolioFinal .jmInfo small{margin-top:10px}
+ .portfolioFinal .jmDevice{width:min(390px,100%);border-radius:28px;border-width:4px}
+ .portfolioFinal .jmDevice iframe{height:clamp(590px,80svh,754px)}
+ .portfolioFinal .jmSelect{gap:6px;justify-content:space-between;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px}
+ .portfolioFinal .jmSelect button{display:flex;flex-direction:column;font-size:14px;padding:6px 0 9px;gap:6px}
+ .portfolioFinal .jmTop{gap:8px 12px;margin-bottom:14px}
+ .portfolioFinal .jmTop,.portfolioFinal .jmTop a{font-size:14px}
+ .portfolioFinal .jmOutput{min-height:0;padding:14px}
+ .portfolioFinal .jmOutput canvas{max-height:410px}
+ .portfolioFinal .jmFields{max-width:none;gap:11px}
+ .portfolioFinal .jmEditor{gap:16px}
+ .portfolioFinal .jdChoices .jmBrowse{font-size:14px;padding:9px 13px}
+ .portfolioFinal .jmEnd{margin-top:30px}
+ .portfolioFinal .jmMessage h3,.portfolioFinal .jmHeading h2{font-size:32px}
+}
+@media(max-width:560px){
+ .portfolioFinal .jmNeed{grid-template-columns:1fr}
+ .portfolioFinal .jmNeed a{display:grid;grid-template-columns:30px 1fr;gap:6px 10px;padding:18px 0}
+ .portfolioFinal .jmNeed svg{grid-row:1/4}
+ .portfolioFinal .jmNeed span{grid-column:2;max-width:none}
+ .portfolioFinal .jmNeed a span:last-child{padding-top:0}
+ .portfolioFinal .jmStage{padding:7px 4px;background:none;display:block}
+ .portfolioFinal .jmDevice{margin:auto;box-shadow:0 3px 14px #0001}
+ .portfolioFinal .jmMessage .jmActions a{font-size:14px}
+ .portfolioFinal .jmBanner .jmMessage h3{font-size:29px}
+ .portfolioFinal .jmSelect button{font-size:13px}
+ .portfolioFinal .jmEnd .jmActions{gap:12px}
+ .portfolioFinal .jmInfo h2{font-size:36px}
+ .portfolioFinal .homeHero .homeIntro .studioHeroLinks{gap:9px}
+ .portfolioFinal .homeHero .homeIntro .studioHeroLinks a{font-size:14px!important;padding:12px 14px!important;flex:0 1 auto!important;min-height:46px!important;width:auto!important}
+}
+@media(max-width:360px){.portfolioFinal .jmDevice{border:none;border-radius:12px}.portfolioFinal .jmStage{padding:0}.portfolioFinal .jmSelect button{font-size:12px}.portfolioFinal .jmMessage{padding-inline:15px}}
+@media(prefers-reduced-motion:reduce){.portfolioFinal .jmFan a:hover,.portfolioFinal .jmScreens button:hover img{translate:none;transform:none}}

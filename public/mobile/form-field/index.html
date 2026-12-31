@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Form &amp; Field">
+<title>Form &amp; Field · Home collection</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="./install.js" defer></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1f352d;--green:#233d32;--muted:#65695f;--sand:#ebe8dd;--paper:#faf9f5;--line:#dedfd6;--pad:clamp(16px,5vw,24px);--safe:env(safe-area-inset-bottom,0px);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#e8e7e0;color-scheme:light}
+body,p,h1,h2,h3,figure{margin:0}
+body{margin:auto;max-width:500px;background:var(--paper);min-height:100vh;min-height:100dvh;box-shadow:0 0 42px #3433220c}
+button,input{font:inherit;color:inherit;min-width:0}
+button{border:0;padding:0;cursor:pointer;background:transparent;touch-action:manipulation}
+button:active{opacity:.74}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd6928;outline-offset:3px}
+svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#e8e3d8}
+h1,h2,h3,.serif,.brand{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;letter-spacing:-.043em}
+h1{font-size:clamp(34px,9vw,40px)}h2{font-size:27px}
+.row,.line,.actions,.action,.dock,.tab,.filters,.count,.choice,.brand,.detail-head,.notice,.secure,.searchbar{display:flex;align-items:center}
+.row,.line,.detail-head{justify-content:space-between;gap:12px}
+.action{align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:50%}
+.action.like{background:#fffcf4e8;width:36px;height:36px;box-shadow:0 2px 6px #3026100b}
+.action.like svg{width:19px;height:19px}.like[aria-pressed=true]{color:#a84929}.like[aria-pressed=true] svg{fill:currentColor}
+header{padding:calc(12px + env(safe-area-inset-top,0px)) calc(var(--pad) - 7px) 11px var(--pad)}
+.brand{font-size:clamp(26px,7.2vw,33px);white-space:nowrap;letter-spacing:-.055em}
+.brand i{font-style:italic;font-size:.95em;color:#687752;margin:0 .14em}
+main{padding:0 var(--pad) calc(93px + var(--safe))}
+.hero{display:block;width:100%;position:relative;overflow:hidden;border-radius:21px;aspect-ratio:1.25;color:white;text-align:left;isolation:isolate}
+.hero img{position:absolute;inset:0;object-position:center 55%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#17190fa6,#18160930 33%,transparent 60%);z-index:-1}
+.hero-copy{position:absolute;left:20px;bottom:20px;right:19px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.eyebrow{display:block;font-size:.69rem;line-height:1.28;text-transform:uppercase;letter-spacing:.15em;font-weight:600}
+.hero .serif{display:block;letter-spacing:-.04em;font-size:clamp(30px,8.5vw,40px);margin-top:5px}
+.shopbtn{background:var(--paper);color:var(--ink);font-size:.84rem;font-weight:600;padding:11px 15px;border-radius:30px}
+.sectiontitle{margin-top:23px;margin-bottom:14px}
+.small,.textlink{font-size:.875rem}
+.muted,.small{color:var(--muted)}
+.textlink{font-weight:550;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.filters{gap:7px;flex-wrap:wrap;margin:15px 0 17px}
+.filters button{border-radius:24px;padding:8px 14px;font-size:.86rem;background:transparent;border:1px solid #dcded4;line-height:1.3}
+.filters button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.tile{position:relative}
+.tile .item{display:block;width:100%;text-align:left}
+.tile .picture{aspect-ratio:1/1;display:block;overflow:hidden;border-radius:16px}
+.tile .like{position:absolute;top:9px;right:9px}
+.tile strong,.price{display:block;font-size:.955rem;letter-spacing:-.02em;line-height:1.28;font-weight:550}
+.tile strong{margin:11px 0 4px}
+.tile .price{font-size:.9rem;font-weight:400;color:#5e6357}
+.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,500px);background:#fffef9fa;backdrop-filter:blur(14px);border-top:1px solid #e8e7de;z-index:5;padding:6px 12px calc(7px + var(--safe));min-height:70px}
+.tab{flex:1;flex-direction:column;justify-content:center;gap:5px;min-height:57px;font-size:.765rem;color:#666b60;line-height:1.2}
+.tab[aria-current=page]{font-weight:650;color:var(--green)}
+.tab[aria-current=page] svg{stroke-width:2.2}
+.tab[aria-current=page] .symbol:after{content:"";border-radius:30px;background:#e3e9dc;position:absolute;inset:-4px -11px;z-index:-1}
+.symbol{position:relative}
+.badge{position:absolute;top:-6px;right:-11px;color:white;background:var(--green);border:1px solid var(--paper);font:600 11px/17px Arial;min-width:19px;height:19px;padding:0 4px;border-radius:20px;text-align:center}
+.dock .badge{background:#a74823}
+.empty{padding:clamp(42px,8vh,80px) 0 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.empty p{max-width:270px;color:var(--muted)}
+.empty .empty-icon{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#e9ecdf;color:#52644f}
+.empty .empty-icon svg{width:33px;height:33px}
+.primary{display:flex;justify-content:center;align-items:center;gap:11px;min-height:54px;padding:13px 22px;background:var(--green);border-radius:30px;color:white;font-size:1rem;font-weight:550;letter-spacing:-.014em;width:100%}
+.primary svg{width:21px;height:21px}.empty .primary{max-width:246px;margin-top:8px}
+.searchbar{border-radius:16px;background:#ebece4;gap:10px;padding:4px 8px 4px 15px;margin-top:8px}
+.searchbar input{height:43px;flex:1;border:none;background:transparent;padding:0;font-size:1rem;outline-offset:0}
+.searchbar input::-webkit-search-cancel-button{display:none}
+.results{margin:12px 0 16px}
+.titlebar{margin:15px 0 24px;align-items:baseline}
+.feature{width:100%;height:min(105vw,50svh,510px);min-height:290px;position:relative}
+.feature img{border-radius:0 0 27px 27px}
+.detail-head{position:absolute;inset:calc(15px + env(safe-area-inset-top,0px)) var(--pad) auto}
+.detail-head .action{background:#fffdf5e8;width:42px;height:42px}
+.detail-head .actions{gap:9px}
+.detail-head .action svg{width:21px;height:21px}
+.detail{padding-top:24px;padding-bottom:calc(110px + var(--safe))}
+.detail .eyebrow{color:#667257}
+.detail h1{font-size:clamp(31px,8.2vw,40px)}
+.detail .row{margin:9px 0 14px;align-items:baseline}
+.bigprice{font-size:1.32rem;letter-spacing:-.035em;font-weight:500;white-space:nowrap}
+.description{font-size:1rem;line-height:1.55;color:#565c52}
+details{border-bottom:1px solid var(--line);font-size:.93rem}
+details:first-of-type{margin-top:20px;border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:15px 0;list-style:none;font-weight:550;gap:7px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:19px;height:19px}details[open] summary svg{transform:rotate(45deg)}details p{color:var(--muted);padding:0 0 17px;line-height:1.55}
+.bottom-action{gap:12px;padding:13px var(--pad) calc(15px + var(--safe))}
+.count{justify-content:space-between;border:1px solid #d5d9cd;border-radius:30px;flex-shrink:0;height:52px;min-width:112px;font-variant-numeric:tabular-nums}
+.count button{display:grid;place-items:center;width:38px;height:40px}
+.count svg{width:17px;height:17px}
+.bagline{display:grid;grid-template-columns:29% 1fr;gap:15px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.bagline:first-child{padding-top:0}
+.bagline .photo{width:100%;aspect-ratio:.86;overflow:hidden;border-radius:13px;display:block}
+.baginfo .row{gap:5px}
+.baginfo .name{font-size:1rem;text-align:left;letter-spacing:-.02em;font-weight:600}
+.baginfo .small{margin:4px 0 10px}
+.baginfo .price{white-space:nowrap}
+.baginfo .count{height:35px;min-width:94px;font-size:.92rem}
+.baginfo .count button{width:33px;height:35px}
+.baginfo .count svg{width:15px;height:15px}
+.remove{color:#77796e;height:35px;width:35px;margin-right:-7px}.remove svg{width:19px;height:19px}
+.notice{gap:10px;font-size:.88rem;color:#435438;border-radius:12px;padding:13px 14px;background:#e9eddf;margin:17px 0}
+.notice svg{width:20px;height:20px}
+.summary{margin:17px 0}
+.line{font-size:.95rem;margin-bottom:8px;color:#575c51;letter-spacing:-.01em}
+.total{border-top:1px solid var(--line);margin-top:14px;padding-top:13px;color:var(--ink);font-size:1.12rem;font-weight:600}
+.secure{color:var(--muted);font-size:.81rem;justify-content:center;text-align:center;gap:6px;margin:12px auto}
+.secure svg{width:16px;height:16px}
+.back{margin:4px 0 15px -9px;display:flex;align-items:center;gap:5px;font-size:.94rem;padding:8px 6px}
+.choice{padding:15px;gap:12px;border:1px solid var(--line);border-radius:14px;margin:12px 0;cursor:pointer}
+.choice.selected{border-color:#5a705e;background:#f1f3eb}
+.choice b,.choice small{display:block}
+.choice small{color:var(--muted);font-size:.88rem;margin-top:3px}
+.choice input{margin:0;flex:none;width:18px;height:18px;accent-color:var(--green)}
+.choice span{flex:1}
+.order{width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.order img{width:75px;height:82px;border-radius:11px}.order div{flex:1}.order .small{margin-top:4px}
+.order svg{width:18px}
+.bottom-action .primary{padding-left:12px;padding-right:12px}
+#toast{position:fixed;bottom:calc(90px + var(--safe));left:50%;transform:translateX(-50%);margin:0 auto;width:max-content;max-width:90%;background:#263f33;color:#fff;padding:12px 21px;border-radius:24px;font-size:.92rem;z-index:9;box-shadow:0 4px 16px #13241418;pointer-events:none}
+#toast:empty{display:none}
+@media(max-width:385px){.filters{gap:5px}.filters button{font-size:.82rem;padding:8px 11px}.shopbtn{padding:10px 12px}.hero-copy{left:16px;right:16px;bottom:16px}.grid{gap:19px 11px}.titlebar{margin:10px 0 18px}.bagline{gap:10px}.baginfo .name,.baginfo .price{font-size:.91rem}}
+@media(max-width:350px){.filters button{padding:8px 9px;font-size:.8rem}.brand{font-size:24px}.detail h1{font-size:27px}.hero .serif{font-size:26px}.hero-copy{gap:4px}.shopbtn{font-size:.79rem}.tile strong{font-size:.89rem}.count{min-width:99px}.bottom-action{gap:8px}.bagline{grid-template-columns:27% 1fr}.baginfo .name,.baginfo .price{font-size:.86rem}}
+@media(prefers-reduced-motion:no-preference){main,.feature{animation:appear .24s ease-out}@keyframes appear{from{opacity:.62;transform:translateY(4px)}}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="./icon-192.png"><style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style></head>
+<body>
+<div id="app"></div><div role="status" id="toast"></div>
+<script>
+'use strict';
+const paths={
+ shop:'M3 9h18l-2-6H5L3 9ZM3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M10 21v-6h4v6',
+ saved:'M20.8 4.7a5.6 5.6 0 0 0-7.9 0l-.9.9-.9-.9a5.6 5.6 0 0 0-7.9 7.9L12 21l8.8-8.4a5.6 5.6 0 0 0 0-7.9Z',
+ bag:'M5 6h14l2 15H3L5 6ZM9 9V5a3 3 0 0 1 6 0v4',
+ orders:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+ more:'M5 12h.08M12 12h.08M19 12h.08',
+ back:'m15 5-7 7 7 7',next:'m9 6 6 6-6 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',close:'M6 6l12 12M18 6 6 18',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ van:'M2 5h12v12H7m-4 0H2V5m12 4h4l4 4v4h-2m-6 0h2M7 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm13 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+ check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7.5v.1'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'" '+(k==='more'?'stroke-width="3.3"':'')+'/></svg>'}
+const products={
+ lamp:{name:'Sol table lamp',price:126,kind:'Lighting',finish:'Burnt orange',desc:'A softly curved shade casts a warm pool of light. Give it a spot on a bedside table or a low shelf.',spec:'Powder-coated steel in burnt orange. 32 cm wide, 36 cm tall. Fits one E14 LED bulb, sold separately.'},
+ vase:{name:'Loop vase',price:58,kind:'Objects',finish:'Ivory ceramic',desc:'A sculptural loop in ivory stoneware. Style it with a single dried stem, or let its silhouette stand alone.',spec:'Matte ceramic. 22 cm wide, 27 cm tall. Wipe with a dry cloth. For dried arrangements only.'},
+ chair:{name:'Arlo lounge chair',price:495,kind:'Furniture',finish:'Olive green',desc:'A low, inviting seat in deep olive. The rounded profile and generous cushion make it a natural reading corner.',spec:'Olive woven upholstery. 78 cm wide, 82 cm deep, 74 cm tall. Seat height 40 cm. Spot clean with a damp cloth.'},
+ table:{name:'Osa side table',price:189,kind:'Furniture',finish:'Natural oak',desc:'A round oak table with just enough room for a book and a cup. Pull it up to a favourite armchair.',spec:'Natural oak. 44 cm diameter, 48 cm tall. Wipe with a soft cloth and use a coaster for hot drinks.'}
+};
+const ids=Object.keys(products),params=new URLSearchParams(location.search),shot=params.get('shot'),isolated=params.has('shot')||params.get('embed')==='1';
+const key='form-field-store-v1',root=document.getElementById('app'),money=n=>'€'+n.toLocaleString('en-IE');
+function validBag(v){return v&&typeof v==='object'&&Object.entries(v).every(([i,q])=>ids.includes(i)&&Number.isInteger(q)&&q>0&&q<=20)}
+function init(){
+ const fresh={bag:{},saved:[],orders:[]};
+ if(shot==='3')fresh.bag={chair:1,vase:1};
+ if(shot==='1'||shot==='3')fresh.saved=['vase'];
+ if(!isolated)try{const d=JSON.parse(localStorage.getItem(key));if(d&&validBag(d.bag)&&Array.isArray(d.saved)&&Array.isArray(d.orders)){return{bag:d.bag,saved:d.saved.filter(i=>ids.includes(i)),orders:d.orders.filter(o=>o&&validBag(o.bag)&&Object.keys(o.bag).length&&Number.isInteger(o.id)&&['home','pickup'].includes(o.method))}}}catch{}
+ return fresh
+}
+const data=init();let page=shot==='2'?'product':shot==='3'?'bag':'shop',id='lamp',qty=1,filter='All',query='',delivery='home',previous='shop',offset=0,orderIdx=0,timer;
+function toast(message){let t=document.getElementById('toast');t.textContent=message;clearTimeout(timer);timer=setTimeout(()=>t.textContent='',2100)}
+function store(){if(!isolated)try{localStorage.setItem(key,JSON.stringify(data))}catch{toast('Storage unavailable. Changes last this visit.')}} 
+const count=b=>Object.values(b).reduce((s,n)=>s+n,0),subtotal=b=>Object.entries(b).reduce((s,[i,n])=>s+n*products[i].price,0),shipping=(b,m)=>m==='pickup'||subtotal(b)>=150?0:8;
+const pic=i=>'<img alt="'+products[i].finish+' '+products[i].name+'" src="./'+i+'.webp" draggable="false">';
+const button=(k,label,doit,extra='')=>'<button class="action" aria-label="'+label+'" data-do="'+doit+'" '+extra+'>'+icon(k)+'</button>';
+const more=()=>button('more','App options','options','data-app-menu');
+function fav(i){const on=data.saved.includes(i);return '<button class="action like" aria-label="'+(on?'Unsave ':'Save ')+products[i].name+'" aria-pressed="'+on+'" data-do="save:'+i+'">'+icon('saved')+'</button>'}
+function header(){return '<header class="row"><button class="brand" data-do="shop">Form <i>&amp;</i> Field</button><div class="actions">'+(page==='search'?button('close','Close search','shop'):button('search','Search collection','search'))+more()+'</div></header>'}
+function nav(){return '<nav class="dock" aria-label="Shop navigation">'+Object.entries({shop:'Shop',saved:'Saved',bag:'Bag',orders:'Orders'}).map(([k,label])=>'<button class="tab" data-do="'+k+'" '+(page===k||k==='orders'&&page==='order'?'aria-current="page"':'')+'><span class="symbol">'+icon(k)+(k==='bag'&&count(data.bag)?'<span class="badge">'+count(data.bag)+'</span>':'')+'</span>'+label+'</button>').join('')+'</nav>'}
+function empty(k,title,sub,action='shop',label='Explore collection'){return '<div class="empty"><span class="empty-icon">'+icon(k)+'</span><h2>'+title+'</h2><p>'+sub+'</p><button class="primary" data-do="'+action+'">'+label+'</button></div>'}
+function grid(list){return '<div class="grid">'+list.map(i=>'<article class="tile"><button class="item" data-do="open:'+i+'"><span class="picture">'+pic(i)+'</span><strong>'+products[i].name+'</strong><span class="price">'+money(products[i].price)+'</span></button>'+fav(i)+'</article>').join('')+'</div>'}
+function filters(){return '<div class="filters" aria-label="Filter by category">'+['All','Furniture','Lighting','Objects'].map(k=>'<button data-do="filter:'+k+'" aria-pressed="'+(filter===k)+'">'+k+'</button>').join('')+'</div>'}
+function results(){
+ const list=ids.filter(i=>(filter==='All'||products[i].kind===filter)&&query.toLowerCase().trim().split(/\s+/).every(word=>[i,products[i].name,products[i].kind,products[i].finish,products[i].spec].join(' ').toLowerCase().includes(word)));
+ return (page==='search'?'<p class="results small">'+list.length+(list.length===1?' result':' results')+'</p>':'')+(list.length?grid(list):empty('search','No matches','Try “oak”, “olive” or a different category.','clear','Clear filters'))
+}
+function shop(){return (page==='search'?'<div class="searchbar">'+icon('search')+'<input id="query" type="search" aria-label="Search products" placeholder="Search by item, colour or material" autocomplete="off">'+button('close','Clear search','clear')+'</div>':'<button class="hero" data-do="open:chair">'+pic('chair')+'<span class="hero-copy"><span><span class="eyebrow">The lounge edit</span><span class="serif">The Arlo chair</span></span><span class="shopbtn">Shop now</span></span></button><h2 class="sectiontitle">The collection</h2>')+'<section id="browse">'+filters()+'<div id="results">'+results()+'</div></section>'}
+function step(n,i){return '<div class="count"><button data-do="minus:'+i+'" aria-label="Decrease '+products[i].name+' quantity" '+(n<=1?'disabled':'')+'>'+icon('minus')+'</button><span>'+n+'</span><button data-do="plus:'+i+'" aria-label="Increase '+products[i].name+' quantity" '+(n>=20?'disabled':'')+'>'+icon('plus')+'</button></div>'}
+function detail(){let p=products[id];return '<div class="feature">'+pic(id)+'<div class="detail-head">'+button('back','Back to collection','back')+'<div class="actions">'+fav(id)+more()+'</div></div></div><main class="detail"><span class="eyebrow">'+p.kind+' &nbsp; / &nbsp; '+p.finish+'</span><div class="row"><h1>'+p.name+'</h1><span class="bigprice">'+money(p.price)+'</span></div><p class="description">'+p.desc+'</p><details><summary>Dimensions &amp; materials'+icon('plus')+'</summary><p>'+p.spec+'</p></details><details><summary>Delivery &amp; collection'+icon('plus')+'</summary><p>Home delivery is €8, or free from €150. Studio collection is free. This is a demo store. No orders are shipped.</p></details></main><div class="dock bottom-action">'+step(qty,id)+'<button class="primary" data-do="add">'+icon('bag')+'Add to bag</button></div>'}
+function items(b,editable=false){return '<div>'+Object.entries(b).map(([i,n])=>'<article class="bagline">'+(editable?'<button class="photo" data-do="open:'+i+'">'+pic(i)+'</button>':'<div class="photo">'+pic(i)+'</div>')+'<div class="baginfo"><div class="row"><span class="name">'+products[i].name+'</span><span class="price">'+money(products[i].price*n)+'</span></div><p class="small">'+products[i].finish+'</p>'+(editable?'<div class="row">'+step(n,i)+'<button class="action remove" data-do="remove:'+i+'" aria-label="Remove '+products[i].name+'">'+icon('trash')+'</button></div>':'<p class="small">Quantity '+n+'</p>')+'</div></article>').join('')+'</div>'}
+function summary(b,m){const ship=shipping(b,m);return '<div class="summary"><div class="line"><span>Subtotal</span>'+money(subtotal(b))+'</div><div class="line"><span>'+(m==='pickup'?'Studio collection':'Home delivery')+'</span>'+(ship?money(ship):'Free')+'</div><div class="line total"><span>Total</span>'+money(subtotal(b)+ship)+'</div></div>'}
+function title(s,n){return '<div class="row titlebar"><h1>'+s+'</h1>'+(n?'<span class="small">'+n+(n===1?' item':' items')+'</span>':'')+'</div>'}
+function bag(){const b=data.bag;return title('Your bag',count(b))+(!count(b)?empty('bag','Your bag is empty','Choose a piece from the collection to try checkout.'):items(b,true)+'<p class="notice">'+icon('van')+(subtotal(b)>=150?'Your bag qualifies for free delivery.':'Add '+money(150-subtotal(b))+' more for free delivery.')+'</p>'+summary(b,delivery)+'<button class="primary" data-do="checkout">Checkout</button><p class="secure">'+icon('info')+'Demo store · No payment required</p>')}
+function checkout(){return '<button class="back" data-do="bag">'+icon('back')+'Back to bag</button>'+title('Checkout',count(data.bag))+'<p class="small">Choose a delivery option</p>'+[['home','Home delivery','3–5 working days'],['pickup','Studio collection','Ready in 2 working days']].map(([m,name,sub])=>'<label class="choice '+(delivery===m?'selected':'')+'"><input type="radio" name="delivery" value="'+m+'" '+(delivery===m?'checked':'')+'><span><b>'+name+'</b><small>'+sub+'</small></span>'+(shipping(data.bag,m)?money(shipping(data.bag,m)):'Free')+'</label>').join('')+'<details><summary>Review your items'+icon('plus')+'</summary>'+items(data.bag)+'</details>'+summary(data.bag,delivery)+'<p class="notice">'+icon('info')+'This is a demo. No payment, personal information or real delivery.</p><button class="primary" data-do="place">Place demo order</button>'}
+function orders(){return title('Your orders')+(data.orders.length?'<p class="small">Demo orders on this device</p>'+data.orders.map((o,k)=>'<button class="order" data-do="order:'+k+'">'+pic(Object.keys(o.bag)[0])+'<div><strong>Order #'+o.id+'</strong><p class="small">'+count(o.bag)+(count(o.bag)>1?' items':' item')+' · '+money(subtotal(o.bag)+shipping(o.bag,o.method))+'</p></div>'+icon('next')+'</button>').join(''):empty('orders','No orders yet','Complete a demo checkout to see your order here.'))}
+function order(){const o=data.orders[orderIdx];return '<button class="back" data-do="orders">'+icon('back')+'All orders</button>'+title('Order #'+o.id,count(o.bag))+'<p class="notice">'+icon('check')+'Demo order confirmed. No payment taken.</p>'+items(o.bag)+summary(o.bag,o.method)+'<button class="primary" data-do="shop">Continue shopping</button>'}
+function draw(y=0){
+ const body={shop,search:shop,saved:()=>title('Saved pieces',data.saved.length)+(data.saved.length?grid(data.saved):empty('saved','Save your favourites','Tap the heart on a piece to keep it here.')),bag,orders,order,checkout};
+ root.innerHTML=page==='product'?detail():header()+'<main>'+body[page]()+'</main>'+(page==='checkout'?'':nav());
+ if(page==='search')document.getElementById('query').value=query;
+ window.scrollTo(0,y);
+}
+function go(k){page=k;if(k==='shop'||k==='search'){filter='All';query=''}draw();if(k==='search')document.getElementById('query').focus()}
+root.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;document.getElementById('results').innerHTML=results()}});
+root.addEventListener('change',e=>{if(e.target.name==='delivery'){delivery=e.target.value;draw(window.scrollY)}});
+root.addEventListener('click',e=>{
+ const target=e.target.closest('button[data-do]');if(!target||target.disabled)return;
+ const [action,i]=target.dataset.do.split(':');
+ if(action==='options')return;
+ if(action==='open'){previous=page;offset=window.scrollY;id=i;qty=1;page='product';draw();return}
+ if(action==='back'){page=previous;draw(offset);return}
+ if(action==='save'){let saved=data.saved.includes(i);data.saved=saved?data.saved.filter(k=>k!==i):[i,...data.saved];store();if(page==='saved')draw(window.scrollY);else target.outerHTML=fav(i);toast(saved?'Removed from saved':'Saved to favourites');return}
+ if(action==='filter'){filter=i;document.getElementById('browse').innerHTML=filters()+'<div id="results">'+results()+'</div>';return}
+ if(action==='clear'){go('search');return}
+ if(action==='plus'||action==='minus'){
+  const delta=action==='plus'?1:-1;
+  if(page==='product'){qty=Math.max(1,Math.min(20,qty+delta));target.closest('.count').outerHTML=step(qty,i);return}
+  data.bag[i]=Math.max(1,Math.min(20,data.bag[i]+delta));store();draw(window.scrollY);return
+ }
+ if(action==='remove'){delete data.bag[i];store();draw(window.scrollY);return}
+ if(action==='add'){
+  if((data.bag[id]||0)+qty>20){toast('Maximum 20 of each item per bag');return}
+  data.bag[id]=(data.bag[id]||0)+qty;store();go('bag');return
+ }
+ if(action==='place'&&count(data.bag)){data.orders.unshift({id:(data.orders[0]?.id||1040)+1,bag:{...data.bag},method:delivery});data.bag={};delivery='home';orderIdx=0;store();go('order');return}
+ if(action==='order'){orderIdx=Number(i);go('order');return}
+ if(['shop','saved','bag','orders','search','checkout'].includes(action))go(action);
+});
+draw();
+</script>
+</body></html>

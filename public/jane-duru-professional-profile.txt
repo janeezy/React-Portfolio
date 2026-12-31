@@ -1,12 +1,13 @@
 JANE DURU | PROFESSIONAL PROFILE
 Lisbon, Portugal | Remote and contract opportunities
 Portfolio: https://www.janeduru.site/
+Fiverr: https://www.fiverr.com/janeezy1
 LinkedIn: https://www.linkedin.com/in/janeezy
 GitHub: https://github.com/janeezy
 Contact: janeezyofficial@gmail.com
 
 SUMMARY
-Frontend and mobile engineer, technical support and customer enablement specialist, automation consultant, writer and co-founder of Zemio Labs. Combines software delivery, payments and SaaS expertise with a background in financial services, consultative sales and client relationship management.
+I’ve worked in sales and support since 2017 and software engineering since 2022. I build web and mobile apps, design templates and product screenshots, connect business systems and write technical documentation. Co-founder of Zemio Labs.
 
 SELECTED EXPERIENCE
 2026-present | Independent contractor, payments and SaaS
@@ -21,7 +22,7 @@ Responsive dashboards, authentication interfaces, forms, REST API integration an
 2022-2025 | Frontend development | Web applications
 Frontend internship followed by junior frontend development. React, Next.js, TypeScript, responsive interfaces, API integration and testing.
 
-Earlier career | Financial services
+Since 2017 | Sales, customer support and financial services
 Consultative sales, retention, client education, digital assets, team leadership and commercial operations.
 
 SKILLS
@@ -38,3 +39,4 @@ EDUCATION AND TRAINING
 Meta Front-End Developer certificate (2022); web development and responsive design training; medical studies.
 
 Client details are intentionally withheld. This public professional profile is a concise overview, not a complete employment verification record.
+

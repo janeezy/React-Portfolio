@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfbf7">
+<title>Support playbook · Technical writing by Jane Duru</title>
+<style>
+:root{--ink:#172b3a;--sub:#526471;--paper:#fcfbf7;--line:#dbdfdc;--blue:#174eae;--tint:#e6effc;--green:#00675a;--mint:#e1f3eb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+button,a,textarea{font:inherit;color:inherit}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;background:transparent;border:0;text-decoration:none;padding:0;min-height:44px;font-size:15px;font-weight:600;touch-action:manipulation;transition:background .12s,color .12s}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #185fcc;outline-offset:3px}
+svg{display:block;width:21px;height:21px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1060px,91vw);margin-inline:auto}
+.flex,header,.brand,.links,.hero,.eyebrow,.tabs,.tools,.heading,.meta,.switch,.choice,.actions,.signature{display:flex;align-items:center;gap:10px}
+header,.hero,.heading,.tools,.actions{justify-content:space-between}
+header{height:78px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:750}
+.brand svg{height:37px;width:37px}
+.links{gap:26px}
+.links a:hover,.minor:hover{color:var(--blue)}
+.links .hire,.primary{padding:10px 19px;border-radius:10px;background:var(--ink);color:#fff}
+.links .hire:hover,.primary:hover{color:white;background:#194aa1}
+.hero{background:#e2ebfc;position:relative;overflow:hidden;border-radius:21px;padding:31px clamp(22px,3.8vw,48px);isolation:isolate;min-height:204px}
+.eyebrow{font-size:12px;line-height:1.3;letter-spacing:1.65px;font-weight:700;color:#205097;text-transform:uppercase;gap:10px}
+.eyebrow span{height:3px;width:3px;border-radius:50%;background:#205097}
+h1,h2,.step:before{font:400 56px/1.05 Georgia,"Times New Roman",serif;letter-spacing:-2.3px}
+h1{font-size:clamp(39px,5.1vw,60px);margin:12px 0 15px;max-width:680px}
+.hero .signature{color:#405672;font-size:15px;gap:7px;line-height:1.4}
+.signature strong{color:#273f60}
+.art{width:37%;height:100%;position:absolute;right:9px;top:0;z-index:-1}
+.tabs{gap:clamp(24px,4vw,47px);border-bottom:1px solid #cfd7d6;margin:13px 0 30px}
+.tabs button{position:relative;min-height:55px;gap:9px;color:#51616d;font-size:16px;letter-spacing:-.2px}
+.tabs button:hover,.tabs button[aria-pressed=true]{color:var(--blue)}
+.tabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue);border-radius:4px 4px 0 0}
+.grid{display:grid;grid-template-columns:27% 1fr;gap:clamp(34px,5.6vw,78px);align-items:start;padding-bottom:38px}
+aside{padding-right:clamp(17px,2.1vw,27px);border-right:1px solid var(--line)}
+aside h2{font:700 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.28px;margin:3px 0 14px}
+#issues{display:grid;gap:6px}
+#issues button{width:100%;text-align:left;justify-content:flex-start;gap:11px;padding:13px 11px;line-height:1.35;border-radius:11px;font-size:15px;font-weight:500;min-height:48px}
+#issues button:hover{background:#f0f2f4}
+#issues button[aria-pressed=true]{background:var(--tint);color:var(--blue);font-weight:700}
+#issues button svg{width:20px;height:20px}
+.asideNote{border-top:1px solid var(--line);margin-top:19px;padding:17px 4px 0;line-height:1.5;color:var(--sub);font-size:14px}
+.asideNote b{display:block;color:var(--ink);margin-bottom:4px;font-size:14px}
+article{min-width:0;max-width:720px}
+article h2{font-size:clamp(31px,3.1vw,40px);letter-spacing:-1.25px;line-height:1.14;text-wrap:pretty}
+.heading{align-items:flex-start;gap:15px}
+.meta{gap:6px;font-size:13px;font-weight:600;line-height:1.3;color:#526174;white-space:nowrap;margin-top:11px}
+.meta svg{width:16px;height:16px}
+.intro{margin:13px 0 19px;max-width:67ch;text-wrap:pretty;color:#445666;font-size:17px}
+ol{list-style:none;padding:0;counter-reset:steps}
+.step{position:relative;padding-left:44px;min-height:33px;margin-bottom:16px;line-height:1.55;counter-increment:steps}
+.step:before{content:counter(steps);position:absolute;top:-2px;left:0;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;border-radius:50%;background:#e9edea;color:#243b45;width:30px;height:30px;display:grid;place-items:center}
+.callout{display:flex;gap:12px;background:var(--mint);border-radius:13px;padding:16px 19px;color:#1a493e;font-size:15px;line-height:1.5;margin:20px 0}
+.callout svg{margin-top:1px}
+.callout strong{display:block;margin-bottom:3px}
+.minor{color:#214e95;font-size:14px;min-height:40px}
+.next{border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+h3{font-size:17px;line-height:1.38;margin:20px 0 11px;letter-spacing:-.3px}
+.choice{align-items:stretch;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.choice button{padding:10px 15px;border-radius:10px;border:1px solid #cfd7d6;background:#fff;font-size:14px;min-height:43px;line-height:1.3}
+.choice button[aria-pressed=true]{border-color:#9bb8e8;background:var(--tint);color:var(--blue)}
+.choice button:hover{border-color:var(--blue)}
+.warning{color:#735124;background:#fff1d2}
+.note{font-size:14px;color:var(--sub);margin-top:11px}
+#response{border:1px solid #bec9cb;background:white;border-radius:13px;padding:16px 18px;font:inherit;color:inherit;line-height:1.54;display:block;width:100%;resize:vertical;min-height:240px}
+.switch{gap:0;border-radius:11px;background:#ecefeb;padding:4px;width:max-content;max-width:100%;margin-bottom:13px}
+.switch button{padding:7px 15px;min-height:36px;font-size:14px;color:#526471;border-radius:8px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #162b3c18;color:var(--ink)}
+.actions{margin-top:13px;gap:9px;flex-wrap:wrap}
+button:disabled{opacity:.45;cursor:default}
+.primary svg{width:18px;height:18px}
+#notice{font-size:14px;color:var(--green);font-weight:600;line-height:1.5}
+#notice:not(:empty){margin-top:10px}
+#routeLabel{margin:10px 0 15px;font-size:15px;color:var(--sub)}
+#routeLabel button{display:inline;padding:0;text-decoration:underline;min-height:0;font-size:inherit;color:#174eae}
+footer{padding:21px 0 32px;border-top:1px solid var(--line);color:#50616d;font-size:14px}
+.compact{display:none}
+@media(max-width:950px){.hero{min-height:180px;padding:27px 28px}.art{width:35%;right:0}.grid{grid-template-columns:29% 1fr;gap:32px}.wrap{width:93%}.asideNote{padding-left:0}#issues button{padding-inline:8px;gap:8px;font-size:14px}.intro{font-size:16px}.heading .meta{display:none}}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:24px}.wrap{width:min(91%,625px)}aside{border-right:none;padding-right:0}.asideNote{display:none}aside h2{margin-bottom:10px}.tabs{gap:20px;justify-content:space-between;margin:9px 0 21px}.tabs button{font-size:15px;min-height:51px;gap:7px}.tabs svg{width:18px;height:18px}#issues{grid-template-columns:repeat(3,1fr);gap:8px}#issues button{text-align:center;justify-content:center;flex-direction:column;border:1px solid var(--line);gap:6px;min-height:74px;padding:10px 4px;font-size:14px}#issues button[aria-pressed=true]{border-color:#aac3e8}header{height:67px}.brand{font-size:18px;gap:7px}.brand svg{width:31px;height:31px}.links{gap:14px}.links a{font-size:14px}.links .hire{padding:8px 11px;min-height:39px}.hero{padding:22px;min-height:162px}.eyebrow{font-size:10px;letter-spacing:1.2px}.hero .signature{font-size:14px}.art{width:33%;right:3px}h1{font-size:clamp(29px,5.8vw,40px);line-height:1.05;max-width:100%;letter-spacing:-1.4px;margin:10px 0}.step{padding-left:37px;margin-bottom:15px}.step:before{width:27px;height:27px;top:0}.intro{margin:12px 0 18px}.callout{padding:14px;gap:10px}.choice button{padding:9px 12px}.choice{gap:7px}}
+@media(max-width:560px){.compact{display:inline}.long{display:none}.brand{font-size:16px;letter-spacing:-.6px}.links a{font-size:13px}.links{gap:12px}.hero{min-height:176px;padding:18px 17px;border-radius:16px}.hero h1{max-width:195px;font-size:35px;line-height:1.02;letter-spacing:-1.4px;margin:12px 0}.art{width:46%;right:-6px;top:6px}.hero .signature{gap:4px;font-size:13px}.eyebrow{font-size:10px;letter-spacing:.97px;gap:6px}.tabs{gap:6px;margin:8px 0 17px}.tabs button{font-size:14px;gap:6px}.tabs svg{width:17px;height:17px}#issues{gap:6px}#issues button{font-size:13px;min-height:74px;letter-spacing:-.1px}.grid{gap:22px}article h2{font-size:30px}.switch button{padding-inline:11px}.actions .primary{padding:10px 13px}.choice button{padding-inline:10px}.note{line-height:1.45}#response{font-size:16px;min-height:300px;padding:14px}footer{font-size:13px}}
+@media(max-width:365px){.wrap{width:92%}.hero h1{font-size:31px;max-width:170px}.hero{min-height:164px}.brand svg{width:27px;height:27px}.brand{font-size:15px;gap:5px}.links{gap:9px}.links .hire{padding-inline:8px}.tabs button{font-size:13px}.tabs svg{width:16px;height:16px}#issues button{font-size:12px}.art{width:45%;right:-5px}.actions{gap:6px}.minor{font-size:13px}.actions .primary{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#194fae" stroke="none"/><g stroke="white" stroke-width="2"><path d="M20 30c-4-3-7-4-12-4V11c5 0 9 1 12 4 3-3 7-4 12-4v15c-5 0-8 1-12 4Zm0-15v15"/><path d="M13 16.5l3 1M13 21l3 1M24 17.5l3-1M24 22l3-1"/></g></svg>Support playbook</div>
+ <nav class="links" aria-label="Jane Duru"><a href="/#studio" target="_top">Portfolio</a><a href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer" class="hire"><span class="long">Hire me on Fiverr</span><span class="compact">Fiverr</span></a></nav>
+</header>
+<section class="hero">
+ <div>
+  <div class="eyebrow">Team access <span></span> Writing sample</div>
+  <h1>Team invite problems</h1>
+  <p class="signature">Written by <strong>Jane Duru</strong></p>
+ </div>
+ <svg class="art" viewBox="0 0 360 202" aria-hidden="true" stroke="#142e55" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.25" fill="#356ac3" stroke="none" opacity=".27"/></pattern>
+ </defs>
+ <rect x="22" y="12" width="318" height="180" rx="60" fill="url(#grid)" stroke="none"/>
+ <path d="M12 134C6 121 32 118 42 95c14-35-29-26-16-3 10 17 42 6 65-10M262 83q14-25 43-18c34 6 32 44 14 32-19-13 9-35 33-38" stroke="#6b87bc" stroke-dasharray="3 7" stroke-width="2.1"/>
+ <ellipse cx="187" cy="180" rx="101" ry="7" stroke="none" fill="#bed2f2"/>
+ <g transform="rotate(-7 174 106)">
+  <path d="M96 78 168 26q6-4 12 0l72 52v85q0 8-8 8H104q-8 0-8-8Z" fill="#3576cf"/>
+  <rect x="114" y="42" width="120" height="101" rx="9" fill="#fffdf8"/>
+  <circle cx="174" cy="72" r="20" fill="#e1edff" stroke="none"/>
+  <circle cx="174" cy="65" r="6.8" fill="#3467c4"/>
+  <path d="M161 84c0-14 26-14 26 0-7 6-19 6-26 0Z" fill="#3467c4"/>
+  <path d="M141 100h66m-52 10h38" stroke="#849bbd" stroke-width="4"/>
+  <path d="M96 78l78 52 78-52v85q0 8-8 8H104q-8 0-8-8Z" fill="#659fe9"/>
+  <path d="m99 168 69-49q6-4 12 0l69 49q-2 3-7 3H107q-5 0-8-3Z" fill="#8bbaf7"/>
+ </g>
+ <g transform="rotate(10 254 129)">
+  <path d="M239 122v-10a18 18 0 1 1 36 0v9h-10v-9a8 8 0 1 0-16 0v10Z" fill="white"/>
+  <rect x="228" y="119" width="58" height="45" rx="10" fill="#ffce61"/>
+  <circle cx="257" cy="138" r="5" fill="#142e55"/>
+  <path d="M257 138v10" stroke-width="5"/>
+ </g>
+ <path d="M75 26q0 16-16 16 16 0 16 17 0-17 16-17-16 0-16-16ZM302 129q0 12-12 12 12 0 12 13 0-13 12-13-12 0-12-12Z" fill="#ffdf82"/>
+ <path d="M258 47l8-13m6 22 17-3M246 36l1-15" stroke="#215bb8" stroke-width="4"/>
+ </svg>
+</section>
+<nav class="tabs" aria-label="Writing samples" id="tabs"></nav>
+<main class="grid">
+ <aside>
+  <h2>What do you see?</h2>
+  <div id="issues" role="group" aria-label="Invite issue"></div>
+  <div class="asideNote"><b>One case, three audiences</b>Choose a problem to see the help article, the support team’s checks and a reply you can edit.</div>
+ </aside>
+ <article id="view"></article>
+</main>
+<footer>Fictional workspace example. Product menus and invite rules are illustrative. No live tickets or customer accounts are connected.</footer>
+</div>
+<script>
+const icons={
+ article:'<path d="M12 20c-3-2-6-3-10-3V4c4 0 7 1 10 3 3-2 6-3 10-3v13c-4 0-7 1-10 3Zm0-13v13"/>',
+ internal:'<rect x="5" y="4" width="15" height="18" rx="3"/><rect x="9" y="2" width="7" height="5" rx="1" fill="#fcfbf7"/><path d="m8 14 3 3 5-6"/>',
+ reply:'<path d="M4 20v-3a4 4 0 0 1-2-3V7a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H9l-5 3Z"/><path d="M7 9h10M7 13h6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ mail:'<rect x="2" y="5" width="20" height="15" rx="3"/><path d="m3 7 9 7 9-7"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>',
+ check:'<path d="m4 12 5 5L20 6"/>'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
+const cases=[
+ {label:'Link expired',icon:'clock',title:'Get a fresh invite link',intro:'If you see “This invitation has expired,” ask the person who invited you to send a new one. Only the newest link works.',
+ steps:['Ask a workspace admin to open <b>Settings</b>, then <b>Members</b>.','Under <b>Pending invites</b>, have them find your email address and select <b>Resend invite</b>.','Open the newest invitation in your inbox. Select <b>Join workspace</b> and sign in with the address that received it.'],
+ tip:'Still seeing the same error?',more:'Check the time on the newest email. If the latest link fails, tell support when you opened it and include your time zone. Keep the invite link private.',
+ verify:'In the invite log, compare the latest issue time with the failed attempt. Check for an expired or superseded link.',
+ next:'Ask an authorised admin to resend once. Resending invalidates all older links, so tell the recipient to open only the latest email.',
+ escalate:'The latest unexpired invite still returns “expired” after one resend.',
+ reply:'That link has expired. Please ask your workspace admin to open Settings, then Members, and choose Resend invite next to your email under Pending invites.\n\nOpen only the newest email and select Join workspace. If you see the same error, tell me the time you tried and your time zone. Please leave the invite link out of your reply.'},
+ {label:'Wrong account',icon:'user',title:'Switch to the invited account',intro:'An invite belongs to the email address it was sent to. Your browser may have signed you in with another account.',
+ steps:['Compare the address in the invitation’s <b>To</b> field with the one under your profile picture.','If the addresses differ, choose <b>Switch account</b>. Sign in with the address in the invitation.','Open the newest invite again and select <b>Join workspace</b>.'],
+ tip:'Was the invite sent to the wrong address?',more:'Ask the admin to cancel the original invite and send a new one to the correct address. Forwarding the email won’t change who can accept it.',
+ verify:'After identity verification, compare the invited account ID with the signed-in account ID. Do not treat aliases as interchangeable.',
+ next:'Ask the recipient to switch accounts. If the recipient address is incorrect, the admin must revoke the invite before issuing a corrected one.',
+ escalate:'Both account IDs match and the newest valid link still reports an account mismatch.',
+ reply:'The invite only works with the address that received it. Compare the To field in your invite with the address under your profile picture. If they differ, choose Switch account and sign in with the invited address.\n\nIf the invite went to the wrong address, ask your admin to cancel it and issue a new one. Please don’t forward the link.'},
+ {label:'No email',icon:'mail',title:'Find a missing invitation',intro:'Start with the inbox your workspace admin invited. A filter may have moved the message out of your main inbox.',
+ steps:['Search all folders, including spam, for <b>“Join workspace”</b> and the workspace name.','Ask the admin to check the address in <b>Settings</b>, then <b>Members</b>, under <b>Pending invites</b>.','If the address is correct, ask the admin to select <b>Resend invite</b> once. Check your inbox for the newest message.'],
+ tip:'Using a work email?',more:'Your company may hold external messages for review. Ask your IT team to check the email quarantine before requesting another invite.',
+ verify:'Look up the latest email delivery event. Check for a bounce, a temporary delay or acceptance by the recipient’s mail server.',
+ next:'For a bounce, ask the admin to correct the address before a new invite. If queued, wait for the pending delivery. If accepted, check quarantine before resending once.',
+ escalate:'Delivery repeatedly fails for a verified destination or no delivery event exists for a newly issued invite.',
+ reply:'Please search all folders, including spam, for “Join workspace”. If there’s no message, ask your admin to check the address under Settings, then Members, then Pending invites.\n\nIf it’s correct, ask them to resend once. If you use work email, your IT team can also check whether the message is in quarantine.'}
+];
+const routes=[
+ {label:'Pending invite',name:'Review the pending invitation'},
+ {label:'Already a member',name:'Skip the invitation',next:'Check that the membership is active. Ask the user to sign in with the member account and choose the workspace from the workspace switcher. Do not send another invite.',escalate:'The correct account has an active membership, but the workspace is absent from the switcher.',reply:'Your membership is already active, so you can skip the invitation. Sign in with the account you use for this team, open the workspace switcher and select your workspace.\n\nIf the workspace isn’t listed, let me know what appears in the switcher. Please leave out any private team names.'},
+ {label:'No record',name:'Check the workspace first',next:'Verify the workspace ID with an authorised admin. Check whether the invitation was revoked. If access is still approved, have the admin issue a new invitation. Do not grant membership from the support console.',escalate:'The admin confirms a new invite was issued, but no matching record appears in the correct workspace.',reply:'I couldn’t locate a current invitation for this workspace. Please ask a workspace admin to check the team name and the address they invited. If you still need access, they can send a new invite from Settings, then Members.\n\nIf it still doesn’t arrive, tell me when they sent it and include the time zone.'}
+];
+const $=id=>document.getElementById(id);
+let issue=0,mode=0,audience=0;
+const decisions=[0,0,0],drafts=new Map();
+const key=()=>[issue,decisions[issue],audience].join('/');
+const control=(cmd,label,on)=>'<button data-cmd="'+cmd+'" aria-pressed="'+on+'">'+label+'</button>';
+const steps=arr=>'<ol>'+arr.map(s=>'<li class="step">'+s+'</li>').join('')+'</ol>';
+const note=(title,text,kind='')=>'<div class="callout '+kind+'">'+icon(kind?'lock':'check')+'<div><strong>'+title+'</strong>'+text+'</div></div>';
+const next=(m,t)=>'<div class="next"><button class="minor" data-cmd="mode:'+m+'">'+icon(m===1?'internal':'reply')+t+'</button></div>';
+function original(){
+ const c=cases[issue],r=routes[decisions[issue]];
+ if(!audience)return 'Hi there,\n\n'+(r.reply||c.reply)+'\n\nThanks,\nJane';
+ return 'Team access · '+c.label+'\n\nReported issue — '+c.label+'.\nMembership check — '+r.label+'.\nNext step — '+(r.next||c.next)+'\nEscalate if — '+(r.escalate||c.escalate)+'\n\nRecord the workspace ID, event ID, timestamp with time zone and the exact error in the restricted ticket. Never include a raw invite URL.';
+}
+function draw(){
+ const c=cases[issue],d=decisions[issue],r=routes[d];
+ $('tabs').innerHTML=[['article','Help article','Article'],['internal','Internal runbook','Runbook'],['reply','Customer reply','Reply']].map(([i,title,short],n)=>control('mode:'+n,icon(i)+'<span class="long">'+title+'</span><span class="compact">'+short+'</span>',mode===n)).join('');
+ $('issues').innerHTML=cases.map((v,n)=>control('issue:'+n,icon(v.icon)+v.label,n===issue)).join('');
+ if(mode===0){
+  $('view').innerHTML='<div class="heading"><h2>'+c.title+'</h2><span class="meta">'+icon('clock')+'1 min read</span></div><p class="intro">'+c.intro+'</p>'+steps(c.steps)+note(c.tip,c.more)+next(1,'See the support team’s checks');
+ }else if(mode===1){
+  $('view').innerHTML='<h2>Check membership before resending</h2><p class="intro">Verify the requester’s identity and the workspace ID. Open <b>Members</b> in the authorised support view. Never ask for a password or an invite link.</p><h3>What does the member record show?</h3><div class="choice" role="group" aria-label="Membership status">'+routes.map((s,i)=>control('route:'+i,s.label,i===d)).join('')+'</div><div aria-live="polite"><h3>'+r.name+'</h3>'+steps(d?[r.next]:[c.verify,c.next])+note('Escalate to '+(issue===2&&!d?'email delivery':'identity support')+' if',r.escalate,'warning')+'</div><p class="note"><b>Include in the restricted ticket</b> the workspace ID, event ID, timestamp with time zone and exact error. Remove tokens, links and personal details.</p>'+next(2,'Prepare a reply or handover');
+ }else{
+  $('view').innerHTML='<h2>'+(audience?'Hand over the case':'Reply to the customer')+'</h2><p id="routeLabel">'+c.label+' · <button data-cmd="mode:1" aria-label="Change the membership check">'+r.label+'</button></p><div class="switch" role="group" aria-label="Message audience">'+control('audience:0','Customer',!audience)+control('audience:1','Internal handover',!!audience)+'</div><textarea aria-label="Editable message" id="response" rows="10" maxlength="4000" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button class="minor" id="restore" data-cmd="restore">Reset draft</button><button class="primary" data-cmd="copy" id="copy">'+icon('copy')+(audience?'Copy handover':'Copy reply')+'</button></div><div id="notice" role="status"></div><p class="note">Use fictional details only. Drafts stay in this tab until you reload. Nothing is sent.</p>';
+  $('response').value=drafts.get(key())??original();
+  $('copy').disabled=!$('response').value.trim();
+  $('restore').disabled=$('response').value===original();
+  $('response').oninput=()=>{drafts.set(key(),$('response').value);$('copy').disabled=!$('response').value.trim();$('restore').disabled=$('response').value===original();$('notice').textContent=''};
+ }
+}
+async function copy(){
+ const box=$('response'),msg=$('notice');
+ try{await navigator.clipboard.writeText(box.value);msg.textContent='Copied to clipboard.'}
+ catch{box.focus();box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}msg.textContent=ok?'Copied to clipboard.':'Text selected. Choose Copy from the selection menu.'}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cmd]');if(!b||b.disabled)return;
+ const [cmd,arg]=b.dataset.cmd.split(':'),n=Number(arg);
+ if(cmd==='copy')return copy();
+ if(cmd==='restore')drafts.delete(key());
+ if(cmd==='mode'){mode=n;if(n===2)audience=0}
+ if(cmd==='issue')issue=n;
+ if(cmd==='route')decisions[issue]=n;
+ if(cmd==='audience')audience=n;
+ draw();
+ const button=document.querySelector('[data-cmd="'+b.dataset.cmd+'"]');
+ if(button&&!button.disabled)button.focus({preventScroll:true});
+ if(cmd==='mode'&&$('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView({block:'start'});
+});
+draw();
+</script>
+</body>
+</html>
