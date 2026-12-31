@@ -83,7 +83,10 @@ function WorkTile({item:p}) {
     <div className="jdTitle"><div><span className="jdType">{p.type}</span><h3>{p.name}</h3></div><span className="jdGo">{p.action}</span></div>
   </a>
   <p>{p.desc}</p>
-  <details><summary>How it works</summary><p>{p.detail}</p><a href={p.href}>{p.action}</a>{directGigs[p.id]&&<a href={directGigs[p.id]} target="_blank" rel="noopener noreferrer" className="jdProjectService">View gig on Fiverr</a>}</details>
+  <div className="jdTileOptions">
+   <details><summary>How it works</summary><p>{p.detail}</p></details>
+   {directGigs[p.id]&&<a href={directGigs[p.id]} target="_blank" rel="noopener noreferrer" className="jdProjectService" aria-label={'View gig on Fiverr · '+p.name}>View gig on Fiverr</a>}
+  </div>
  </article>
 }
 function WorkShelf(){return <div className="jdShelf">

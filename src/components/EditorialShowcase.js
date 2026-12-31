@@ -45,7 +45,7 @@ export function EditorialShowcase({compact=false}){
  const featured=filter==='Highlights';
  const list=compact?pieces.slice(1,3):featured?pieces.slice(1):pieces.filter(p=>p.platform===filter);
  return <div className="jdJournal">
-  {!compact&&<><p className="jdIntro">I build software for a living. I also write about what happens to the people on the other side of it. Sometimes that’s a worker negotiating a salary. Sometimes it’s a woman asking why her girlfriend prefers her AI clone.</p>
+  {!compact&&<><p className="jdWritingNote">I build software for a living. I also write about who gets paid, who gets replaced and what happens when your girlfriend prefers your AI clone.</p>
   <div className="jdChoices" role="group" aria-label="Choose a publication">{['Highlights','Substack','X','Threads'].map(t=><button type="button" className="jdTab" aria-pressed={filter===t} key={t} onClick={()=>setFilter(t)}>{t}</button>)}</div></>}
   {featured&&<LeadEssay/>}
   <div className="jdPieces" aria-live="polite">{list.map(p=><Piece key={p.href} p={p}/>)}</div>
@@ -54,7 +54,7 @@ export function EditorialShowcase({compact=false}){
    <a className="btn" href={publication+'subscribe'} {...outside}><Mail size={18} aria-hidden="true"/> Subscribe on Substack</a>
   </div>
   <div className="jdFollow"><a href={publication+'archive'} {...outside}>Essay archive</a><a href={profiles.X} {...outside}>X · @iamjaneezy</a><a href={profiles.Threads} {...outside}>Threads · @iam_janeezy</a>{compact?<a href="#writing">All writing &amp; books</a>:<><a href="https://www.facebook.com/JaneezyOfficialBeats" {...outside}>Facebook</a><a href="#youtube">YouTube</a></>}<a href="#offer4">Commission writing</a></div>
-  {!compact&&<div className="jdCommission"><div><h3>Have a story or a product to explain?</h3><p>I write opinion pieces, technical articles, product guides and onboarding copy. <a href="/demos/index.html#play">See a before-and-after rewrite</a>.</p></div><a className="btn" href="#contact">Discuss a writing project</a></div>}
+  {!compact&&<div className="jdCommission"><div><h3>Have a story or a product to explain?</h3><p>I write opinion pieces, technical articles, product guides and onboarding copy. <a href="/demos/index.html#play">See a before-and-after rewrite</a> or <a href="https://www.fiverr.com/janeezy1/audit-your-saas-onboarding-and-rewrite-confusing-ux-copy" {...outside}>book a UX writing audit on Fiverr</a>.</p></div><a className="btn" href="#contact">Discuss a writing project</a></div>}
  </div>
 }
 export function SharePortfolio(){const [status,setStatus]=React.useState('');const url='https://www.janeduru.site/';const copy=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);setStatus('Portfolio link copied.');return}}catch{}setStatus('Copy this link: '+url)};return <div className="portfolioShare"><button type="button" className="replayIntro" onClick={copy}><Link2 size={16}/> Copy portfolio link</button><span className="shareStatus" role="status">{status}</span></div>}
