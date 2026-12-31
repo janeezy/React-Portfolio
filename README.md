@@ -2,11 +2,11 @@
 
 [**Try the demos**](https://www.janeduru.site/#studio) · [Products](https://www.janeduru.site/#products) · [Writing](https://www.janeduru.site/#writing) · [Hire me on Fiverr](https://www.fiverr.com/janeezy1) · [Book a call](https://www.janeduru.site/#contact)
 
-I build web and mobile apps and work on the problems that appear between teams. A customer has a receipt but the warehouse has no order. A salesperson gets the same lead twice. A new user gets stuck on the first screen. You can try each of those situations here.
+I help businesses build software, automate operations, solve technical problems and improve customer experience. A customer has a receipt but the warehouse has no order. A salesperson gets the same lead twice. A new user gets stuck on the first screen. You can try each of those situations here.
 
-## Mobile apps
+## Interactive mobile work samples
 
-Click a screen to open the app. Each one can save changes on your device, run offline after the first load and be added to your home screen from a supported browser.
+I designed and built these three browser-based samples to show the experience from the first screen to a completed task. Click any screen to try it with example data.
 
 | [Pocket Ledger](https://www.janeduru.site/mobile/pocket/index.html) | [Daybreak](https://www.janeduru.site/mobile/daybreak/index.html) | [Form & Field](https://www.janeduru.site/mobile/form-field/index.html) |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ I co-founded Zemio Labs. These are our publicly announced projects, with links t
 
 | Product | Status | What it does |
 | --- | --- | --- |
-| [The Riddle Playground](https://www.janeduru.site/#products-riddle) | Live web app | Play riddles with Big Head and Side Eye and explore the books. |
+| [The Riddle Playground](https://www.janeduru.site/#products-riddle) | Launching soon | Play ahead of launch with Big Head and Side Eye and explore the books. |
 | [AfterFight](https://www.janeduru.site/#products-afterfight) | Next in development | Help couples return to a difficult conversation after an argument. |
 | [Runveriq](https://www.janeduru.site/#products-runveriq) | Planned | Show developers where repeated AI coding attempts are costing them money. |
 | [Translation app](https://www.janeduru.site/#products-translator) | Working title | Help people communicate across languages in everyday conversations. |

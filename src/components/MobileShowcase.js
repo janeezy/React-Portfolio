@@ -4,9 +4,9 @@ import { Download, Smartphone, ChevronLeft, ChevronRight } from 'lucide-react';
 import './MobileShowcase.css';
 
 const collection=[
- {id:'pocket',name:'Pocket Ledger',type:'Personal finance',lead:'See where your money goes.',copy:'Log an expense, check the change in your budget and put money towards a goal.',tone:'#dce3ff',palette:['#213ee5','#f9fbff','#dfff77'],screens:['Overview','Budget','Goals'],prompts:['Know where your money goes.','Make your budget work for you.','See your next goal get closer.']},
- {id:'daybreak',name:'Daybreak',type:'Wellness booking',lead:'Make time for yourself.',copy:'Pick a session and reserve a time. Then move your visit to a different day.',tone:'#f5d2bf',palette:['#f5cbb0','#57271f','#b8553d'],screens:['Discover','Choose a time','My visits'],prompts:['A little time for yourself.','Find your favourite time.','Your week, on your terms.']},
- {id:'form-field',name:'Form & Field',type:'Homeware shop',lead:'Find a piece for your space.',copy:'Save a favourite, inspect a product and take your bag through a sample checkout.',tone:'#dcded1',palette:['#204735','#fff5dc','#f9b771'],screens:['Collection','Product','Shopping bag'],prompts:['Come home to good design.','A closer look at the details.','Bring it all together.']}
+ {id:'pocket',name:'Pocket Ledger',type:'Personal finance',lead:'See where your money goes.',copy:'I built a budgeting flow that shows how each expense affects the money left for the month. Add a purchase or set a savings goal.',note:'This sample uses example transactions. No bank account is connected.',tone:'#dce3ff',palette:['#213ee5','#f9fbff','#dfff77'],screens:['Overview','Budget','Goals'],prompts:['Know where your money goes.','Make your budget work for you.','See your next goal get closer.']},
+ {id:'daybreak',name:'Daybreak',type:'Wellness booking',lead:'Make time for yourself.',copy:'I designed the booking experience from choosing a treatment to changing an appointment. Pick a time, then reschedule it.',note:'Bookings are simulated. No appointment is sent to a studio.',tone:'#f5d2bf',palette:['#f5cbb0','#57271f','#b8553d'],screens:['Discover','Choose a time','My visits'],prompts:['A little time for yourself.','Find your favourite time.','Your week, on your terms.']},
+ {id:'form-field',name:'Form & Field',type:'Homeware shop',lead:'Find a piece for your space.',copy:'I built a mobile shopping flow from product discovery to checkout. Save a favourite, adjust the quantity and choose a delivery option.',note:'The checkout uses sample data. No payment or order is placed.',tone:'#dcded1',palette:['#204735','#fff5dc','#f9b771'],screens:['Collection','Product','Shopping bag'],prompts:['Come home to good design.','A closer look at the details.','Bring it all together.']}
 ];
 const url=a=>'/mobile/'+a.id+'/index.html';
 const icon=a=>'/mobile/'+a.id+'/icon-192.png';
@@ -16,16 +16,16 @@ const fiverr='https://www.fiverr.com/janeezy1';
 export function MobileBanner({small=false}){
  return <div className={'jmBanner'+(small?' jmSmall':'')}>
   <div className="jmMessage"><span className="jdType">Mobile UI/UX &amp; development</span>
-   <h3>Try my mobile apps.</h3>
-   <p>Track spending, book a wellness session or shop for your home. I designed the screens and built the flows you can try here.</p>
-   <div className="jmActions"><a className="jmPrimary" href="#studio-mobile">Explore mobile apps</a><a href="#studio-design">Screenshots &amp; templates</a></div>
+   <h3>Mobile work samples.</h3>
+   <p>I designed and built these interactive samples to show how people manage a budget, book a session and shop on their phones.</p>
+   <div className="jmActions"><a className="jmPrimary" href="#studio-mobile">Try the samples</a><a href="#studio-design">Screenshots &amp; templates</a></div>
   </div>
-  <div className="jmFan">{[collection[1],collection[0],collection[2]].map(a=><a key={a.id} href={'#studio-'+a.id} aria-label={'Try '+a.name}><img src={snap(a,0)} width="390" height="810" alt={a.name+' home screen'} loading={small?'lazy':'eager'}/></a>)}</div>
+  <div className="jmFan">{[collection[1],collection[0],collection[2]].map(a=><a key={a.id} href={'#studio-'+a.id} aria-label={'Try the '+a.name+' sample'}><img src={snap(a,0)} width="390" height="810" alt={a.name+' home screen'} loading={small?'lazy':'eager'}/></a>)}</div>
  </div>;
 }
 
 function AppSelector({app,onPick}){
- return <div className="jmSelect" role="group" aria-label="Select an app">{collection.map(a=>
+ return <div className="jmSelect" role="group" aria-label="Choose a mobile work sample">{collection.map(a=>
   <button type="button" key={a.id} onClick={()=>onPick(a)} aria-pressed={a.id===app.id}><img src={icon(a)} width="34" height="34" alt=""/><span>{a.name}</span></button>)}</div>;
 }
 
@@ -52,19 +52,19 @@ function Screens({a,choose}){
 export function MobileDesk({initial}){
  const app=collection.find(a=>a.id===initial)||collection[0];
  return <div className="jmStudio">
-  <div className="jmTop"><div><a href="#studio">All work</a><span> / </span> Mobile apps</div><a href="#studio-design">Screenshots &amp; templates</a></div>
+  <div className="jmTop"><div><a href="#studio">All work</a><span> / </span> Mobile samples</div><a href="#studio-design">Screenshots &amp; templates</a></div>
   <AppSelector app={app} onPick={a=>{if(a.id!==app.id)window.location.hash='studio-'+a.id}}/>
   <div className="jmCase" style={{'--wash':app.tone}}>
    <div className="jmInfo">
-    <span className="jdType">{app.type} · Mobile web app</span>
+    <span className="jdType">Work sample · {app.type}</span>
     <h2>{app.name}</h2><p>{app.copy}</p>
-    <div className="jmActions"><a className="jmPrimary" href={url(app)}><Smartphone size={19} aria-hidden="true"/> Open full app</a><a href={fiverr} target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div>
-    <small>Try the live preview with sample data. Open the full app to save changes on your device or add it to your home screen. Bookings and orders are simulated.</small>
+    <div className="jmActions"><a className="jmPrimary" href={url(app)}><Smartphone size={19} aria-hidden="true"/> Open full sample</a><a href={fiverr} target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div>
+    <small>{app.note}</small>
    </div>
-   <div className="jmStage"><div className="jmDevice"><iframe src={url(app)+'?embed=1'} key={app.id} title={app.name+' live preview'} loading="eager"/></div></div>
-   <div className="jmGallery"><div className="jdScreenHeading"><h3>App screenshots</h3><ProjectSource id={app.id} name={app.name}>View code</ProjectSource></div><Screens a={app}/></div>
+   <div className="jmStage"><div className="jmDevice"><iframe src={url(app)+'?embed=1'} key={app.id} title={app.name+' interactive work sample'} loading="eager"/></div></div>
+   <div className="jmGallery"><div className="jdScreenHeading"><h3>Sample screens</h3><ProjectSource id={app.id} name={app.name}>View code</ProjectSource></div><Screens a={app}/></div>
   </div>
-  <div className="jmEnd"><div><h3>Need a mobile app for your business?</h3><p>I design user flows, prototype screens and build mobile apps and web apps.</p></div><a className="jmPrimary" href="#contact">Discuss an app</a></div>
+  <div className="jmEnd"><div><h3>Need a mobile app for your business?</h3><p>I can take your idea from a clickable prototype to an iOS, Android or web app.</p></div><a className="jmPrimary" href="#contact">Discuss an app</a></div>
  </div>
 }
 
@@ -126,8 +126,8 @@ function TemplateEditor(){
  const reset=()=>{change('');setTheme(0);setLayout(0);choose(0)};
  const filename=a.id+'-'+(i+1)+'-'+styles[layout].toLowerCase().replace(' ','-')+'.png';
  return <div className="jmStudio">
-  <div className="jmTop"><div><a href="#studio">All work</a><span> / </span> Design</div><a href="#studio-mobile">Try mobile apps</a></div>
-  <div className="jmHeading"><h2>App screenshots &amp; templates.</h2><p>I design mobile interfaces, app store screenshots and launch graphics. Try a layout below with real screens from my apps.</p></div>
+  <div className="jmTop"><div><a href="#studio">All work</a><span> / </span> Design</div><a href="#studio-mobile">Try mobile samples</a></div>
+  <div className="jmHeading"><h2>App screenshots &amp; templates.</h2><p>I design mobile interfaces, app store screenshots and launch graphics. Customise a layout using screens from my mobile work samples.</p></div>
   <AppSelector app={a} onPick={app=>{pick(app);choose(0);change('')}}/>
   <div className="jmEditor">
    <div className="jmFields">
@@ -136,7 +136,7 @@ function TemplateEditor(){
     <label>Headline<input maxLength="52" placeholder={a.prompts[i]} value={headline} onChange={e=>change(e.target.value)}/></label>
     <div><strong>Colour palette</strong><div className="jmSwatches">{themes.map((b,j)=><button key={j} type="button" aria-label={['App colours','Charcoal','Ivory','Plum'][j]} aria-pressed={theme===j} style={{'--swatch':(b||a.palette)[0],'--edge':(b||a.palette)[2]}} onClick={()=>setTheme(j)}/>)}</div></div>
     <div className="jmActions"><a className="jmPrimary" aria-disabled={!file} href={file||undefined} download={filename}><Download aria-hidden="true" size={18}/> Download PNG</a><button type="button" className="jmReset" onClick={reset}>Reset</button></div>
-    <small>{error?'Screen unavailable. Select another app.':layout===2?'1080 × 1350 px · Portrait post':'1080 × 1920 px · Vertical graphic'}{file&&<> · <a target="_blank" rel="noopener noreferrer" href={file}>Open image</a></>}</small>
+    <small>{error?'Screen unavailable. Select another sample.':layout===2?'1080 × 1350 px · Portrait post':'1080 × 1920 px · Vertical graphic'}{file&&<> · <a target="_blank" rel="noopener noreferrer" href={file}>Open image</a></>}</small>
    </div>
    <div className="jmOutput"><canvas ref={ref} width="1080" height="1920" role="img" aria-label={a.name+' '+styles[layout]+'. '+(headline||a.prompts[i])}/></div>
   </div>

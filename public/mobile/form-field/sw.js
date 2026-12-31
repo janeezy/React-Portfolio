@@ -1,4 +1,4 @@
-const base='jd-form-field-',name=base+'7b7d66dd634e',assets=["index.html","install.js","manifest.webmanifest","icon-192.png","icon-512.png","chair.webp","lamp.webp","vase.webp","table.webp"];
+const base='jd-form-field-',name=base+'b9834bfb3ce1',assets=["index.html","install.js","manifest.webmanifest","icon-192.png","icon-512.png","chair.webp","lamp.webp","vase.webp","table.webp"];
 const byFile=f=>new URL(f,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(assets.map(byFile))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(base)&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff9f3">
-<title>Daybreak · Wellness studio</title>
+<title>Daybreak · Mobile work sample by Jane Duru</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script src="./install.js" defer></script>
@@ -158,7 +158,7 @@ function say(msg){const el=document.getElementById('toast');clearTimeout(toastTi
 function store(){if(!temporary){try{localStorage.setItem(key,JSON.stringify({fav,visits}));storageOK=true}catch{storageOK=false}}if(!storageOK)say('Storage unavailable. Changes last for this visit.')}
 const action=(a,body,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-do="'+a+'" '+attrs+'>'+body+'</button>';
 const option=(a,label,on,cls='')=>action(a,label,cls,'aria-pressed="'+on+'"');
-const menu=glass=>'<button type="button" data-app-menu class="circle '+(glass?'glass':'')+'" aria-label="App options">'+icon('menu')+'</button>';
+const menu=glass=>'<button type="button" data-app-menu class="circle '+(glass?'glass':'')+'" aria-label="Sample options">'+icon('menu')+'</button>';
 const back=(glass=false)=>action('back',icon('back'),'circle '+(glass?'glass':''),'aria-label="Back"');
 const brand='<div class="brand"><svg aria-hidden="true" style="stroke-width:1.25" viewBox="0 0 24 24">'+icons.sun+'</svg>Daybreak</div>';
 const header=(title='')=>'<header class="head">'+(title?back()+'<b>'+title+'</b>':brand)+menu(false)+'</header>';

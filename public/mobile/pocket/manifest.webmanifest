@@ -1,7 +1,7 @@
 {
-  "name": "Pocket Ledger",
-  "short_name": "Pocket Ledger",
-  "description": "Track expenses, budgets and savings in one place. Bank connections and real transactions are disabled.",
+  "name": "Pocket Ledger · Work sample",
+  "short_name": "Pocket Ledger sample",
+  "description": "An interactive portfolio sample by Jane Duru. Track expenses, budgets and savings in one place. Bank connections and real transactions are disabled.",
   "lang": "en",
   "id": "./",
   "start_url": "./index.html",

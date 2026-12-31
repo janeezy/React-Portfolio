@@ -1,7 +1,7 @@
 {
-  "name": "Form & Field",
-  "short_name": "Form & Field",
-  "description": "Browse furniture, save favourites and try a sample checkout. No real orders or payments.",
+  "name": "Form & Field · Work sample",
+  "short_name": "Form & Field sample",
+  "description": "An interactive portfolio sample by Jane Duru. Browse furniture, save favourites and try a sample checkout. No real orders or payments.",
   "lang": "en",
   "id": "./",
   "start_url": "./index.html",

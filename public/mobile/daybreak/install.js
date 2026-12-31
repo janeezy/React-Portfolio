@@ -14,8 +14,15 @@
   #jdAppMenu a,#jdAppMenu button{border:0;cursor:pointer;width:100%;height:auto;min-height:45px;padding:12px 8px;display:block;font:650 15px/1.35 system-ui;color:#222;text-align:center;background:#f1f1f3;border-radius:13px;margin:9px 0 0;text-decoration:none}
   #jdAppMenu .jdDone{background:#1d2123;color:white}#jdAppMenu [hidden]{display:none}
   `;document.head.append(style);
-  const el=document.createElement('dialog');el.id='jdAppMenu';el.setAttribute('aria-label','App options');
-  el.innerHTML=`<h2>Daybreak</h2><p>Explore sessions and manage example appointments on your device. No reservations are sent to a studio.</p><small id="moduleStatus"></small><p id="moduleHint"></p><button id="moduleInstall" hidden>Install app</button><a href="./index.html" target="_top" id="moduleOpen" hidden>Open full app</a><a href="/#studio-mobile" target="_top">Jane’s mobile portfolio</a><button type="button" class="jdDone" autofocus>Done</button>`;
+  if (!preview) {
+    const label=document.createElement('a');
+    label.href='/#studio-daybreak';
+    label.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;box-sizing:border-box;max-width:460px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#1e2231;color:white;font:600 13px/1.5 system-ui,sans-serif;text-decoration:none;min-height:44px';
+    label.innerHTML='<span>← Jane Duru</span><span>Mobile work sample</span>';
+    document.body.prepend(label);
+  }
+  const el=document.createElement('dialog');el.id='jdAppMenu';el.setAttribute('aria-label','Sample options');
+  el.innerHTML=`<h2>Daybreak</h2><p>Explore sessions and manage example appointments on your device. No reservations are sent to a studio.</p><small id="moduleStatus"></small><p id="moduleHint"></p><button id="moduleInstall" hidden>Save sample to home screen</button><a href="./index.html" target="_top" id="moduleOpen" hidden>Open full sample</a><a href="/#studio-mobile" target="_top">Jane’s mobile work samples</a><button type="button" class="jdDone" autofocus>Done</button>`;
   document.body.append(el);
   const install=el.querySelector('#moduleInstall'),hint=el.querySelector('#moduleHint');
   el.querySelector('.jdDone').onclick=()=>el.close();
@@ -23,9 +30,9 @@
   document.addEventListener('click',e=>{
     if(!e.target.closest('[data-app-menu]'))return;
     e.preventDefault();
-    el.querySelector('#moduleStatus').textContent=preview?'Interactive preview · Changes stay inside this demo.':'Saved in this browser when local storage is available.'+(ready?' Ready for offline use.':'');
+    el.querySelector('#moduleStatus').textContent=preview?'Work sample · Changes stay in this preview.':'Work sample · Changes are stored in this browser when available.'+(ready?' Ready for offline use.':'');
     install.hidden=preview||!promptInstall||add;
-    hint.textContent=preview?'Open the full app to save changes or add it to your home screen.':add||!install.hidden?'':'To install, look for Add to Home Screen or Install app in your browser’s share or menu options.';
+    hint.textContent=preview?'Open the full sample to save your changes in this browser.':add||!install.hidden?'':'You can bookmark this work sample in your browser.';
     el.showModal();
   });
   install.onclick=async()=>{if(!promptInstall)return;try{const p=promptInstall;promptInstall=null;install.hidden=true;await p.prompt();await p.userChoice;el.close()}catch{hint.textContent='Try the install option in your browser menu.'}};

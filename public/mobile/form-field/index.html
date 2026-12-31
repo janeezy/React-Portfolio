@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Form &amp; Field">
-<title>Form &amp; Field · Home collection</title>
+<title>Form &amp; Field · Mobile work sample by Jane Duru</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script src="./install.js" defer></script>
@@ -171,7 +171,7 @@ function store(){if(!isolated)try{localStorage.setItem(key,JSON.stringify(data))
 const count=b=>Object.values(b).reduce((s,n)=>s+n,0),subtotal=b=>Object.entries(b).reduce((s,[i,n])=>s+n*products[i].price,0),shipping=(b,m)=>m==='pickup'||subtotal(b)>=150?0:8;
 const pic=i=>'<img alt="'+products[i].finish+' '+products[i].name+'" src="./'+i+'.webp" draggable="false">';
 const button=(k,label,doit,extra='')=>'<button class="action" aria-label="'+label+'" data-do="'+doit+'" '+extra+'>'+icon(k)+'</button>';
-const more=()=>button('more','App options','options','data-app-menu');
+const more=()=>button('more','Sample options','options','data-app-menu');
 function fav(i){const on=data.saved.includes(i);return '<button class="action like" aria-label="'+(on?'Unsave ':'Save ')+products[i].name+'" aria-pressed="'+on+'" data-do="save:'+i+'">'+icon('saved')+'</button>'}
 function header(){return '<header class="row"><button class="brand" data-do="shop">Form <i>&amp;</i> Field</button><div class="actions">'+(page==='search'?button('close','Close search','shop'):button('search','Search collection','search'))+more()+'</div></header>'}
 function nav(){return '<nav class="dock" aria-label="Shop navigation">'+Object.entries({shop:'Shop',saved:'Saved',bag:'Bag',orders:'Orders'}).map(([k,label])=>'<button class="tab" data-do="'+k+'" '+(page===k||k==='orders'&&page==='order'?'aria-current="page"':'')+'><span class="symbol">'+icon(k)+(k==='bag'&&count(data.bag)?'<span class="badge">'+count(data.bag)+'</span>':'')+'</span>'+label+'</button>').join('')+'</nav>'}

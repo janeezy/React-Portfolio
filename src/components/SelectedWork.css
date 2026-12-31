@@ -138,3 +138,39 @@
  .portfolioFinal .jdMast .jdCodeLinks {column-gap:16px}
  .portfolioFinal #studio .jdSource,.portfolioFinal .jdMast .jdCodeLinks .jdFiverr {font-size:14px;min-height:44px}
 }
+
+/* Keep the full business proposition readable alongside the portrait. */
+.portfolioFinal .homeHero .homeIntro h1.commercialHeadline {
+ font-size:clamp(34px,3.8vw,57px); max-width:100%;
+ line-height:1.07; letter-spacing:-.056em; margin:16px 0 18px;
+}
+.portfolioFinal .homeIntro .commercialHeadline .headlineLine {text-wrap:balance}
+.portfolioFinal .homeHero .homeIntro .heroDescription {max-width:54ch}
+.portfolioFinal .homeHero .homeIntro .homeOverline {text-wrap:balance}
+.portfolioFinal .proofBar a.proofLink {display:grid;gap:3px;color:var(--jd-ink);justify-self:start}
+.portfolioFinal .proofBar a.proofLink span {display:flex;align-items:center;color:var(--jd-accent);gap:4px;font-weight:650}
+.portfolioFinal .proofBar a.proofLink:hover strong {color:var(--jd-accent)}
+.portfolioFinal #studio .jmInfo small {text-transform:none;letter-spacing:normal}
+.portfolioFinal .jdOtherWork {margin-top:24px}
+.portfolioFinal #studio .jdProductLink {font-size:15px;min-height:42px}
+.portfolioFinal #home .homeIntro .studioHeroLinks .jdConsult {flex-basis:auto;min-height:44px}
+@media(min-width:761px) and (max-width:1050px) {
+ .portfolioFinal .homeHero .homeIntro h1.commercialHeadline {font-size:clamp(30px,3.85vw,40px)}
+}
+@media(max-width:1050px) {
+ .portfolioFinal #home .homeIntro .studioHeroLinks .jdConsult {display:none}
+}
+@media(max-width:760px) {
+ .portfolioFinal .homeHero .homeIntro h1.commercialHeadline {font-size:clamp(29px,7.85vw,46px);line-height:1.09}
+ .portfolioFinal .homeHero .homeIntro .heroDescription {font-size:16px;line-height:1.5}
+ .portfolioFinal .homeHero .homeIntro .homeOverline {max-width:420px}
+ .portfolioFinal .proofBar a.proofLink span {align-items:baseline}
+ .portfolioFinal .proofBar a.proofLink svg {width:12px;height:12px}
+}
+@media(max-width:365px) {
+ .portfolioFinal #home .homeHero .homeIntro .studioHeroLinks a {padding:10px 11px!important;font-size:13px!important}
+}
+@media(max-width:359px) {
+ .portfolioFinal #home .proofBar>div:last-child {display:block}
+ .portfolioFinal .proofBar a.proofLink {grid-template-columns:minmax(80px,.7fr) minmax(0,1fr);align-items:center;width:100%;gap:0}
+}

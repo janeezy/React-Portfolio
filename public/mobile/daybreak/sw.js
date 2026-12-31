@@ -1,4 +1,4 @@
-const base='jd-daybreak-',name=base+'bc728420b42c',assets=["index.html","install.js","manifest.webmanifest","icon-192.png","icon-512.png","facial.webp","pilates.webp","massage.webp"];
+const base='jd-daybreak-',name=base+'05ec71a1f9ef',assets=["index.html","install.js","manifest.webmanifest","icon-192.png","icon-512.png","facial.webp","pilates.webp","massage.webp"];
 const byFile=f=>new URL(f,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(assets.map(byFile))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(base)&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

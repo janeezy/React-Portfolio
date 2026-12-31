@@ -1,7 +1,7 @@
 {
-  "name": "Daybreak",
-  "short_name": "Daybreak",
-  "description": "Explore sessions and manage example appointments on your device. No reservations are sent to a studio.",
+  "name": "Daybreak · Work sample",
+  "short_name": "Daybreak sample",
+  "description": "An interactive portfolio sample by Jane Duru. Explore sessions and manage example appointments on your device. No reservations are sent to a studio.",
   "lang": "en",
   "id": "./",
   "start_url": "./index.html",
