@@ -28,7 +28,7 @@ const ventures=[
 ];
 const url=a=>'/apps/'+a.id+'/index.html';
 const previewUrl=a=>url(a)+'?preview=1';
-export function StudioHeroLinks(){return <div className="studioHeroLinks"><a className="btn" href="#services">Build with me <ArrowUpRight/></a><a className="outlineBtn" href="#contact">Hire me <ArrowUpRight/></a><a className="textBtn" href="#studio">Try my demos</a><a className="textBtn" href="#writing">Read my writing</a></div>}
+export function StudioHeroLinks(){return <div className="studioHeroLinks"><a className="btn" href="#services">Build with me <ArrowUpRight/></a><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a><a className="textBtn" href="#studio">Try my demos</a><a className="textBtn" href="#writing">Read my writing</a></div>}
 function AppPreview({app,feature=false}) {
  const ref=React.useRef(null);
  const [width,setWidth]=React.useState(0),[visible,setVisible]=React.useState(false),[loaded,setLoaded]=React.useState(false);
@@ -55,6 +55,7 @@ function AppPreview({app,feature=false}) {
   <span className="previewArrow"><ArrowUpRight/></span>
  </div>
 }
+const directGigs = {"relay":"https://www.fiverr.com/janeezy1/automate-your-business-workflows-and-connect-your-apps-using-apis","inbox":"https://www.fiverr.com/janeezy1/automate-your-business-workflows-and-connect-your-apps-using-apis","orders":"https://www.fiverr.com/janeezy1/automate-your-business-workflows-and-connect-your-apps-using-apis","trace":"https://www.fiverr.com/janeezy1/diagnose-and-fix-payment-api-and-webhook-issues","play":"https://www.fiverr.com/janeezy1/audit-your-saas-onboarding-and-rewrite-confusing-ux-copy","video":"https://www.fiverr.com/janeezy1/create-an-ai-product-explainer-or-short-video-ad-for-your-brand"};
 const newWork = [
  ['zesto','Zesto','E-commerce website','Websites','Build a custom six-pack, change the mix and check out.','Try the shop','zesto','The cart checks the quantity, remembers each mix and calculates the total before the sample checkout.'],
  ['relay','Relay','Lead automation','Workflows','Send an enquiry twice and see how I prevent duplicate sales alerts.','Run workflow','flow','The contact and the alert have separate states. Simulate an alert failure, then retry it without creating another contact.'],
@@ -82,7 +83,7 @@ function WorkTile({item:p}) {
     <div className="jdTitle"><div><span className="jdType">{p.type}</span><h3>{p.name}</h3></div><span className="jdGo">{p.action}</span></div>
   </a>
   <p>{p.desc}</p>
-  <details><summary>How it works</summary><p>{p.detail}</p><a href={p.href}>{p.action}</a></details>
+  <details><summary>How it works</summary><p>{p.detail}</p><a href={p.href}>{p.action}</a>{directGigs[p.id]&&<a href={directGigs[p.id]} target="_blank" rel="noopener noreferrer" className="jdProjectService">View gig on Fiverr</a>}</details>
  </article>
 }
 function WorkShelf(){return <div className="jdShelf">
@@ -93,7 +94,7 @@ function WorkIndex(){
  const [filter,setFilter]=React.useState('All work');
  const visible=catalogue.filter(p=>filter==='All work'||p.group===filter||(filter==='Workflows'&&['inbox','trace'].includes(p.id))||(filter==='Payments'&&p.id==='orders'));
  return <div className="jdIndex">
-   <div className="jdMast"><div><span className="kicker">SELECTED WORK</span><h2>Work you can try.</h2></div><p>Build a custom order, route a support ticket or trace a payment that went wrong. These demos use sample data.</p></div>
+   <div className="jdMast"><div><span className="kicker">SELECTED WORK</span><h2>Work you can try.</h2></div><div className="jdMastSide"><p>Build a custom order, route a support ticket or trace a payment that went wrong. These demos use sample data.</p><a className="jdFiverr" href="https://www.fiverr.com/janeezy1" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></div></div>
    <div className="jdChoices" role="group" aria-label="Filter projects">{groups.map(f=><button type="button" key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f}>{f}</button>)}</div>
    <div className="jdTiles" aria-live="polite">{visible.map(p=><WorkTile item={p} key={p.id}/>)}</div>
    <div className="jdCommission"><div><h3>What would you like to build?</h3><p>Tell me what your customers need to do and where they get stuck.</p></div><a className="btn" href="#contact">Discuss a project</a></div>
