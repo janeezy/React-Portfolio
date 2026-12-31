@@ -134,7 +134,7 @@ function TemplateEditor(){
     <label>Template<select value={layout} onChange={e=>setLayout(Number(e.target.value))}>{styles.map((v,j)=><option value={j} key={v}>{v}</option>)}</select></label>
     <label>Headline<input maxLength="52" placeholder={a.prompts[i]} value={headline} onChange={e=>change(e.target.value)}/></label>
     <div><strong>Colour palette</strong><div className="jmSwatches">{themes.map((b,j)=><button key={j} type="button" aria-label={['App colours','Charcoal','Ivory','Plum'][j]} aria-pressed={theme===j} style={{'--swatch':(b||a.palette)[0],'--edge':(b||a.palette)[2]}} onClick={()=>setTheme(j)}/>)}</div></div>
-    <div className="jmActions"><a className="jmPrimary" role="link" aria-disabled={!file} href={file||undefined} download={filename}><Download aria-hidden="true" size={18}/> Download PNG</a><button type="button" className="jmReset" onClick={reset}>Reset</button></div>
+    <div className="jmActions"><a className="jmPrimary" aria-disabled={!file} href={file||undefined} download={filename}><Download aria-hidden="true" size={18}/> Download PNG</a><button type="button" className="jmReset" onClick={reset}>Reset</button></div>
     <small>{error?'Screen unavailable. Select another app.':layout===2?'1080 × 1350 px · Portrait post':'1080 × 1920 px · Vertical graphic'}{file&&<> · <a target="_blank" rel="noopener noreferrer" href={file}>Open image</a></>}</small>
    </div>
    <div className="jmOutput"><canvas ref={ref} width="1080" height="1920" role="img" aria-label={a.name+' '+styles[layout]+'. '+(headline||a.prompts[i])}/></div>
