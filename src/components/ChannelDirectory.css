@@ -1,0 +1,128 @@
+.portfolioFinal .channelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.portfolioFinal .channelGrid .channelSection {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  margin: 0;
+  padding: clamp(14px, 1.4vw, 22px);
+}
+.portfolioFinal .channelIdentity {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.portfolioFinal .channelIdentity .avatar {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.portfolioFinal .channelIdentity h3 {
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.16;
+  margin: 0;
+  letter-spacing: -.04em;
+}
+.portfolioFinal .channelIdentity a {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--jd-muted);
+}
+.portfolioFinal .channelSection p { font-size: 15px; line-height: 1.55; margin: 0 }
+.portfolioFinal .channelSubscribe.btn { min-height: 46px; padding: 11px }
+.portfolioFinal .channelSubscribe svg:first-child { width: 23px; height: 23px }
+.portfolioFinal .videoList { display: flex; flex-direction: column; padding-top: 6px }
+.portfolioFinal .channelScreen {
+  display: grid;
+  position: relative;
+  place-items: center;
+  margin: 8px 0 0;
+  background: #191a20;
+  color: #fff;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.portfolioFinal .channelScreen img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+.portfolioFinal .channelScreen span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 38px;
+  background: #141414de;
+  border-radius: 11px;
+}
+.portfolioFinal .channelScreen:hover span { background: #a93629 }
+.portfolioFinal .channelLead,
+.portfolioFinal .channelVideo {
+  font-size: 14px;
+  line-height: 1.38;
+  letter-spacing: -.01em;
+  color: var(--jd-ink);
+  padding: 13px 0;
+  gap: 12px;
+}
+.portfolioFinal .channelLead { font-size: 16px; align-items: flex-start }
+.portfolioFinal .channelLead svg { color: var(--jd-accent); margin-top: 2px }
+.portfolioFinal .channelVideo,
+.portfolioFinal .channelLinks { border-top: 1px solid var(--jd-line) }
+.portfolioFinal .channelVideo img {
+  flex: 0 0 30%;
+  width: 30%;
+  aspect-ratio: 16/9;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.portfolioFinal .channelLinks {
+  display: flex;
+  gap: 20px;
+  padding-top: 6px;
+  margin-top: auto;
+}
+.portfolioFinal .channelLinks a { font-size: 14px; min-height: 44px }
+.portfolioFinal .channelJump { display: none }
+@media (min-width: 961px) {
+  @supports (grid-template-rows: subgrid) {
+    .portfolioFinal .channelGrid .channelSection {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+@media (max-width: 960px) {
+  .portfolioFinal .channelGrid { grid-template-columns: minmax(0, 1fr) }
+  .portfolioFinal .channelJump { display: flex; flex-wrap: wrap; gap: 0 18px }
+  .portfolioFinal .channelJump button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    color: var(--jd-accent);
+    padding: 0;
+    font-size: 14px;
+  }
+  .portfolioFinal .channelVideo img { max-width: 140px }
+}
+@media (max-width: 540px) {
+  .portfolioFinal .channelIntro { margin-bottom: 8px }
+  .portfolioFinal .channelGrid { margin: 12px 0 24px }
+  .portfolioFinal .channelJump { gap: 0 13px }
+  .portfolioFinal .channelJump button { font-size: 13px }
+  .portfolioFinal .channelSection p { font-size: 14px }
+}
