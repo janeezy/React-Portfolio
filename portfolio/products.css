@@ -125,11 +125,7 @@
 .response p{margin-top:11px}
 .response+.btn,.response+.underline{margin-top:15px;min-height:44px}
 .previewCase .note{font-size:.9rem;color:var(--sub);border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
-.lineItem{display:flex;justify-content:space-between;gap:7px;line-height:1.45;color:#d3d3d8;padding-block:6px;font-size:1rem;align-items:center}
-#amounts{margin-top:22px}
-.lineItem.net{border-top:1px solid var(--line);margin-top:7px;padding-top:13px}
-.lineItem b{font-family:Mono,monospace;font-weight:400;color:#fff}
-.lineItem.delta{color:#a7c7fc;font-weight:650}.lineItem.delta b{color:inherit}
+
 .cost{font-size:2.4rem;letter-spacing:-.04em}
 .costBar{height:6px;border-radius:3px;background:#ffffff20;margin:8px 0 14px}
 .costBar span{display:block;background:var(--accent);height:100%;border-radius:3px;transform-origin:left;animation:costIn .4s ease both}
@@ -188,7 +184,7 @@
  .sampleScene,.productEnd{padding-block:53px;gap:39px}
  .previewCase{order:-1;padding:25px 19px 23px;border-radius:13px}
  .previewCase h3{font-size:1.62rem}
- .options button{padding:11px 13px}.lineItem{font-size:.95rem}
+ .options button{padding:11px 13px}
  .builderStory h2,.productEnd h2{font-size:clamp(1.96rem,8vw,3rem)}
  .singleProduct footer{padding-block:18px 38px;justify-content:flex-start;gap:6px 21px}
  .singleProduct footer a{font-size:.94rem}
@@ -198,9 +194,19 @@
  .projectName .kicker:before{display:none}
  .journalTitle h2{font-size:1.85rem}
  .previewCase{padding-inline:15px}
- .lineItem{font-size:.9rem}.lineItem b{font-size:.85rem}
+
  .projectHero .btn{padding-inline:14px}
  .productEnd .btn{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){.projectHero .keyArt img,.rise,.projectIntro,.projectName,.gleam,.costBar span{animation:none!important}.keyArt>img{transition:none!important;transform:none!important}}
 
+
+/* Unannounced products */
+.labProduct.upcoming{grid-template-rows:auto auto auto 1fr}
+.labProduct.upcoming .underline{align-self:end}
+.keyArt.cashproof{display:grid;place-items:center;container-type:inline-size;background:radial-gradient(ellipse at 30% 110%,#103688 0%,transparent 55%),radial-gradient(ellipse at 97% -30%,#234faa,transparent 58%),linear-gradient(115deg,#050912,#090f21 70%,#060814)}
+.keyArt .initial{font:830 38cqw/1 Display,Arial,sans-serif;letter-spacing:-.06em;transform:skew(-9deg);padding-right:.1em;background:linear-gradient(156deg,#a4c0f6 3%,#fff 30%,#7795d1 58%,#e0ecff 78%,#244b9e 98%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(.65cqw .65cqw 0 #305fc8) drop-shadow(0 1.8cqw 3.8cqw #0060ff86)}
+.teaserPage .projectHero{min-height:calc(100svh - 104px)}
+.teaserPage .projectIntro>p{margin-top:24px}
+@media(max-width:760px){.teaserPage .projectHero{min-height:auto}}
+@media(forced-colors:active){.keyArt .initial{color:CanvasText}}

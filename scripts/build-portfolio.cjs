@@ -25,7 +25,7 @@ for(const name of fs.readdirSync(path.join(site,'products'))){
  const url='/products/'+name+'/';
  assert.ok(markup.includes('href="'+url+'"'));
  assert.ok(fs.existsSync(path.join(out,url,'index.html')));
- paths.push(url);
+ if(!/name="robots" content="noindex/.test(fs.readFileSync(path.join(out,url,'index.html'),'utf8')))paths.push(url);
 }
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'<url><loc>https://www.janeduru.site'+p+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Portfolio checked and built. Pages:',paths.length);
