@@ -37,9 +37,9 @@ function useUploads() {
   return uploads;
 }
 
-function Thumbnail({ id }) {
+function Thumbnail({ id,handle }) {
   return <img loading="lazy" alt="" width="480" height="270"
-    src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}/>;
+    onError={e=>{if(!e.currentTarget.src.startsWith("data:"))e.currentTarget.src=avatars[handle]}} src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}/>;
 }
 
 function Channel({ channel, uploads, playing, onPlay }) {
@@ -58,6 +58,7 @@ function Channel({ channel, uploads, playing, onPlay }) {
       </div>
     </div>
     <p>{description}</p>
+    <a className="related" href={handle==='theriddleplayground'?'#books':handle==='iamjaneezy'?'#classes':'#products-affirm'}>{handle==='theriddleplayground'?'Get the riddle books':handle==='iamjaneezy'?'Learn AI filmmaking':'Explore the project'} ↗</a>
     <a className="btn channelSubscribe" href={`${url}?sub_confirmation=1`}
       target="_blank" rel="noopener noreferrer" aria-label={`Subscribe to ${name} on YouTube`}>
       <Youtube aria-hidden="true"/> Subscribe <ArrowUpRight aria-hidden="true"/>
@@ -71,7 +72,7 @@ function Channel({ channel, uploads, playing, onPlay }) {
           src={`https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&playsinline=1`}/> :
         <button className="channelScreen" type="button" aria-label={`Play ${first.title}`}
           onClick={() => onPlay(first)}>
-          <Thumbnail id={first.id}/>
+          <Thumbnail handle={handle} id={first.id}/>
           <span><Play aria-hidden="true" fill="currentColor"/></span>
         </button>}
       <a className="channelLead" href={`https://www.youtube.com/watch?v=${current.id}`} target="_blank" rel="noopener noreferrer">
@@ -80,7 +81,7 @@ function Channel({ channel, uploads, playing, onPlay }) {
       {(current.id === first.id ? more : [first, ...more]).filter(v => v.id !== current.id).map(video =>
         <a key={video.id} className="channelVideo" href={`https://www.youtube.com/watch?v=${video.id}`}
           target="_blank" rel="noopener noreferrer">
-          <Thumbnail id={video.id}/><span>{video.title}</span>
+          <Thumbnail handle={handle} id={video.id}/><span>{video.title}</span>
         </a>)}
       <div className="channelLinks">
         <a href={`${url}/videos`} target="_blank" rel="noopener noreferrer" aria-label={`All videos from ${name} on YouTube`}>
