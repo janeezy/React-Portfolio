@@ -32,6 +32,7 @@ const work=[
  ['trace','Payment recovery','Payments','Find the incorrect order ID mapping, fix it and replay the confirmation. Test a duplicate to check the order updates only once.','fix','demo'],
  ['pocket','Pocket Ledger','Web & mobile','Explore a mobile finance prototype. Set a budget or add a saving goal to see how the screens fit together.',null,'phone'],
  ['relay','Relay','Automation','Send a sales enquiry twice. Watch the workflow create one contact and alert the sales team only once.','auto','demo'],
+ ['riddle','The Riddle Playground','AI video','Can you beat Big Head in three seconds? I paired the original character voices with real gameplay, timed the reveal and brought all three books into the closing shot.','ad','video','riddle-playground.mp4'],
  ['game','Game Night','AI video','A 30-second ad for The Riddle Playground. The viewer has five seconds to solve a riddle before the answer and the book reveal.','ad','video','game-night.mp4'],
  ['nuit','Nuit 04','AI video','A 12-second fragrance concept ad built around warm light, product detail and a three-line script.','ad','video','show_nuit.mp4'],
  ['play','First-time player experience','Writing & design','Try the before-and-after onboarding flow for The Riddle Playground and see what changes in the first few seconds.','write','demo'],
@@ -55,13 +56,13 @@ const work=[
 const projects=Object.fromEntries(work.map(p=>[p[0],p]));
 const more=$('#showMore'),workgrid=$('#workgrid');
 function art([slug,title,group,body,gig,kind,file]){
- const special={game:'game-night',nuit:'show_nuit-0',pace:'show_pace-0',story:'demos_media_relay-cover',queue:'show_saas',sales:'mobile_sales_cover',support:'mobile_support_cover',help:'show_help'};
+ const special={riddle:'riddle',game:'game-night',nuit:'show_nuit-0',pace:'show_pace-0',story:'demos_media_relay-cover',queue:'show_saas',sales:'mobile_sales_cover',support:'mobile_support_cover',help:'show_help'};
  const name=kind==='gallery'?'show_'+file[0]:special[slug]||'demos_media_'+slug+'-cover';
  let visual=kind==='phone'?[1,2].map(n=>`<img loading="lazy" src="assets/mobile_screens_${slug}-${n}.jpg" alt="">`).join(''):`<img loading="lazy" src="assets/${name}.webp" alt="">`;
  return `<button class="project" data-project="${slug}"><span class="art ${kind} ${slug}">${visual}${kind==='video'?'<span class="circle">'+ico('play')+'</span>':''}</span><h3>${title}</h3><p>${group} &nbsp; / &nbsp; ${{phone:'Mobile prototype',desk:'Interactive sample',demo:'Interactive demo',gallery:'Design sample',video:'Watch sample'}[kind]}</p></button>`;
 }
 let currentWork,shown,filterName;
-const highlights=['pocket','game','daybreak','inbox','zesto','nuit'].map(id=>projects[id]);
+const highlights=['pocket','riddle','daybreak','inbox','zesto','nuit'].map(id=>projects[id]);
 function drawWork(group){
  if(group){workSelect.value=group;filterName=group;currentWork=group==='Featured'?highlights:group==='All work'?[...highlights,...work.filter(item=>!highlights.includes(item))]:work.filter(w=>w[2]===group);shown=6;}
  workgrid.innerHTML=currentWork.slice(0,shown).map(art).join('');
@@ -77,7 +78,7 @@ more.onclick=()=>{if(filterName==='Featured'){$('#filters').lastElementChild.cli
 function openProject(slug){
  const [id,title,group,desc,gig,kind,file]=projects[slug];let media='';
  const cta=gig?order(gig,{auto:'Automate my workflow',fix:'Fix my integration',write:'Improve my UX copy',ad:'Create my video'}[gig]+' on Fiverr'):'<button data-book class="btn red">Discuss a similar project</button>';
- const moreAction=slug==='game'?link('https://theriddleplaygound.com/play','Play the game'):slug==='relay'?trial('story','Watch walkthrough'):slug==='story'?trial('relay'):slug==='store'?trial('pocket','Try the prototype'):slug==='lumeDesign'?trial('lume','Try booking'):slug==='help'?trial('trace','Try recovery'):'';
+ const moreAction=slug==='riddle'?link('https://theriddleplaygound.com/easy-play','Play this round'):slug==='game'?link('https://theriddleplaygound.com/play','Play the game'):slug==='relay'?trial('story','Watch walkthrough'):slug==='story'?trial('relay'):slug==='store'?trial('pocket','Try the prototype'):slug==='lumeDesign'?trial('lume','Try booking'):slug==='help'?trial('trace','Try recovery'):'';
  if(kind==='video')media=`<div class="stage"><video controls autoplay playsinline class="${['pace','nuit'].includes(id)?'vertical':''}" src="studio/${file}"></video></div>`;
  else if(kind==='gallery')media=`<div class="gallery">${file.map((name,i)=>`<img src="assets/show_${name}.webp" alt="${title} sample ${i+1}">`).join('')}</div><div class="galleryNav"><button class="underline">Previous</button><span></span><button class="underline">Next</button></div>`;
  else media=`<iframe title="${title} sample" class="demo" src="samples/${id}${['phone','desk'].includes(kind)?'/index.html?embed=1':'.html'}"></iframe>`;
@@ -105,7 +106,7 @@ const offers=[
  ['Websites, dashboards & mobile apps','I turn a customer journey into a working product, from the first mobile screen to the integrations, error states and tests behind it.','pocket',null,'React, React Native, Expo, TypeScript, JavaScript and Tailwind','frontend'],
  ['UI/UX, templates & launch graphics','I design the screens your customers use and the material that brings them there. That includes website templates, app store screenshots, carousels and campaign graphics.','store',null,'Prototypes, mobile UI, social templates and brand campaigns'],
  ['Technical writing & UX copy','I rewrite confusing onboarding screens and create API guides, help articles and operating procedures that show readers what to do next.','play','write','Onboarding audits, knowledge bases and developer guides','writing'],
- ['AI video, ads & product explainers','I script, storyboard and edit AI-assisted adverts, demos and short films, with cuts for social, websites and product launches.','game','ad','Creative direction, video editing, storyboards and launch reels','creative'],
+ ['AI video, ads & product explainers','I script, storyboard and edit AI-assisted adverts, demos and short films, with cuts for social, websites and product launches.','riddle','ad','Creative direction, video editing, storyboards and launch reels','creative'],
  ['Sales, customer experience & retention','I help teams qualify prospects, follow up after demos, onboard new customers and respond when an account is at risk.','sales',null,'Discovery, account management, enablement and coaching','commercial']
 ];
 $('#offers').innerHTML=offers.map(([name,body,sample,gig,tags,cv],i)=>`<details name="offer" ${i===0?'open':''}><summary>${name}${ico('plus')}</summary><div><p>${body}</p><small>${tags}</small><div class="actions">${gig?order(gig):book}${trial(sample,'View sample')}${cv?link('/cv-jane-'+cv+'.pdf','View CV'):''}</div></div></details>`).join('');
