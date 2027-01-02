@@ -1,0 +1,129 @@
+.brand img{width:45px;height:auto;flex:none}
+.brand{font-size:clamp(1.2rem,1.55vw,1.68rem)}
+nav{gap:clamp(13px,1.5vw,34px)}
+.right{gap:17px}
+.supportNav{display:inline-flex;align-items:center;font-size:.95rem;font-weight:595;min-height:44px;white-space:nowrap;letter-spacing:-.02em}
+.supportNav span{white-space:pre}
+.supportNav svg{color:var(--accent);width:19px;margin-right:6px;transition:transform .32s ease}
+.supportNav:hover svg,.supportNav:focus-visible svg{transform:scale(1.13);fill:var(--accent)}
+.mobileName{display:none}
+.hero .pitch a{font-weight:655;border-bottom:1px solid var(--accent)}
+.hero .pitch a:hover{color:white}
+.workflowStory,.contactGrid,.supportPitch{display:grid;grid-template-columns:46% 46%;justify-content:space-between;align-items:center}
+.workflowStory h2,.contactGrid h2,.supportPitch h2{font-size:clamp(2.45rem,4.35vw,5.25rem);max-width:16ch}
+.workflowStory p:not(.kicker),.supportPitch p:not(.kicker){margin-top:19px;max-width:48ch}
+.workflowStory .lead{font-size:clamp(1.1rem,1.35vw,1.45rem);line-height:1.45;color:white}
+.workflowStory .actions,.contactGrid .actions,#learn .actions{margin:28px 0 0;gap:12px 21px}
+.workflowPreview{background:linear-gradient(145deg,#222226,#141415);border:1px solid var(--line);border-radius:18px;padding:clamp(21px,3vw,54px);min-width:0}
+.workflowTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.workflowTop strong{font-size:clamp(1.22rem,1.8vw,2rem);letter-spacing:-.04em}
+.workflowTop small{font:400 .82rem Mono,monospace;text-transform:uppercase;color:var(--sub)}
+#storySteps{list-style:none;padding:0;counter-reset:event;margin:30px 0 4px}
+#storySteps li{position:relative;display:grid;gap:4px;padding:0 0 32px 57px;line-height:1.4}
+#storySteps li:before{display:grid;place-items:center;counter-increment:event;content:'0' counter(event);position:absolute;top:3px;left:0;z-index:1;border:1px solid #67676a;background:#202023;color:#bbb;font:400 .9rem Mono,monospace;border-radius:50%;width:36px;height:36px;transition:color .3s,border .3s}
+#storySteps li:not(:last-child):after{content:'';position:absolute;left:18px;top:40px;height:calc(100% - 36px);width:1px;background:#ffffff3d}
+#storySteps li.done:before{border-color:var(--accent);color:white;background:#742824}
+#storySteps li.done:after{background:var(--accent)}
+#storySteps li:last-child{padding-bottom:18px}
+#storySteps li span{color:var(--sub);font-size:.98rem}
+.workflowPreview #storyStatus{margin-top:0;border-top:1px solid var(--line);padding-top:18px;line-height:1.5;min-height:4.7em;font-size:1rem}
+#storyReset{min-height:44px}
+#storyReset:disabled{opacity:.55;cursor:default}
+.supportPitch{padding:clamp(28px,5vw,85px);grid-template-columns:56% 35%;background:radial-gradient(ellipse at 94% 90%,#63262277,transparent 58%),#18181a;border-radius:16px;border:1px solid var(--line)}
+.supportLinks{display:flex;align-items:flex-start;flex-direction:column;justify-self:center;gap:12px}
+.supportLinks a.underline,.workflowStory a.underline,.contactGrid a.underline,#learn .actions .underline,#books .actions a{display:inline-flex;align-items:center;min-height:44px}
+.supportLinks .btn{margin-bottom:4px}
+#support{padding-bottom:0}
+.contactGrid{margin-bottom:clamp(60px,7vw,100px);align-items:start}
+.contactGrid>div:first-child{padding-top:25px}
+.contactGrid .actions{max-width:25em}
+.contactGrid>div,.workflowStory>div{min-width:0}
+.contactGrid .kicker{color:#fff}
+#messageForm,.viewer.formDialog{border:1px solid var(--line);background:var(--surface);border-radius:16px}
+#messageForm,.formDialog #panel{padding:clamp(20px,3vw,44px)}
+#messageForm h3{margin-bottom:24px}
+.viewer.formDialog{width:min(610px,94vw);max-height:91dvh}
+.formDialog .panelTop{background:var(--surface)}
+.enquiry{display:grid;row-gap:19px}
+.enquiry label{display:grid;gap:8px;font-size:.92rem;font-weight:570;color:#f8f8f8}
+.enquiry .pair{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.enquiry :is(input,textarea,select){font:400 1rem/1.35 var(--font);appearance:auto;border-radius:9px;border:1px solid #ffffff38;background:#101012;color:#fff;min-width:0;width:100%;padding:13px 14px;min-height:48px;color-scheme:dark;box-sizing:border-box}
+.enquiry :is(label,.pair){min-width:0}
+.enquiry textarea{resize:vertical;min-height:115px}
+.enquiry :is(input,textarea,select):focus{outline:2px solid var(--accent);outline-offset:1px}
+.enquiry :is(p,small){font:400 .915rem/1.45 var(--font);color:var(--sub)}
+.enquiry .actions{margin:0;gap:8px 18px}
+.enquiry .actions button,.enquiry .actions a{min-height:44px}
+.enquiry .trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.enquiry .feedback:empty{display:none}
+.enquiry .feedback{color:#fff}
+.enquiry .feedback a{text-decoration:underline;text-underline-offset:3px}
+.enquiry .feedback button{margin-top:10px;text-decoration:underline}
+.enquiry .feedback[tabindex]:focus{outline:none}
+.enquiry button:disabled{opacity:.7;cursor:wait}
+#books{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(18px,2.4vw,48px)}
+#books article{display:flex;flex-direction:column}
+#books .cover{width:100%;background:#151517;aspect-ratio: .74}
+#books .cover:not(.spread) img{object-fit:contain}
+#books .actions{align-items:flex-start;gap:5px 16px;margin-top:auto}
+#books .actions a{font-weight:595;line-height:1.3}
+#books h3{margin-bottom:8px}
+#books .amazon{display:flex;gap:7px;letter-spacing:-.02em}
+#books .amazon:after{content:'↗';color:var(--accent)}
+#library .titleRow p:not(.kicker){max-width:30em}
+#library .series{margin-top:32px}
+@media(min-width:1025px) and (max-width:1230px){
+  nav{gap:12px}nav a{font-size:.82rem}.right{gap:10px}.brand img{width:38px}.supportNav span{display:none}.bar{gap:10px}.bar .btn{padding-inline:13px}.bar .brand{font-size:1.22rem}.bar .supportNav{font-size:.87rem}
+}
+@media(max-width:940px){
+  .contactGrid,.workflowStory{grid-template-columns:1fr;gap:38px}
+  .workflowStory p:not(.kicker){max-width:62ch}
+  .contactGrid>div:first-child{padding:0}
+  .contactGrid .actions{max-width:none}
+  .supportPitch{grid-template-columns:53% 40%}
+  #books{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .bar .brand img{width:40px}
+ body:not(.singleProduct) .brand span{display:none}
+ .bar .right{gap:13px}
+ .supportNav{font-size:.9rem}
+ .intro .mobileName{display:inline}
+ .intro .company,.intro .bio .sep{display:none!important}
+ .hero .bio{font-size:clamp(.72rem,2.95vw,.9rem)}
+ .hero .pitch{line-height:1.42}
+ .workflowStory,.supportPitch{grid-template-columns:1fr;gap:30px}
+ .workflowStory h2,.contactGrid h2,.supportPitch h2{font-size:clamp(2rem,8vw,3rem)}
+ .supportPitch{padding:29px 23px}
+ .supportLinks{justify-self:start;gap:5px}
+ .workflowTop small{font-size:.74rem}
+ #storySteps li{padding-left:49px}
+ .supportPitch p:not(.kicker),.workflowStory p:not(.kicker){margin-top:15px}
+ .workflowStory .actions{gap:9px 16px}
+ .workflowPreview .btn{padding-inline:14px}
+ .contactGrid .actions{gap:10px 12px}
+ .contactGrid .btn{padding-inline:14px}
+ .enquiry .pair{grid-template-columns:1fr}
+ .formDialog #panel{padding:19px}
+ .enquiry{row-gap:15px}
+ .enquiry label{gap:5px}
+ #books{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 15px}
+ #books .actions{margin-top:0;gap:0}
+ #books .actions a{font-size:.9rem}
+ #books .cover{border-radius:6px}
+ #library .titleRow p:not(.kicker){max-width:none}
+}
+@media(max-width:400px){
+ .bar .right{gap:10px}.supportNav span{display:none}
+ .bar .brand img{width:38px}.bar{gap:5px}
+ .bar .btn{padding-inline:11px}
+ .contactGrid .actions{gap:6px 12px}
+ .workflowPreview{padding:22px 16px}
+ #storySteps li{padding-left:43px}#storySteps li:before{width:30px;height:30px}#storySteps li:not(:last-child):after{left:15px;top:35px;height:calc(100% - 30px)}
+ .supportPitch{padding:26px 18px}
+ .supportNav svg{width:17px;margin-right:4px}
+ #messageForm{padding:20px 16px}
+ .enquiry select{font-size:1rem;padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.supportNav svg,#storySteps li:before{transition:none}}
+.directLink{margin-top:20px;overflow-wrap:anywhere}.directLink a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent)}.directLink a:hover{color:#fff}

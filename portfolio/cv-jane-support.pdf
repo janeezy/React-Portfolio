@@ -1,0 +1,72 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3753 >>
+stream
+0.063 0.125 0.165 rg 0 690 612 102 re f
+0.40 0.77 0.68 rg 0 686 612 4 re f
+1 1 1 rg BT /F2 29 Tf 1 0 0 1 42 747 Tm (JANE DURU) Tj ET
+0.74 0.96 0.72 rg BT /F2 16 Tf 1 0 0 1 42 717 Tm (Technical Support & Payments Specialist) Tj ET
+0.86 0.92 0.92 rg BT /F1 9 Tf 1 0 0 1 42 699 Tm (LISBON, PORTUGAL  |  REMOTE, CONTRACT & CONSULTING) Tj ET
+0.063 0.125 0.165 rg BT /F1 9 Tf 1 0 0 1 42 660 Tm (janeduru.site  |  linkedin.com/in/janeezy  |  janeezyofficial@gmail.com) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 636 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 619 Tm (Customer support and enablement specialist with hands-on engineering experience and a) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 606 Tm (background in fintech. Bridges customer issues, product operations and engineering delivery.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 588 Tm (SELECTED ACHIEVEMENTS) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 571 Tm (-) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 571 Tm (Lead technical support operations, customer escalations, prioritisation and engineering) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 558 Tm (handoffs.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 540 Tm (-) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 540 Tm (Investigated checkout, refund and webhook issues; coordinated technical resolution and) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 527 Tm (customer communication.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 509 Tm (-) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 509 Tm (Contributed to fixes and improvements in settlement reporting, query efficiency and data) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 496 Tm (handling.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 478 Tm (-) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 478 Tm (Created operational workflows and documentation to support more consistent technical) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 55 465 Tm (service delivery.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 447 Tm (RELEVANT EXPERIENCE) Tj ET
+0.063 0.125 0.165 rg BT /F2 10 Tf 1 0 0 1 42 430 Tm (2026-present | Independent payments and SaaS contract) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 415 Tm (Customer Support & Enablement Specialist / support desk lead; escalations, automation and) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 402 Tm (technical documentation.) Tj ET
+0.063 0.125 0.165 rg BT /F2 10 Tf 1 0 0 1 42 384 Tm (2022-2025 | Frontend engineering) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 369 Tm (API integration, debugging, user-facing applications and testing.) Tj ET
+0.063 0.125 0.165 rg BT /F2 10 Tf 1 0 0 1 42 351 Tm (Earlier | Financial services) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 336 Tm (Client advisory, fintech operations, customer education and relationship management.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 318 Tm (SKILLS & TOOLS) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 301 Tm (Payment flows, REST APIs, webhooks, incident management, technical investigation, refund and) Tj ET
+0.063 0.125 0.165 rg BT /F1 10 Tf 1 0 0 1 42 288 Tm (settlement reporting, Jira Service Management, Confluence, React, TypeScript.) Tj ET
+0 0.42 0.39 rg BT /F2 10 Tf 1 0 0 1 42 270 Tm (TRAINING & PUBLIC WORK) Tj ET
+0.063 0.125 0.165 rg BT /F1 9 Tf 1 0 0 1 42 253 Tm (Meta Front-End Developer certificate \(2022\); JavaScript and responsive web development training; medical) Tj ET
+0.063 0.125 0.165 rg BT /F1 9 Tf 1 0 0 1 42 240 Tm (studies. Portfolio and public samples: janeduru.site.) Tj ET
+0.30 0.38 0.42 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Public role-specific profile | Client identities omitted | December 2026) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4200
+%%EOF

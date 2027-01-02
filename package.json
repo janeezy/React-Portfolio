@@ -22,11 +22,13 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "node scripts/generate-brand-assets.cjs && react-scripts build",
+    "build": "node scripts/build-portfolio.cjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "test:studio": "node scripts/verify-studio.cjs",
-    "prebuild": "npm run test:studio"
+    "prebuild": "npm run test:studio",
+    "build:legacy": "node scripts/generate-brand-assets.cjs && react-scripts build",
+    "products": "node scripts/build-products.cjs"
   },
   "eslintConfig": {
     "extends": [

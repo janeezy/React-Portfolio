@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Trace | Payment diagnostics sandbox</title>
+<style>
+@font-face{font-family:TraceSans;src:url(../fonts/sans.woff) format("woff");font-display:swap}
+@font-face{font-family:TraceSans;src:url(../fonts/bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--surface:#14191c;--line:#2a3235;--quiet:#a3b0b7;--mint:#68f2c0;--gold:#ffcc83;--red:#ff998b;--steel:#8bb5ff;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:#f3f6f7;background:#0b0f11;font:1rem/1.5 TraceSans,Arial,sans-serif}
+h1,h2,h3,p,pre,dl,dd,ol{margin:0}
+button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-size:.9rem;font-weight:700;border-radius:9px;transition:background .15s,border-color .15s,color .15s}
+button:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+button:disabled{cursor:default}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+header{border-bottom:1px solid var(--line);background:#101416}
+.wrap{width:min(1110px,91.5%);margin:auto}
+header .wrap,.heading,.brand,.controls,.sectionTitle,.stageName,.mode,.result,footer,dt,dd,.infoTitle{display:flex;align-items:center}
+header .wrap,.heading,.sectionTitle,footer{justify-content:space-between;gap:16px}
+header .wrap{min-height:76px;padding:12px 0}
+.brand{gap:9px;font-size:1.58rem;letter-spacing:-.05em;font-weight:700;line-height:1.1}
+.brand>svg{width:35px;height:35px;color:var(--mint);stroke-width:2.5}
+.mode{font-size:.84rem;letter-spacing:0;font-weight:400;color:#b8c5cb;gap:7px;margin-left:10px;padding:4px 0 4px 18px;border-left:1px solid #394245}
+.mode svg{width:16px;height:16px}
+.cases{display:flex;gap:4px;border-radius:11px;padding:4px;background:#090d0e;border:1px solid var(--line)}
+.cases button{min-height:36px;font-size:.87rem;font-weight:400;color:#b7c1c6;padding:0 16px;border-radius:7px}
+.cases [aria-pressed=true]{color:var(--mint);background:#19362f;box-shadow:inset 0 0 0 1px #2c5146}
+main.wrap{padding:clamp(22px,3vw,39px) 0}
+.heading{margin-bottom:23px}
+.overline{color:#a7b6bc;font: .84rem/1.5 var(--mono);letter-spacing:.025em;margin-bottom:6px}
+h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.045em;text-wrap:balance}
+.controls{gap:10px;flex-shrink:0}
+.secondary{background:var(--surface);border:1px solid #394346;padding:0 15px}
+#reset{padding:0 11px;color:#c4cdd1}
+.strip,.panel{border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 20px;padding:21px 0;background:linear-gradient(115deg,#182324,#141a1d 60%)}
+.stat{padding:0 clamp(16px,2.1vw,30px)}
+.stat+.stat{border-left:1px solid #303a3d}
+dt{color:#abb9c0;font-size:.89rem;gap:7px}
+dt svg{width:17px;height:17px}
+dd{gap:8px;margin-top:6px;font-size:1.34rem;letter-spacing:-.025em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+dd svg{width:21px;height:21px}
+.mint{color:var(--mint)}.red{color:var(--red)}.gold{color:var(--gold)}.steel{color:var(--steel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:stretch;gap:20px}
+.sectionTitle,.tabs{padding:0 23px;min-height:62px;border-bottom:1px solid var(--line)}
+h2{font-size:1.1rem;letter-spacing:-.02em}
+.sectionTitle span,time,.code,pre{font-family:var(--mono)}
+.sectionTitle span,time{color:var(--quiet);font-size:.8rem}
+ol{list-style:none;padding:12px}
+li{position:relative}
+li:not(:last-child)::after{content:"";position:absolute;left:30px;top:calc(50% + 17px);height:calc(100% - 34px);border-left:1px dashed #465156;pointer-events:none}
+.stage{position:relative;width:100%;text-align:left;justify-content:flex-start;padding:14px 12px;gap:13px;border:1px solid transparent;border-radius:11px;min-height:74px}
+.stage[aria-pressed=true]{background:#1b302c;border-color:#376558}
+.stage[aria-pressed=true].fault{background:#302322;border-color:#66403c}
+.stage>i,.infoTitle i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#252e32;font-style:normal}
+i.mint{background:#1c3c34}i.red{background:#442b29}i.gold{background:#382f21}i.steel{background:#202f43}
+.stage>span{display:block;flex:1}
+.stageName{gap:9px;font-size:1rem;letter-spacing:-.015em;line-height:1.3}
+.stage small{display:block;margin-top:3px;color:#afbdc4;font-size:.85rem;font-weight:400;line-height:1.35}
+time{font-weight:400;white-space:nowrap;letter-spacing:-.02em}
+.inspector{display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;gap:23px}
+.tabs button{position:relative;min-height:61px;border-radius:0;color:#aab7bf;font-weight:400}
+.tabs button[aria-pressed=true]{color:var(--mint)}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;width:100%;height:2px;background:var(--mint)}
+.detail{flex:1;display:flex;flex-direction:column;gap:13px;padding:23px 24px 20px}
+.infoTitle{gap:11px}
+.infoTitle h3{font-size:1.23rem;letter-spacing:-.025em;line-height:1.25}
+.detail p{color:#c6d0d5;font-size:1rem;line-height:1.52}
+.code,pre{display:block;padding:13px 15px;border:1px solid #2b3539;border-radius:9px;background:#0b1012;font-size:.82rem;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+.code{margin-top:auto}
+pre{color:#b5eddb;max-height:300px;overflow:auto}
+.action{padding:0 24px 22px}
+#run{width:100%;background:var(--mint);font-size:.98rem;color:#05241c;min-height:48px}
+#run:disabled{color:var(--mint);background:#1d3832}
+.result{min-height:24px;font-size:.83rem;color:#aebdc3;line-height:1.4;margin-top:10px;justify-content:center;gap:7px;text-align:center}
+.result svg{width:15px;height:15px}
+footer{font-size:.87rem;color:var(--quiet);margin-top:19px}
+footer p{display:flex;align-items:center;gap:8px}
+footer svg{width:16px;height:16px}
+#notice{color:var(--mint)}
+@media(hover:hover){
+.cases button:hover,.tabs button:hover,#reset:hover{color:white}
+.secondary:hover,.stage:hover{background:#20282b;border-color:#435055}
+#run:not(:disabled):hover{background:#8ffbd6}
+}
+@media(max-width:940px){
+.stage{padding:12px 8px;gap:10px}
+li:not(:last-child)::after{left:26px}
+.detail{padding:20px}
+.sectionTitle,.tabs{padding:0 18px}
+.action{padding:0 20px 20px}
+.grid{gap:14px}
+.stageName{font-size:.94rem}
+time{font-size:.76rem}
+}
+@media(max-width:795px){
+.wrap{width:min(625px,92%)}
+.grid{grid-template-columns:1fr}
+.heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:16px}
+.controls{flex-direction:row-reverse;gap:6px}
+.controls button{font-size:.85rem;min-height:39px}
+.stat{padding:0 14px}
+dt{font-size:.85rem}dd{font-size:1.12rem}
+.strip{padding:17px 0;margin-bottom:14px}
+header .wrap{gap:10px}.brand{font-size:1.4rem}.mode{padding-left:12px;margin-left:4px}
+.cases button{padding:0 12px}
+.sectionTitle{min-height:52px}
+.stage{min-height:64px;padding:10px 8px}
+.stage small{margin-top:2px}
+ol{padding:8px}
+footer{align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media(max-width:580px){
+header .wrap{align-items:stretch;flex-direction:column;padding:15px 0}
+.brand>svg{width:30px;height:30px}
+.cases button{flex:1;white-space:nowrap;padding:0 5px}
+.strip{grid-template-columns:1fr 1fr;padding:0}
+.stat{padding:13px 16px}
+.stat:nth-child(odd){border-left:0}
+.stat:nth-child(n+3){border-top:1px solid var(--line)}
+.stageName{font-size:.93rem}
+.stage small{font-size:.81rem}
+.stage{gap:9px}
+.tabs{gap:20px;min-height:52px}.tabs button{min-height:52px}
+.detail{padding:18px}.action{padding:0 18px 18px}
+.overline{font-size:.8rem}
+}
+@media(max-width:390px){
+.stat{padding:12px}.stage>i{width:28px;height:28px}
+li:not(:last-child)::after{left:23px;top:calc(50% + 14px);height:calc(100% - 28px)}
+.stage{padding:10px 6px 10px 8px;gap:7px}
+time{font-size:.75rem}
+.tabs{gap:14px;padding:0 13px}.tabs button{font-size:.85rem;gap:5px}
+.detail,.action{padding-left:15px;padding-right:15px}
+.stageName{font-size:.89rem}
+dt svg{display:none}
+dd{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h15l-7 14H4l4-8M29 9h-5l-7 14h12" stroke-width="3.6" stroke-linejoin="round"/></svg>Trace<span class="mode"><span data-icon="lab"></span>Sandbox</span></div>
+  <div class="cases" role="group" aria-label="Sample payment case">
+    <button id="stuck" aria-pressed="true">Stuck order</button>
+    <button id="declined" aria-pressed="false">Declined card</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><p class="overline" id="order"></p><h1 id="headline"></h1></div>
+    <div class="controls"><button id="reset"><span data-icon="reset"></span>Reset</button><button id="report" class="secondary"><span data-icon="download"></span>Download report</button></div>
+  </div>
+  <dl class="strip">
+    <div class="stat"><dt><span data-icon="coin"></span>Amount</dt><dd id="amount"></dd></div>
+    <div class="stat"><dt><span data-icon="card"></span>Payment</dt><dd id="payment"></dd></div>
+    <div class="stat"><dt><span data-icon="box"></span>Order</dt><dd id="orderState"></dd></div>
+    <div class="stat"><dt><span data-icon="layers"></span>Paid updates</dt><dd id="writes"></dd></div>
+  </dl>
+  <div class="grid">
+    <section class="panel" aria-labelledby="trailHeading">
+      <div class="sectionTitle"><h2 id="trailHeading">Event trail</h2><span>Time in UTC</span></div>
+      <ol id="trail"></ol>
+    </section>
+    <section class="panel inspector" aria-label="Event inspector">
+      <div class="tabs" role="group" aria-label="Inspect selected event">
+        <button id="diagnosis" aria-pressed="true"><span data-icon="wave"></span>Diagnosis</button>
+        <button id="payload" aria-pressed="false"><span data-icon="code"></span>Event data</button>
+      </div>
+      <div id="detail" class="detail" aria-live="polite"></div>
+      <div class="action">
+        <button id="run"></button>
+        <div class="result" id="result" role="status"></div>
+      </div>
+    </section>
+  </div>
+  <footer><p><span data-icon="shield"></span>Fictional data. No payments or live API calls.</p><span id="notice" role="status"></span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const paths = {
+  lab:"M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10",
+  reset:"M4 5v6h6M4 11a8 8 0 1 1 2 7",
+  download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  coin:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M15 8.5a4 4 0 1 0 0 7M7 11h6m-6 2h6",
+  card:"M3 5h18v14H3zM3 10h18M6 15h3",
+  box:"m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5",
+  layers:"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
+  wave:"M2 12h5l3-9 4 18 3-9h5",
+  code:"M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+  shield:"M12 2 4 5v6c0 6 6 10 8 11 2-1 8-5 8-11V5zM8 12l3 3 5-6",
+  done:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6",
+  stop:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9l6 6m0-6-6 6",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2",
+  warning:"M12 3 2 21h20zM12 9v5m0 3v.2",
+  branch:"M6 3v14m0 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M18 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5M18 7c0 10-7 4-12 9",
+  cart:"M3 3h2l3 12h11l2-8H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0m9 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
+  duplicate:"M9 9h11v12H9zM5 15H3V3h11v2"
+};
+const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML=icon(el.dataset.icon));
+const samples = {
+  stuck:{id:"evt_76AF",type:"payment.succeeded",data:{order_id:"1048",amount_minor:18400,currency:"EUR",customer:"[redacted]"}},
+  declined:{id:"evt_91DB",type:"payment.declined",data:{order_id:"1062",amount_minor:9600,currency:"EUR",customer:"[redacted]",decline_code:"generic_decline"}}
+};
+// Only this mock handler may change the simulated order. The ledger belongs to one case.
+function handle(s){
+  const e=s.event;
+  if(s.ledger.has(e.id))return {http:200,status:"duplicate",paid_update:false};
+  const order=s.fixed?e.data.order_id:e.data.metadata?.order_id;
+  if(order!==s.orderId)return {http:500,status:"order_lookup_failed",paid_update:false};
+  const paid=e.type==="payment.succeeded";
+  if(paid){s.writes++;s.order="Paid"}
+  else s.order="Unpaid";
+  s.ledger.add(e.id);
+  return {http:200,status:paid?"paid":"decline_recorded",paid_update:paid};
+}
+function newCase(kind){
+  const event=samples[kind], declined=kind==="declined";
+  const s={kind,event,declined,orderId:event.data.order_id,order:"Pending",fixed:declined,ledger:new Set(),writes:0,log:[],selected:declined?1:2,raw:false,verified:false};
+  s.log.push({
+    label:"Checkout created",status:"Order #"+s.orderId,at:"10:42:00",color:"steel",icon:"cart",title:"Checkout started",
+    body:"The store created a pending order. At this point there is no payment confirmation.",
+    note:"Wait for a verified payment event before marking the order paid.",
+    data:{type:"checkout.created",order_id:s.orderId,order_status:"pending"}
+  });
+  s.log.push({
+    label:declined?"Payment declined":"Payment captured",status:event.type,at:"10:42:03",color:declined?"red":"mint",icon:declined?"stop":"done",
+    title:declined?"The issuer declined the card":"The customer already paid",
+    body:declined?"The provider reported a decline. The exact reason is unknown. The store should keep the order unpaid and offer another payment method.":"The provider captured the amount and sent a success event. Charging the customer again could create a second payment.",
+    note:declined?"A replay cannot turn a decline into a successful charge.":"Next check the webhook response and the order record.",data:event
+  });
+  const first=handle(s);
+  s.log.push({
+    label:declined?"Webhook received":"Webhook failed",status:declined?"HTTP 200 · Accepted":"HTTP 500 · Server error",at:"10:42:04",
+    color:declined?"mint":"red",icon:declined?"branch":"warning",title:declined?"The handler worked":"The handler missed the order ID",
+    body:declined?"The store received the decline and recorded it. A 200 response confirms receipt of the event. The card payment still failed.":"The store looked for the order ID under metadata. This event carries it directly under data, so the lookup failed before the order could be updated.",
+    note:declined?"Keep the order unpaid until a separate payment succeeds.":"Expected by handler   data.metadata.order_id\nActual field          data.order_id",
+    data:{...event,handler:{lookup:declined?"data.order_id":"data.metadata.order_id",...first}}
+  });
+  s.log.push({
+    label:"Order "+s.order.toLowerCase(),status:"0 paid updates",at:"10:42:05",color:declined?"steel":"gold",icon:declined?"box":"clock",
+    title:declined?"The order stayed unpaid":"The order stayed pending",
+    body:declined?"This is the correct state for a declined card. Give the buyer a clear way to try another payment method.":"The provider recorded a successful payment. The store missed the update when the webhook failed. Replay the existing event after correcting the field mapping.",
+    note:declined?"No fulfilment should be triggered.":"Use the original event ID. No new charge is needed.",
+    data:{order_id:s.orderId,order_status:s.order.toLowerCase(),paid_updates:0}
+  });
+  return s;
+}
+function advance(s){
+  if(s.verified)return;
+  const replay=!s.fixed;
+  s.fixed=true;
+  const before=s.writes, result=handle(s);
+  if(replay){
+    if(result.http!==200||!result.paid_update) throw Error("This replay did not update the order.");
+    s.log.push({
+      label:"Replay accepted",status:"HTTP 200 · Order paid",at:"10:43:18",color:"mint",icon:"done",title:"The order is now paid",
+      body:"The corrected handler read data.order_id and applied the original event once. The existing payment was matched to order #"+s.orderId+".",
+      note:"Send the event again to check that the store skips a second update.",
+      data:{event_id:s.event.id,lookup:"data.order_id",...result,paid_updates:s.writes}
+    });
+  }else{
+    s.verified=result.status==="duplicate"&&before===s.writes;
+    if(!s.verified)throw Error("Duplicate handling check failed.");
+    s.log.push({
+      label:"Duplicate skipped",status:"HTTP 200 · No change",at:"10:43:29",color:"mint",icon:"shield",title:"Duplicate check passed",
+      body:"The store recognised event "+s.event.id+" and acknowledged it without another update. "+(s.declined?"The order remains unpaid.":"The order was marked paid exactly once."),
+      note:"Paid updates before replay   "+before+"\nPaid updates after replay    "+s.writes,
+      data:{event_id:s.event.id,...result,paid_updates_before:before,paid_updates_after:s.writes}
+    });
+  }
+  s.selected=s.log.length-1;s.raw=false;
+}
+const money=s=>new Intl.NumberFormat("en-IE",{style:"currency",currency:s.event.data.currency}).format(s.event.data.amount_minor/100);
+function reportText(s){
+  return [
+    "TRACE | PAYMENT DIAGNOSTIC REPORT","Fictional sandbox case. No live actions.","",
+    "Order #"+s.orderId+" | "+money(s),"Event "+s.event.id+" | "+s.event.type,
+    "Payment "+(s.declined?"declined":"captured")+" | Order "+s.order+" | Paid updates "+s.writes,
+    "","FINDING",s.log[s.declined?1:2].body,
+    s.declined?"The webhook returned HTTP 200. No payment was captured.":s.log[2].note,
+    "","EVENT TRAIL (UTC)",...s.log.map(v=>v.at+"   "+v.label+" | "+v.status),
+    "","CHECKS",s.declined?"No mapping fix required.":s.fixed?"Applied data.order_id in the mock handler. Replay returned HTTP 200.":"Mapping fix and replay pending.",
+    s.verified?"Duplicate acknowledged. Paid updates remained at "+s.writes+".":"Duplicate handling has not been tested.",
+    "","NEXT STEP",s.declined?"Keep the order unpaid. Offer another payment method and wait for confirmation of a new payment.":!s.fixed?"Map data.order_id and replay the recorded success event. Avoid another charge.":!s.verified?"Replay the same event again to verify duplicate handling.":"Retain a regression test covering duplicate delivery and exactly one paid update.",
+    "","REDACTED EVENT",JSON.stringify(s.event,null,2)
+  ].join("\n");
+}
+let state=newCase("stuck");
+function renderDetail(){
+  const item=state.log[state.selected];
+  $("trail").querySelectorAll("button").forEach((el,i)=>el.setAttribute("aria-pressed",i===state.selected));
+  $("diagnosis").setAttribute("aria-pressed",!state.raw);
+  $("payload").setAttribute("aria-pressed",state.raw);
+  const detail=$("detail");
+  detail.innerHTML='<div class="infoTitle"><i class="'+item.color+'">'+icon(item.icon)+'</i><h3>'+(state.raw?item.label:item.title)+'</h3></div>';
+  if(state.raw){
+    const raw=document.createElement("pre");
+    raw.tabIndex=0;
+    raw.textContent=JSON.stringify(item.data,null,2);detail.append(raw);
+  }else{
+    const desc=document.createElement("p"),note=document.createElement("div");
+    desc.textContent=item.body;note.className="code "+item.color;note.textContent=item.note;
+    detail.append(desc,note);
+  }
+}
+function render(){
+  const s=state;
+  $("stuck").setAttribute("aria-pressed",!s.declined);$("declined").setAttribute("aria-pressed",s.declined);
+  $("order").textContent="ORDER #"+s.orderId+"  /  "+s.event.id;
+  $("headline").textContent=s.declined?"Card declined. What happens next?":s.fixed?"Payment and order matched.":"Payment received. Order pending.";
+  $("amount").textContent=money(s);
+  $("payment").className=s.declined?"red":"mint";$("payment").innerHTML=s.declined?icon("stop")+"Declined":icon("done")+"Captured";
+  $("orderState").className=s.declined?"":s.fixed?"mint":"gold";$("orderState").innerHTML=s.declined?icon("box")+"Unpaid":s.fixed?icon("done")+"Paid":icon("clock")+"Pending";
+  $("writes").textContent=s.writes;
+  $("trail").replaceChildren(...s.log.map((item,i)=>{
+    const li=document.createElement("li"),button=document.createElement("button");
+    button.className="stage"+(item.color==="red"?" fault":"");
+    button.dataset.step=i;button.setAttribute("aria-controls","detail");
+    button.innerHTML='<i class="'+item.color+'">'+icon(item.icon)+'</i><span><span class="stageName">'+item.label+'</span><small>'+item.status+'</small></span><time>'+item.at+'</time>';
+    button.onclick=()=>{
+      s.selected=i;renderDetail();
+      if(window.matchMedia("(max-width:795px)").matches&&$("detail").getBoundingClientRect().bottom>innerHeight)
+        document.querySelector(".inspector").scrollIntoView({block:"start"});
+    };
+    li.append(button);return li;
+  }));
+  $("run").innerHTML=s.verified?icon("shield")+"Duplicate verified":s.fixed?icon("duplicate")+"Test duplicate event":icon("reset")+"Apply fix &amp; replay";
+  $("run").disabled=s.verified;
+  $("result").innerHTML=s.verified?"No additional order update.":s.fixed?"Replay the same event ID to check for repeats.":"Simulate a corrected lookup and retry the webhook.";
+  $("notice").textContent="";
+  renderDetail();
+}
+function select(kind){state=newCase(kind);render()}
+$("stuck").onclick=()=>{if(state.declined)select("stuck")};
+$("declined").onclick=()=>{if(!state.declined)select("declined")};
+$("reset").onclick=()=>{select(state.kind);$("notice").textContent="Sample case reset."};
+$("diagnosis").onclick=()=>{state.raw=false;renderDetail()};
+$("payload").onclick=()=>{state.raw=true;renderDetail()};
+$("run").onclick=()=>{
+  advance(state);render();
+  if(window.matchMedia("(max-width:795px)").matches)document.querySelector(".inspector").scrollIntoView({block:"start"});
+};
+$("report").onclick=()=>{
+  const a=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([reportText(state)],{type:"text/plain;charset=utf-8"}));
+  a.href=url;
+  a.download="Trace-"+state.orderId+"-"+(state.verified?"verified":state.declined?"declined":state.fixed?"replayed":"pending")+".txt";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  $("notice").textContent="Report prepared for order #"+state.orderId+".";
+};
+render();
+</script>
+</body>
+</html>

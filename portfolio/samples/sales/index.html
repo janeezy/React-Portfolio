@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales follow-up | Jane Duru</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e26;background:#f6f7f1;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--pine:#104939;--lime:#dcfc80;--line:#dee4da;--ink:#16352b;--muted:#607369;letter-spacing:-.012em}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}button,a{cursor:pointer;transition:background .16s}button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;font-size:14px;font-weight:650}button:hover{background:#edf1e8}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #e7934c;outline-offset:3px}a{text-decoration:none;color:#465c52;font-size:14px;font-weight:600}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.16}h1{font-size:clamp(29px,3vw,39px);font-weight:700}h2{font-size:23px}h3{font-size:19px}small,.small{font-size:14px;color:var(--muted)}svg{flex:none}.wrap{max-width:1090px;width:92%;margin:auto}.row,.between,.brand,nav,.steps,.choices,.actions{display:flex;align-items:center}.between{justify-content:space-between;gap:12px}.row{gap:9px}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{min-height:66px}.brand{gap:10px;font-weight:750;font-size:21px;letter-spacing:-.045em}.by{font-size:14px;font-weight:400;border-left:1px solid #ced8d0;padding-left:13px;margin-left:4px;color:#51665a;letter-spacing:-.01em}nav{gap:22px}.intro{padding:25px 0 22px}.intro p{margin-top:5px;color:var(--muted)}.steps{gap:4px;background:#e8ede3;padding:5px;border-radius:14px}.steps button{border-radius:10px;padding:0 12px;color:#4f6257;font-size:14px}.steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#d7dfd1;font-size:12px}.steps button[aria-current=step]{background:white;color:var(--pine);box-shadow:0 1px 5px #1f38201a}.steps [aria-current=step] b{color:white;background:var(--pine)}
+.workspace{display:grid;grid-template-columns:37% 1fr;gap:20px;align-items:start}.summary{display:grid;gap:16px}.box{background:#fff;border:1px solid var(--line);border-radius:23px;padding:23px 25px}.profile{background:var(--pine);position:relative;overflow:hidden;padding:24px;color:#fff;border-radius:23px}.profile:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 98% -18%,#31725a,transparent 58%);pointer-events:none}.profile>*{position:relative}.profile .small{color:#c1ddcf}.overline{font-size:12px;letter-spacing:.105em;text-transform:uppercase;font-weight:650}.profile .overline{color:#c6e4d7}.avatar{background:var(--lime);color:#144533;border-radius:16px;width:47px;height:47px;display:grid;place-items:center;font-size:20px;letter-spacing:-.04em;font-weight:700;flex:none}.identity{margin:16px 0 20px;gap:13px}.identity div:last-child{min-width:0;overflow-wrap:anywhere}.identity h2{font-size:26px}.identity p{font-size:15px;color:#c6e4d7;margin-top:3px}.score{padding-top:18px;border-top:1px solid #ffffff2b;display:flex;align-items:center;gap:22px}.score svg{width:37%;max-width:132px}.bars{flex:1;display:grid;gap:10px}.bars div{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#f5fff6;font-size:14px}.bars i{display:flex;gap:3px;flex-shrink:0}.bars em{display:block;width:13px;height:9px;background:#ffffff28;border-radius:2px}.bars .yes em{background:var(--lime)}.bars .hold em:first-child{background:#ffbf88}.scoreNote{margin-top:14px;font-size:13px;color:#c1ddcf}.recommend{padding:22px 24px;background:#e3efdb;border:0}.recommend .overline{color:#3f644d}.recommend h2{margin:12px 0 8px}.recommend p{font-size:15px;color:#375344}.badge{display:flex;align-items:center;gap:6px;background:#ffffff18;padding:4px 10px;border-radius:22px;color:#edffef;font-size:12px}
+#panel{min-width:0}.box hr{border:0;border-top:1px solid var(--line);margin:17px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:block;margin-top:14px;font-size:14px;font-weight:600}input,textarea,select{width:100%;margin-top:6px;min-width:0;display:block;border:1px solid #cfd9cf;padding:10px 12px;background:white;border-radius:10px;font-size:16px;font-weight:400;line-height:1.3}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M5 8L11 14L17 8' fill='none' stroke='%23111b42' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:36px}fieldset{border:0;padding:0;margin:13px 0 0;min-width:0}legend{font-size:15px;font-weight:600;margin-bottom:6px;padding:0}.choices{gap:8px}.choices button{flex:1;min-width:0;line-height:1.2;padding:8px 5px;border:1px solid #d6dfd6;font-weight:500;border-radius:11px;color:#4c6056}.choices button[aria-pressed=true]{border:1.5px solid #297055;box-shadow:inset 0 0 0 .4px #297055;background:#eaf6e8;color:var(--pine);font-weight:650}.choices [aria-pressed=true]:before{content:"";border-radius:50%;width:7px;height:7px;flex:none;background:#287759}.actions{gap:10px;justify-content:space-between;margin-top:21px}.primary,.secondary{padding:11px 18px;font-size:15px;border-radius:12px;border:1px solid #ced8cf}.primary{color:white;background:var(--pine);border-color:transparent}.primary:hover{background:#20664d}.primary:disabled{opacity:.5;cursor:default}.link{color:#466453;border-radius:9px;min-height:34px}.detail{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}.detail p{margin-top:4px;color:#52665a;font-size:15px}.detail b{font-size:16px}.status{border-radius:11px;color:#996129;background:#fff2e4;display:grid;place-items:center;width:36px;height:36px;flex:none}.ok{background:#ecf6df;color:#1c613f}textarea{line-height:1.55;resize:vertical;min-height:244px}#msg{color:#245e44;font-size:14px;margin-top:12px}.writing .primary{flex:1}.writing .actions{justify-content:flex-end;flex-wrap:wrap}.writing .link{margin-right:auto}.foot{padding:16px 0 22px;font-size:13px;color:#627567}.foot button{font-size:13px}
+@media(max-width:980px){.intro{flex-direction:column;align-items:flex-start}.workspace{grid-template-columns:35% minmax(0,1fr);gap:14px}.box,.profile{padding:19px}.bars em{width:8px}.score{gap:12px}.choices button{font-size:13px}.score svg{width:38%}.steps{width:100%}.steps button{flex:1}.identity h2{font-size:22px}.bars div{font-size:13px}}
+@media(max-width:760px){.wrap{max-width:550px}.workspace{display:flex;flex-direction:column}.workspace>*{width:100%}.summary{gap:10px}.by{display:none}.brand{font-size:18px;gap:7px}nav{gap:13px}nav a{font-size:13px}header .wrap{min-height:57px}.intro{padding:17px 0 12px}.intro p{font-size:14px}.steps{gap:2px;padding:4px}.steps button{padding:0 5px;font-size:13px;gap:4px}.steps b{display:none}.profile,.box{border-radius:18px;padding:16px}.profile .between,.scoreNote{display:none}.identity{margin:0 0 11px}.identity h2{font-size:21px}.identity p{font-size:14px}.score{padding-top:13px;justify-content:center;gap:23px}.score svg{width:86px}.bars{gap:3px;max-width:240px}.bars em{width:14px;height:7px}.recommend .overline{display:none}.recommend h2{font-size:18px;margin:0 0 5px}.recommend p{font-size:14px}.actions{gap:8px}.primary,.secondary{padding:11px 12px;font-size:14px}.foot{display:block}.fields{gap:9px}.choices{gap:5px}.choices button{font-size:13px;min-height:45px;padding:6px 3px}.choices [aria-pressed=true]:before{display:none}.writing .actions .link{width:100%;justify-content:flex-start}h2{font-size:21px}textarea{min-height:320px}.foot{font-size:13px}.steps button:focus-visible{outline-offset:1px}}
+@media(max-width:380px){.brand svg{width:27px}.brand{font-size:17px}nav{gap:10px}.wrap{width:93%}.field{font-size:13px}.steps button{font-size:12px}.box{padding:14px}.steps button{padding:0 2px}.primary,.secondary{padding:11px 10px}.choices button{font-size:12.5px}}
+.fields label{min-width:0}.box:focus{outline:none}
+@media(min-width:981px) and (max-height:815px){header .wrap{min-height:56px}.intro{padding:16px 0}.intro h1{font-size:33px}.intro p{margin-top:3px}.box{padding:18px 22px}.field{margin-top:9px}fieldset{margin-top:9px}input,select{margin-top:4px;padding-top:8px;padding-bottom:8px}legend{margin-bottom:4px}.choices button{min-height:38px}.actions{margin-top:14px}.foot{padding:8px 0 15px}.detail{padding:12px 0}textarea{min-height:220px}}
+</style></head>
+<body>
+<header><div class="wrap between"><div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#104939"/><path d="M9 25v-5m7 5V13m7 12V8m7 17v-8" stroke="#dcfc80" stroke-linecap="round" stroke-width="4"/></svg>Sales follow-up<span class="by">by Jane Duru</span></div><nav><a href="../../#work" target="_top">Portfolio</a></nav></div></header>
+<main class="wrap">
+<div class="between intro"><div><h1 id="page">Discovery call</h1><p id="subtitle">Try different answers to see how I’d follow up.</p></div><div class="steps" aria-label="Sales process" id="steps"></div></div>
+<div class="workspace">
+<aside class="summary">
+<div class="profile">
+<div class="between"><div class="overline">Opportunity</div><span class="badge">Fictional example</span></div>
+<div class="row identity"><div class="avatar" id="av"></div><div><h2 id="company"></h2><p id="contact"></p></div></div>
+<div class="score"><svg viewBox="0 0 120 120" aria-label="Readiness checks met" role="img"><circle cx="60" cy="60" r="51" fill="none" stroke="#ffffff26" stroke-width="11"/><circle id="progress" cx="60" cy="60" r="51" fill="none" stroke="#dcfc80" stroke-linecap="round" stroke-width="11" pathLength="100" transform="rotate(-90 60 60)"/><text id="count" x="60" y="62" fill="white" text-anchor="middle" font-size="29" font-weight="700" letter-spacing="-1.7"></text><text x="60" y="81" font-size="13" fill="#d4ebda" text-anchor="middle">checks met</text></svg><div class="bars" id="bars"></div></div>
+<p class="scoreNote">Each check reflects one answer from the call.</p></div>
+<div class="box recommend" aria-live="polite"><div class="overline row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6z"/></svg>My next move</div><h2 id="rec"></h2><p id="why"></p></div>
+</aside>
+<section id="panel" class="box" tabindex="-1"></section>
+</div>
+<footer class="between foot"><span>Fictional sales demo · Use sample names only. Nothing is sent or saved.</span><button class="link" id="reset">Reset example</button></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const questions=[
+['Impact','What is the impact?',['Lost sales','Extra work','Still unclear']],
+['Decision','Who can approve a pilot?',['My contact','Their manager','Unknown']],
+['Budget','Is funding available?',['Approved','Under review','No budget']],
+['Timing','When could they start?',['This month','Next quarter','No date']]
+];
+const issues=[
+['Leads wait too long for a reply','new enquiries wait too long for a reply','lead response times','follow one enquiry from submission to its first reply','time to first reply'],
+['Customers stall during onboarding','new customers get stuck during setup','customer onboarding','walk through the step where new customers stop','first setup completion'],
+['Renewals slip through the cracks','upcoming renewals are easy to miss','renewal tracking','trace a renewal from its reminder to the account owner','on-time renewal outreach']
+];
+const sample=()=>({who:'Maya',company:'Cove Studio',issue:0,a:[0,1,0,0]});
+let data=sample(),step=0,draft=null;
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({tick:'m5 12 4 4 10-10',ask:'M7 8a5 5 0 1 1 8 4q-3 1-3 4m0 4h.1',copy:'M9 9h12v12H9zM5 15H3V3h12v2',reset:'M4 5v6h6M4 11a8 8 0 1 1 2 7'}[k])+'"/></svg>';
+function model(d){
+ const [impact,decision,budget,timing]=d.a,issue=issues[d.issue];
+ const checks=[impact!==2,decision===0,budget===0,timing===0];
+ const moves=[
+ ['Confirm the impact','A pilot needs a clear problem. Ask for one recent example and agree on a measure of success.','Could you share one recent example so we can see what happened and decide whether to track '+issue[4]+'?'],
+ ['Bring in the decision maker','The manager signs off. Invite them to review a small test before sending a proposal.','Could we include your manager in a 20-minute call to '+issue[3]+' and agree on what a pilot should prove?'],
+ ['Find the right approver','The buying process is unclear. Identify who owns the decision before discussing scope.','Who would need to sign off on a small pilot, and would you be comfortable introducing us?'],
+ ['Clarify the budget review','Funding is under review. Ask what the decision depends on and when to check back.','What would help with the budget review? I can outline a small test and how we would measure '+issue[4]+'.'],
+ ['Pause the proposal','There is no budget for a pilot. Offer a practical suggestion and ask permission before reconnecting.','For now, a useful first step is to '+issue[3]+'. Would you like me to check in when funding opens up?'],
+ ['Plan a later check-in','A start this month would be premature. Agree on a time to revisit the opportunity.','Would a short planning call two weeks before next quarter work for you? We could '+issue[3]+'.'],
+ ['Agree on a review date','There is no start date yet. Find out what needs to change before planning a pilot.','What needs to happen before this becomes a priority? I’m happy to check back at a time that suits you.'],
+ ['Scope a small pilot','Impact, approval, funds and timing are clear. Agree on the test and its success measure before quoting.','Would a 20-minute call this week work to '+issue[3]+'? We can agree on a small pilot for this month and how to measure '+issue[4]+'.']
+ ];
+ const priority=[impact===2?0:null,decision===1?1:decision===2?2:null,budget===1?3:budget===2?4:null,timing===1?5:timing===2?6:null];
+ const pick=budget===2?4:(priority[0]??priority[3]??priority[1]??priority[2]??7);
+ const suggestion=moves[pick];
+ const impactText=['That puts sales at risk.','That adds extra work for the team.','I’d like to understand how often this happens.'][impact];
+ const email='Hi '+d.who.trim()+',\n\nThanks for walking me through how things work at '+d.company.trim()+'. You mentioned that '+issue[1]+'. '+impactText+'\n\n'+suggestion[2]+'\n\nBest,\nJane';
+ return {checks,suggestion,priority,moves,subject:d.company.trim()+' | '+issue[2],email};
+}
+function summary(){
+ const m=model(data),n=m.checks.filter(Boolean).length;
+ $('company').textContent=data.company.trim()||'Sample company';$('contact').textContent=data.who.trim()||'Contact';$('av').textContent=($('company').textContent.split(/\s+/).slice(0,2).map(s=>s[0]).join('')).toUpperCase();
+ $('progress').setAttribute('stroke-dasharray',n*25+' 100');$('progress').style.opacity=n===0?0:1;$('count').textContent=n+' / 4';
+ $('bars').innerHTML=questions.map(([label],i)=>'<div class="'+(m.checks[i]?'yes':'hold')+'">'+label+'<i aria-label="'+(m.checks[i]?'Met':'Open')+'"><em></em><em></em><em></em></i></div>').join('');
+ $('rec').textContent=m.suggestion[0];$('why').textContent=m.suggestion[1];
+}
+function move(next){
+ if(step===0&&next!==0&&(!$('call').reportValidity()||!data.who.trim()||!data.company.trim()))return;
+ if(next!==step){step=next;render();window.scrollTo(0,0)}
+}
+function changed(){draft=null;summary()}
+function render(){
+ $('page').textContent=['Discovery call','Deal qualification','Personal follow-up'][step];$('subtitle').textContent=['Try different answers to see how I’d follow up.','Check what’s clear and what I’d ask next.','Review the draft and make it your own.'][step];
+ $('steps').innerHTML=['Discovery','Qualification','Follow-up'].map((v,i)=>'<button data-nav="'+i+'" '+(step===i?'aria-current="step"':'')+'><b>'+(i+1)+'</b>'+v+'</button>').join('');
+ summary();
+ const m=model(data),p=$('panel');
+ if(step===0){
+ p.className='box';p.innerHTML='<form id="call"><div class="between"><h2>Call notes</h2><span class="small">Sample lead</span></div><div class="fields"><label class="field">First name<input id="who" required maxlength="28" autocomplete="off"></label><label class="field">Company<input id="org" required maxlength="42" autocomplete="off"></label></div><label class="field">What needs fixing?<select id="issue">'+issues.map((v,i)=>'<option value="'+i+'">'+v[0]+'</option>').join('')+'</select></label>'+questions.map(([k,q,ops],i)=>'<fieldset><legend>'+q+'</legend><div class="choices">'+ops.map((o,j)=>'<button type="button" data-choice="'+i+'-'+j+'" aria-pressed="'+(data.a[i]===j)+'">'+o+'</button>').join('')+'</div></fieldset>').join('')+'<div class="actions"><button type="button" class="link" data-nav="2">Preview email</button><button class="primary">Review qualification</button></div></form>';
+ for(let [id,k] of [['who','who'],['org','company']]){let el=$(id);el.value=data[k];el.oninput=()=>{el.setCustomValidity(!el.value.trim()?'Enter a sample name.':'');data[k]=el.value;changed()}}
+ $('issue').value=data.issue;$('issue').onchange=e=>{data.issue=+e.target.value;changed()};
+ $('call').onsubmit=e=>{e.preventDefault();move(1)};
+ p.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{let [i,j]=b.dataset.choice.split('-').map(Number);if(j===data.a[i])return;data.a[i]=j;b.parentNode.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t===b));changed()})
+ }else if(step===1){
+ p.className='box';p.innerHTML='<h2>What I heard</h2><p class="small" style="margin-top:6px">'+issues[data.issue][0]+'</p>'+questions.map(([k,q,o],i)=>'<div class="detail"><span class="status '+(m.checks[i]?'ok':'')+'">'+icon(m.checks[i]?'tick':'ask')+'</span><div><b>'+k+' · '+o[data.a[i]]+'</b><p>'+(m.checks[i]?['Agree on a baseline for '+issues[data.issue][4]+'.','Check who else should review the test.','Confirm what the approved amount covers.','Ask which week works for the team.'][i]:m.moves[m.priority[i]][1])+'</p></div></div>').join('')+'<div class="actions"><button class="secondary" data-nav="0">Edit notes</button><button class="primary" data-nav="2">Draft follow-up</button></div>'
+ }else{
+ p.className='box writing';p.innerHTML='<div class="between"><h2>Email preview</h2><button class="link" data-nav="0">Edit notes</button></div><label class="field">Subject<input id="subject" maxlength="160" autocomplete="off"></label><label class="field">Message<textarea id="body" maxlength="4000" rows="10"></textarea></label><div class="actions"><button class="link" data-nav="1">Qualification</button><button class="secondary" id="download">Save .txt</button><button id="copy" class="primary">'+icon('copy')+'Copy email</button></div><p id="msg" role="status">Edits stay in this tab until you change the call notes or reset.</p>';
+ draft=draft||{subject:m.subject,email:m.email};$('subject').value=draft.subject;$('body').value=draft.email;
+ $('subject').oninput=$('body').oninput=()=>{draft={subject:$('subject').value,email:$('body').value};$('msg').textContent='Draft edited. Nothing was sent.'};
+ function text(){if(!draft.subject.trim()||!draft.email.trim()){$('msg').textContent='Add a subject and a message first.';return ''}return 'Subject: '+draft.subject+'\n\n'+draft.email}
+ $('copy').onclick=async()=>{let txt=text(),m=$('msg');if(!txt)return;try{await navigator.clipboard.writeText(txt);m.textContent='Subject and message copied.'}catch{m.textContent='Clipboard blocked. Use Save .txt or select the message to copy it.';$('body').select()}};
+ $('download').onclick=()=>{let txt=text();if(!txt)return;let a=document.createElement('a'),url=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='sales-follow-up.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('msg').textContent='Text file prepared. Nothing was sent.'}
+ }
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-nav]');if(b)move(+b.dataset.nav)});
+$('reset').onclick=()=>{if(draft&&!confirm('Reset the example and discard your current draft?'))return;data=sample();draft=null;step=0;render();window.scrollTo(0,0)};
+render();
+</script></body></html>
